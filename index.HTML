@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phần Mềm Lý Thuyết & Bài Tập Ngoại Thương</title>
+    <style>
+        :root {
+            --bg-light-blue: #eef7fc;
+            --primary-blue: #0288d1;
+            --dark-blue: #01579b;
+            --bg-light-yellow: #fffde7;
+            --accent-yellow: #fbc02d;
+            --bright-red: #d32f2f;
+            --white: #ffffff;
+            --text-color: #2c3e50;
+            --border-color: #b3e5fc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light-blue);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border: 2px solid var(--primary-blue);
+        }
+
+        header {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--bright-red);
+        }
+
+        /* Navigation Tabs Chính */
+        .nav-tabs {
+            display: flex;
+            background-color: var(--bg-light-blue);
+            border-bottom: 2px solid var(--primary-blue);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px 20px;
+            text-align: center;
+            background-color: inherit;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--dark-blue);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            background-color: var(--bg-light-yellow);
+            color: var(--bright-red);
+        }
+
+        .tab-btn.active {
+            background-color: var(--bright-red);
+            color: var(--white);
+        }
+
+        /* Sub-navigation Tabs dành riêng cho Tab Lý Thuyết & Tab Thực Hành */
+        .sub-nav-tabs {
+            display: flex;
+            background-color: #e1f5fe;
+            border-bottom: 2px solid var(--primary-blue);
+            margin-bottom: 20px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        .sub-tab-btn {
+            flex: 1;
+            padding: 12px 15px;
+            text-align: center;
+            background-color: inherit;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--dark-blue);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .sub-tab-btn:hover {
+            background-color: #b3e5fc;
+            color: var(--dark-blue);
+        }
+
+        .sub-tab-btn.active {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        /* Micro Sub-Tabs cho mục 3.2 */
+        .micro-sub-nav-tabs {
+            display: flex;
+            background-color: #f1f8fe;
+            border: 1px solid var(--border-color);
+            margin-bottom: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+
+        .micro-sub-tab-btn {
+            flex: 1;
+            padding: 8px 10px;
+            text-align: center;
+            background-color: inherit;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--dark-blue);
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .micro-sub-tab-btn:hover {
+            background-color: #d1e7fd;
+        }
+
+        .micro-sub-tab-btn.active {
+            background-color: var(--accent-yellow);
+            color: #000;
+        }
+
+        /* Tab Content */
+        .tab-content, .sub-tab-content, .micro-sub-tab-content {
+            display: none;
+            padding: 30px;
+            background-color: var(--white);
+        }
+
+        .sub-tab-content, .micro-sub-tab-content {
+            padding: 10px 0;
+        }
+
+        .tab-content.active, .sub-tab-content.active, .micro-sub-tab-content.active {
+            display: block;
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: var(--dark-blue);
+            font-size: 14px;
+        }
+
+        input[type="text"], input[type="number"], select, textarea {
+            width: 100%;
+            padding: 9px;
+            border: 1px solid var(--primary-blue);
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: var(--bg-light-blue);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:focus {
+            outline: 2px solid var(--accent-yellow);
+            background-color: var(--white);
+        }
+
+        .form-section-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: var(--bright-red);
+            border-bottom: 2px solid var(--primary-blue);
+            padding-bottom: 4px;
+            margin: 15px 0 10px 0;
+            text-transform: uppercase;
+        }
+
+        .btn {
+            background-color: var(--bright-red);
+            color: var(--white);
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #b71c1c;
+        }
+
+        .btn-secondary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--dark-blue);
+        }
+
+        .btn-success {
+            background-color: #2e7d32;
+            color: var(--white);
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-success:hover {
+            background-color: #1b5e20;
+        }
+
+        /* Informational Cards & Simulation Blocks */
+        .card {
+            background-color: var(--bg-light-yellow);
+            border-left: 5px solid var(--accent-yellow);
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .card-alert {
+            background-color: #ffebee;
+            border-left: 5px solid var(--bright-red);
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .card-info {
+            background-color: var(--bg-light-blue);
+            border-left: 5px solid var(--primary-blue);
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        /* Excel Matrix Table Simulation */
+        .excel-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .excel-table th, .excel-table td {
+            border: 1px solid #b2dfdb;
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        .excel-table th {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .excel-table tr:nth-child(even) {
+            background-color: var(--bg-light-blue);
+        }
+
+        .excel-table tr:hover {
+            background-color: var(--bg-light-yellow);
+        }
+
+        .excel-table input {
+            padding: 4px 8px;
+        }
+
+        /* Quiz Styling */
+        .question-block {
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: #fafafa;
+        }
+
+        .question-title {
+            font-weight: bold;
+            color: var(--dark-blue);
+            margin-bottom: 10px;
+        }
+
+        .options-list {
+            list-style: none;
+        }
+
+        .options-list li {
+            margin-bottom: 8px;
+        }
+
+        .options-list label {
+            font-weight: normal;
+            cursor: pointer;
+            display: inline;
+            margin-left: 8px;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            font-weight: bold;
+            font-size: 18px;
+            text-align: center;
+            border-radius: 4px;
+            display: none;
+        }
+
+        code, pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 10px;
+            border-radius: 4px;
+            display: block;
+            white-space: pre-wrap;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            margin: 10px 0;
+        }
+
+        .bold-title {
+            font-weight: bold;
+            color: var(--bright-red);
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+
+        /* Styling cho các phần Mô phỏng Động (Interactive Simulations) */
+        .sim-container {
+            border: 2px dashed var(--primary-blue);
+            background-color: #f9fbfd;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .sim-title {
+            font-weight: bold;
+            color: var(--dark-blue);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Sơ đồ động Incoterms */
+        .incoterm-visual {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            padding: 15px;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-top: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .node {
+            padding: 10px 15px;
+            background: var(--bg-light-blue);
+            border: 1px solid var(--primary-blue);
+            border-radius: 4px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 2;
+            width: 18%;
+        }
+
+        .ship-track {
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: #ccc;
+            z-index: 1;
+            transform: translateY(-50%);
+        }
+
+        .moving-ship {
+            position: absolute;
+            top: -12px;
+            left: 0%;
+            font-size: 20px;
+            transition: left 1s ease-in-out;
+        }
+
+        /* Layout 2 Cột Dành Cho Phần Thực Hành */
+        .practice-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 850px) {
+            .practice-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .paper-preview {
+            background: #ffffff;
+            border: 1px solid #ccc;
+            padding: 25px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            font-family: 'Times New Roman', Times, serif;
+            color: #000;
+            line-height: 1.5;
+            min-height: 500px;
+        }
+
+        /* Bảng hiển thị báo cáo trong preview PDF */
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 10pt;
+        }
+
+        .report-table th, .report-table td {
+            border: 1px solid #000;
+            padding: 5px 8px;
+            text-align: left;
+        }
+
+        .report-table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+
+        /* Style riêng cho chế độ In (Print/PDF) */
+        @page {
+            size: A4 portrait;
+            margin: 15mm;
+        }
+
+        @media print {
+            body {
+                background: white !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            body * {
+                visibility: hidden;
+            }
+
+            .printable-area, .printable-area * {
+                visibility: visible;
+            }
+
+            .printable-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                background: white !important;
+                color: black !important;
+                box-shadow: none !important;
+                border: none !important;
+                font-family: 'Times New Roman', Times, serif !important;
+                font-size: 11pt !important;
+                line-height: 1.3 !important;
+            }
+
+            .printable-area p, 
+            .printable-area div, 
+            .printable-area span, 
+            .printable-area td {
+                font-size: 11pt !important;
+                line-height: 1.3 !important;
+            }
+
+            .printable-area h3 {
+                font-size: 13pt !important;
+                font-weight: bold;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h2>CHƯƠNG 3 - ĐÀM PHÁN VÀ SOẠN THẢO HỢP ĐỒNG TMQT</h2>
+    </header>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="openTab(event, 'tab-info')">THÔNG TIN CHUNG</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab-theory')">LÝ THUYẾT CHUNG</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab-skills-practice')">THỰC HÀNH KỸ NĂNG</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab-practice')">BÀI TẬP MINH HOẠ</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab-exam')">BÀI TẬP KIỂM TRA</button>
+    </div>
+
+    <div id="tab-info" class="tab-content active">
+        <div class="card">
+            <h3>Thông Tin Sinh Viên</h3>
+            <p>Vui lòng điền thông tin xác nhận trước khi làm bài kiểm tra hoặc xuất bài tập thực hành.</p>
+        </div>
+        <div style="max-width: 500px;">
+            <div class="form-group">
+                <label for="studentName">Họ và Tên Sinh Viên:</label>
+                <input type="text" id="studentName" placeholder="Nhập đầy đủ họ tên..." oninput="updateStudentHeader()">
+            </div>
+            <div class="form-group">
+                <label for="studentId">Mã Số Sinh Viên (MSSV):</label>
+                <input type="text" id="studentId" placeholder="Nhập MSSV..." oninput="updateStudentHeader()">
+            </div>
+            <button class="btn" onclick="saveStudentInfo()">Lưu Thông Tin</button>
+        </div>
+        <div id="infoDisplay" class="card-info" style="margin-top: 20px; display: none;">
+            <strong>Hồ sơ hiện tại:</strong> <span id="displayName"></span> - MSSV: <span id="displayId"></span>
+        </div>
+    </div>
+
+    <div id="tab-theory" class="tab-content">
+        <div class="card-info">
+            <h2>CHƯƠNG 3: ĐÀM PHÁN VÀ SOẠN THẢO HỢP ĐỒNG THƯƠNG MẠI QUỐC TẾ</h2>
+        </div>
+
+        <div class="sub-nav-tabs">
+            <button class="sub-tab-btn active" onclick="openSubTab(event, 'sub-tab-30')">MỤC TIÊU</button>
+            <button class="sub-tab-btn" onclick="openSubTab(event, 'sub-tab-31')">3.1. NGHIÊN CỨU & MARKETING</button>
+            <button class="sub-tab-btn" onclick="openSubTab(event, 'sub-tab-32')">3.2. INCOTERMS® 2020 & LOGISTICS</button>
+            <button class="sub-tab-btn" onclick="openSubTab(event, 'sub-tab-33')">3.3. ĐÀM PHÁN & EMAIL</button>
+            <button class="sub-tab-btn" onclick="openSubTab(event, 'sub-tab-34')">3.4. SOẠN THẢO HỢP ĐỒNG</button>
+            <button class="sub-tab-btn" onclick="openSubTab(event, 'sub-tab-35')">3.5. THẦM ĐỊNH & BẪY PHÁP LÝ</button>
+        </div>
+
+        <div id="sub-tab-30" class="sub-tab-content active">
+            <div class="bold-title">1. MỤC TIÊU BÀI HỌC</div>
+            <div class="card">
+                <p><strong>Kiến thức:</strong></p>
+                <ul>
+                    <li>Nắm vững bản chất pháp lý của Hợp đồng TMQT, điều khoản CISG 1980 và Luật Thương mại Việt Nam 2005.</li>
+                    <li>Hiểu sâu nghĩa vụ phân chia chi phí và rủi ro của 11 điều kiện giao hàng Incoterms® 2020.</li>
+                </ul>
+                <br>
+                <p><strong>Kỹ năng:</strong></p>
+                <ul>
+                    <li>Xây dựng mô hình ma trận tính giá chào hàng tự động trên MS Excel.</li>
+                    <li>Thực hành kỹ năng đàm phán qua email bằng tiếng Anh thương mại chuẩn hóa và phối hợp tối ưu prompts trên AI (ChatGPT/Claude).</li>
+                    <li>Soạn thảo Hợp đồng Ngoại thương chuẩn hóa trên MS Word.</li>
+                    <li>Thành thạo kỹ năng Contract Audit bằng công cụ Track Changes & Comments.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="sub-tab-31" class="sub-tab-content">
+            <div class="bold-title">3.1. Những công việc trước giao dịch & Marketing Ngoại thương</div>
+            <p><strong>3.1.1. Nghiên cứu thị trường, mặt hàng và lập Phương án kinh doanh XNK</strong></p>
+            <ul>
+                <li><strong>Nghiên cứu thị trường:</strong> Phân tích PESTLE, rào cản kỹ thuật (TBT), rào cản kiểm dịch (SPS). Tra cứu mã HS (HS Code) qua hệ thống Trademap.org và Customs.gov.vn để xác định thuế suất AHTN, EVFTA, CPTPP...</li>
+                <li><strong>Lập Phương án kinh doanh XNK (Business Plan):</strong>
+                    <ul>
+                        <li>Xác định nguồn hàng (Sourcing) & Giá thành đầu vào (COGS).</li>
+                        <li>Dự báo doanh thu, chi phí logistics, chi phí vốn (Cost of Capital) và rủi ro tỷ giá.</li>
+                        <li>Xác định chỉ số điểm hòa vốn (Break-even volume) và biên lợi nhuận kỳ vọng.</li>
+                    </ul>
+                </li>
+            </ul>
+            <br>
+            <p><strong>3.1.2. Quảng cáo, thương hiệu và nhãn hiệu trong kinh doanh ngoại thương</strong></p>
+            <ul>
+                <li><strong>Chiến lược kênh B2B:</strong> Khai thác nền tảng sàn TMĐT quốc tế (Alibaba, Global Sources) và tham gia các hội chợ thương mại quốc tế (Canton Fair, Gulfood).</li>
+                <li><strong>Bảo hộ sở hữu trí tuệ (IPR):</strong> Đăng ký nhãn hiệu quốc tế theo Hệ thống Madrid (WIPO). Phân biệt Brand name (Tên thương hiệu) và Trademark (Nhãn hiệu đã đăng ký ®).</li>
+                <li><strong>Ghi nhãn hàng hóa (Labeling):</strong> Tuân thủ Nghị định 111/2021/NĐ-CP (Việt Nam) và các quy định bắt buộc của nước nhập khẩu (VD: Mã QR, CE Mark, FDA Label, Nutrition Facts).</li>
+            </ul>
+
+            <div class="sim-container">
+                <div class="sim-title">⚡ Mô Phỏng Động: Quy Trình Lập Phương Án Kinh Doanh & Marketing</div>
+                <p style="font-size:13px;">Chọn một bước trong quy trình để xem các công việc và công cụ thực tế tương ứng:</p>
+                <div style="display:flex; gap:10px; margin-top:10px;">
+                    <button class="btn" style="font-size:12px; padding:6px 12px;" onclick="simStepMarketing(1)">1. Tra cứu HS Code & Thuế</button>
+                    <button class="btn" style="font-size:12px; padding:6px 12px;" onclick="simStepMarketing(2)">2. Phân tích Chi Phí & Hòa Vốn</button>
+                    <button class="btn" style="font-size:12px; padding:6px 12px;" onclick="simStepMarketing(3)">3. Tiếp Thị B2B & Bảo Hộ Nhãn Hiệu</button>
+                </div>
+                <div id="simMarketingDisplay" class="card" style="margin-top:15px; background:#fff; display:none;"></div>
+            </div>
+        </div>
+
+        <div id="sub-tab-32" class="sub-tab-content">
+            <div class="bold-title">3.2. Vận dụng Incoterms® 2020 trong tính toán chi phí Logistics Ngoại thương</div>
+            
+            <div class="micro-sub-nav-tabs">
+                <button class="micro-sub-tab-btn active" onclick="openMicroSubTab(event, 'micro-321')">3.2.1. Phân Loại 2 Nhóm & 11 Điều Kiện</button>
+                <button class="micro-sub-tab-btn" onclick="openMicroSubTab(event, 'micro-322')">3.2.2. Điểm Chuyển Giao (Rủi Ro & Chi Phí)</button>
+                <button class="micro-sub-tab-btn" onclick="openMicroSubTab(event, 'micro-323')">3.2.3. Quy Định Mua Bảo Hiểm (CIP vs CIF)</button>
+                <button class="micro-sub-tab-btn" onclick="openMicroSubTab(event, 'micro-324')">3.2.4. Cơ Cấu Chi Phí & Ma Trận Giá</button>
+            </div>
+
+            <div id="micro-321" class="micro-sub-tab-content active">
+                <div class="card-info">
+                    <h4>Nội dung 3.2.1a: Tổng quan 11 điều kiện giao hàng Incoterms® 2020</h4>
+                    <p>Incoterms® 2020 gồm 11 điều kiện, chia làm 2 nhóm chính dựa theo phương thức vận tải:</p>
+                </div>
+                <ul>
+                    <li><strong>Nhóm áp dụng cho mọi phương thức vận tải (Multi-modal Transport):</strong> EXW, FCA, CPT, CIP, DAP, DPU, DDP.</li>
+                    <li><strong>Nhóm áp dụng cho vận tải biển và đường thủy nội địa (Sea and Inland Waterway Transport):</strong> FAS, FOB, CFR, CIF.</li>
+                </ul>
+            </div>
+
+            <div id="micro-322" class="micro-sub-tab-content">
+                <div class="card-info">
+                    <h4>Nội dung 3.2.2b: Sự khác biệt giữa Chuyển Giao Rủi Ro và Chuyển Giao Chi Phí</h4>
+                    <p>Điểm mấu chốt khi đàm phán hợp đồng là phân biệt rõ thời điểm rủi ro hàng hóa chuyển từ người bán sang người mua và thời điểm người bán hết chịu chi phí.</p>
+                </div>
+                <ul>
+                    <li><strong>Nhóm E & F (EXW, FCA, FAS, FOB):</strong> Rủi ro và chi phí chuyển giao cùng lúc tại nơi đi.</li>
+                    <li><strong>Nhóm C (CFR, CIF, CPT, CIP):</strong> <em>Tách rời hai điểm chuyển giao!</em> Rủi ro chuyển tại nơi đi, chi phí người bán gánh tới cảng đến.</li>
+                    <li><strong>Nhóm D (DAP, DPU, DDP):</strong> Rủi ro và chi phí chuyển giao cùng lúc tại nơi đến.</li>
+                </ul>
+
+                <div class="sim-container">
+                    <div class="sim-title">🚢 Mô Phỏng Động: Điểm Chuyển Giao Rủi Ro & Chi Phí Incoterms® 2020</div>
+                    <div style="margin-bottom: 10px;">
+                        <label style="display:inline;">Chọn điều kiện giao hàng: </label>
+                        <select id="simIncotermSelect" onchange="runIncotermSim()" style="width: auto; display: inline-block;">
+                            <option value="EXW">EXW - Ex Works</option>
+                            <option value="FOB" selected>FOB - Free on Board</option>
+                            <option value="CFR">CFR - Cost and Freight</option>
+                            <option value="CIF">CIF - Cost Insurance and Freight</option>
+                            <option value="DDP">DDP - Delivered Duty Paid</option>
+                        </select>
+                    </div>
+
+                    <div class="incoterm-visual">
+                        <div class="ship-track">
+                            <div id="movingShip" class="moving-ship">🚢</div>
+                        </div>
+                        <div class="node">Kho Người Bán</div>
+                        <div class="node">Cảng Đi (POL)</div>
+                        <div class="node">Trên Tàu / Biển</div>
+                        <div class="node">Cảng Đích (POD)</div>
+                        <div class="node">Kho Người Mua</div>
+                    </div>
+
+                    <div id="incotermStatus" class="card-info" style="margin-top:15px; font-size:13px;"></div>
+                </div>
+            </div>
+
+            <div id="micro-323" class="micro-sub-tab-content">
+                <div class="card">
+                    <h4>Nội dung 3.2.3c: Yêu cầu mua bảo hiểm hàng hóa quốc tế</h4>
+                    <p>Trong 11 điều kiện Incoterms 2020, chỉ có 2 điều kiện bắt buộc người bán phải mua bảo hiểm cho lô hàng là <strong>CIF</strong> và <strong>CIP</strong>.</p>
+                </div>
+                <ul>
+                    <li><strong>CIF:</strong> Người bán mua bảo hiểm tối thiểu Mức C (ICC C).</li>
+                    <li><strong>CIP:</strong> Nâng cấp lên bảo hiểm Mức A (ICC A - All Risks).</li>
+                </ul>
+            </div>
+
+            <div id="micro-324" class="micro-sub-tab-content">
+                <div class="card-info">
+                    <h4>Nội dung 3.2.4d: Cơ cấu chi phí lô hàng & Ma trận chuyển đổi giá</h4>
+                </div>
+                <ul>
+                    <li><code>FOB</code> = EXW + Inland Trucking + Origin Local Charges + Customs Export</li>
+                    <li><code>CFR</code> = FOB + Ocean Freight</li>
+                    <li><code>CIF</code> = CFR / (1 - (R * 1.1))</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="sub-tab-33" class="sub-tab-content">
+            <div class="bold-title">3.3. Đàm phán trong giao dịch ngoại thương & Viết Email thương mại</div>
+            
+            <div class="card-info">
+                <h4>3.3.1. Các hình thức đàm phán thương mại quốc tế</h4>
+                <p>Đàm phán ngoại thương là quá trình thảo luận giữa Bên Bán và Bên Mua thuộc các quốc gia khác nhau nhằm thống nhất các điều khoản mua bán. Có 3 hình thức chính:</p>
+                <ul>
+                    <li><strong>Đàm phán qua thư từ (Business Correspondence):</strong> Hình thức phổ biến nhất trong TMQT, tiết kiệm chi phí, giúp các bên có thời gian cân nhắc và để lại bằng chứng pháp lý rõ ràng.</li>
+                    <li><strong>Đàm phán trực tiếp (Face-to-Face Negotiation):</strong> Áp dụng cho các hợp đồng quy mô lớn, phức tạp. Giúp giải quyết nhanh bất đồng và xây dựng niềm tin cá nhân.</li>
+                    <li><strong>Đàm phán qua điện thoại/hội nghị trực tuyến (Online Meeting):</strong> Linh hoạt, nhanh chóng nhưng cần xác nhận lại bằng email sau cuộc gọi.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>3.3.2. Quy trình các bước đàm phán giao dịch ngoại thương</h4>
+                <ol style="margin-left: 20px;">
+                    <li><strong>Inquiry (Hỏi hàng):</strong> Người mua gửi yêu cầu báo giá, quy cách kỹ thuật, số lượng và điều kiện giao hàng.</li>
+                    <li><strong>Offer / Quotation (Chào hàng / Báo giá):</strong> Người bán đưa ra đề nghị giao kết hợp đồng với các điều khoản cụ thể. <em>(Lưu ý: Chào hàng cố định - Firm Offer có giá trị ràng buộc pháp lý trong thời hạn nhất định).</em></li>
+                    <li><strong>Counter-Offer (Hoàn giá / Đặt giá đối chối):</strong> Người nhận chào hàng không chấp nhận toàn bộ mà đề xuất điều chỉnh giá hoặc điều khoản. Khi đó, hoàn giá hủy bỏ chào hàng ban đầu và trở thành một chào hàng mới.</li>
+                    <li><strong>Acceptance (Chấp nhận chào hàng):</strong> Sự đồng ý tuyệt đối, không điều kiện của bên nhận đối với toàn bộ nội dung chào hàng.</li>
+                    <li><strong>Confirmation (Xác nhận):</strong> Hai bên lập văn bản xác nhận lại các điều khoản đã thỏa thuận trước khi ký hợp đồng chính thức.</li>
+                </ol>
+            </div>
+
+            <div class="card-info">
+                <h4>3.3.3. Nguyên tắc 7Cs trong Email tiếng Anh thương mại chuẩn hóa</h4>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Clear (Rõ ràng):</strong> Thông điệp dễ hiểu, không gây hiểu lầm.</li>
+                    <li><strong>Concise (Ngắn gọn):</strong> Đi thẳng vào vấn đề, loại bỏ từ ngữ dư thừa.</li>
+                    <li><strong>Concrete (Cụ thể):</strong> Cung cấp số liệu, dữ kiện rõ ràng (ngày tháng, mã hàng, số tiền).</li>
+                    <li><strong>Correct (Chính xác):</strong> Chuẩn ngữ pháp, chính tả, thuật ngữ thương mại và số liệu.</li>
+                    <li><strong>Coherent (Mạch lạc):</strong> Ý tưởng logic, chuyển đoạn mượt mà.</li>
+                    <li><strong>Complete (Đầy đủ):</strong> Cung cấp đầy đủ thông tin để người nhận đưa ra quyết định ngay.</li>
+                    <li><strong>Courteous (Lịch sự):</strong> Dùng văn phong tôn trọng, hợp tác, chuyên nghiệp.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>3.3.4. Ứng dụng Prompt AI (ChatGPT/Claude) trong soạn Email ngoại thương</h4>
+                <p>Sử dụng trí tuệ nhân tạo để tối ưu thời gian viết email, kiểm tra lỗi và nâng cao văn phong đàm phán. Cấu trúc Prompt chuẩn bao gồm:</p>
+                <code>[Vai trò] You are a Senior International Trade Manager.
+[Bối cảnh] We are a Vietnamese exporter offering Coffee Beans to an EU buyer.
+[Nhiệm vụ] Write a professional Counter-Offer email responding to their request for a 10% discount.
+[Yêu cầu] Refuse the 10% price cut politely based on rising raw material costs, but offer a 3% discount if they increase the order volume to 2 containers (36 MT). Use 7Cs principles and Incoterms 2020.</code>
+            </div>
+        </div>
+
+        <div id="sub-tab-34" class="sub-tab-content">
+            <div class="bold-title">3.4. Soạn thảo Hợp đồng Thương mại Quốc tế (Sales Contract)</div>
+            
+            <div class="card-info">
+                <h4>3.4.1. Khái quát chung về Hợp đồng Mua bán Hàng hóa Quốc tế</h4>
+                <p>Hợp đồng TMQT là sự thỏa thuận giữa các bên có trụ sở thương mại ở các quốc gia khác nhau, theo đó bên bán có nghĩa vụ giao hàng, chuyển quyền sở hữu và chứng từ liên quan, bên mua có nghĩa vụ thanh toán và nhận hàng.</p>
+                <ul>
+                    <li><strong>Cơ sở pháp lý điều chỉnh:</strong> Công ước Viên 1980 về Hợp đồng mua bán hàng hóa quốc tế (CISG 1980), Luật Thương mại Việt Nam 2005, Án lệ và Tập quán thương mại quốc tế (Incoterms®, UCP 600).</li>
+                    <li><strong>Hình thức hợp đồng:</strong> Theo Luật TM Việt Nam, hợp đồng ngoại thương phải được lập thành văn bản (Document) hoặc các hình thức có giá trị pháp lý tương đương (Email, Fax, EDI).</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>3.4.2. Cấu trúc tiêu chuẩn của một Hợp đồng Ngoại thương</h4>
+                <p>Một Hợp đồng xuất nhập khẩu hoàn chỉnh thường bao gồm 3 phần chính:</p>
+                <ol style="margin-left: 20px;">
+                    <li><strong>Phần mở đầu (Preamble):</strong> Tên hợp đồng, Số hợp đồng, Ngày tháng và Địa điểm ký kết, Thông tin pháp lý của Bên Bán (Seller) và Bên Mua (Buyer) - Mã số thuế, Đại diện pháp luật, Địa chỉ, Tài khoản ngân hàng.</li>
+                    <li><strong>Các điều khoản thương mại chính (Operative Clauses):</strong>
+                        <ul>
+                            <li><em>Commodity (Tên hàng):</em> Tên thương mại, tên khoa học, mã HS Code.</li>
+                            <li><em>Quality/Specification (Phẩm chất/Quy cách):</em> Tiêu chuẩn chất lượng, độ ẩm, tỷ lệ tạp chất, mẫu hàng (Sample).</li>
+                            <li><em>Quantity (Số lượng):</em> Trọng lượng, số đếm, điều khoản dung sai số lượng (Tolerance Clause: e.g., ±5% at Seller's option).</li>
+                            <li><em>Price & Incoterms (Giá cả):</em> Đơn giá, đồng tiền thanh toán, điều kiện Incoterms 2020 và cảng/địa điểm quy định.</li>
+                            <li><em>Shipment/Delivery (Giao hàng):</em> Thời hạn giao hàng, cảng xếp/dỡ, giao hàng từng phần (Partial shipment), chuyển tải (Transhipment).</li>
+                            <li><em>Payment (Thanh toán):</em> Phương thức (T/T, L/C, D/P), thời hạn thanh toán, ngân hàng thụ hưởng.</li>
+                            <li><em>Packing & Marking (Bao bì & Ký mã hiệu):</em> Quy cách đóng gói, nhãn mác thùng carton/container.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Các điều khoản pháp lý chung (Legal & Boilerplate Clauses):</strong>
+                        <ul>
+                            <li><em>Force Majeure (Bất khả kháng):</em> Định nghĩa sự kiện bất khả kháng (thiên tai, chiến tranh, dịch bệnh) và thủ tục miễn trách nhiệm.</li>
+                            <li><em>Claim (Khiếu nại):</em> Thời hạn, thủ tục gửi khiếu nại và biên bản kiểm định chất lượng/số lượng.</li>
+                            <li><em>Arbitration & Applicable Law (Trọng tài & Luật áp dụng):</em> Cơ quan giải quyết tranh chấp (VIAC, SIAC, ICC) và hệ thống luật điều chỉnh hợp đồng.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        </div>
+
+        <div id="sub-tab-35" class="sub-tab-content">
+            <div class="bold-title">3.5. Thẩm định Hợp đồng (Contract Audit) & Quản trị bẫy pháp lý</div>
+            
+            <div class="card-alert">
+                <h4>3.5.1. Nhận diện các bẫy pháp lý thường gặp trong Hợp đồng Ngoại thương</h4>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Bẫy 1: Viết sai tên thuật ngữ Incoterms:</strong> Ví dụ ghi "FOB Warehouse" hoặc "CIF Cat Lai Port". Incoterms FOB chỉ áp dụng tại Cảng đi, không áp dụng tại Kho; CIF áp dụng cho đường biển, nếu đi đường hàng không/đường bộ phải dùng CIP.</li>
+                    <li><strong>Bẫy 2: Thiếu điều khoản Dung sai (Tolerance) số lượng:</strong> Đối với hàng nông sản, khoáng sản, sản lượng thực tế giao luôn biến động. Thiếu điều khoản dung sai ±5% hoặc ±10% sẽ khiến bên bán bị quy vào lỗi vi phạm hợp đồng do giao thiếu/thừa hàng.</li>
+                    <li><strong>Bẫy 3: Rủi ro phương thức thanh toán T/T trả sau (Deferred T/T):</strong> Bên mua yêu cầu nhận chứng từ gốc trước, thanh toán sau 30-60 ngày. Nguy cơ bên mua lấy hàng rồi cố tình chây ỳ, xù nợ.</li>
+                    <li><strong>Bẫy 4: Lựa chọn Tòa án địa phương của nước người mua:</strong> Nếu xảy ra tranh chấp, chi phí theo đuổi kiện tụng tại Tòa án nước ngoài vô cùng đắt đỏ và bất lợi. Đơn vị xuất khẩu nên ưu tiên Trọng tài thương mại quốc tế (VIAC hoặc SIAC) tại nước thứ ba trung lập.</li>
+                    <li><strong>Bẫy 5: Bỏ trống hoặc mập mờ điều khoản Bất khả kháng (Force Majeure):</strong> Không quy định nghĩa vụ thông báo và cung cấp chứng nhận Bất khả kháng từ Phòng Thương mại (VCCI) trong vòng 7-14 ngày.</li>
+                </ul>
+            </div>
+
+            <div class="card-info">
+                <h4>3.5.2. Kỹ năng Thẩm định Hợp đồng (Contract Audit) với MS Word</h4>
+                <p>Quy trình thẩm định và rà soát hợp đồng chuyên nghiệp dành cho Chuyên viên Xuất nhập khẩu:</p>
+                <ol style="margin-left: 20px;">
+                    <li><strong>Sử dụng công cụ Track Changes (Ctrl + Shift + E):</strong> Bật tính năng theo dõi chỉnh sửa trong MS Word để mọi thao tác sửa đổi, xóa, thêm từ ngữ pháp lý đều được lưu vết minh bạch.</li>
+                    <li><strong>Thêm chú thích rủi ro (Insert Comment):</strong> Đánh dấu các câu chữ bất lợi hoặc mập mờ và chèn chú thích phân tích lý do pháp lý/chi phí gia tăng để trình Ban Giám đốc hoặc gửi phản hồi cho đối tác.</li>
+                    <li><strong>Rà soát đối chiếu 3 bên (Cross-check Audit):</strong> Đảm bảo sự khớp đúng 100% về Tên hàng, Số lượng, Đơn giá và Số tiền giữa <em>Hợp đồng (Contract) - Báo giá (Quotation) - L/C (Thư tín dụng)</em>. Sự bất hợp lệ về từ ngữ giữa các chứng từ này sẽ dẫn đến việc Ngân hàng từ chối thanh toán L/C.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-skills-practice" class="tab-content">
+        <div class="card-info">
+            <h2>THỰC HÀNH KỸ NĂNG SOẠN THẢO VĂN BẢN THƯƠNG MẠI & TÍNH TOÁN LOGISTICS</h2>
+            <p>Học viên lựa chọn phần thực hành viết Email, soạn thảo Hợp đồng, Lập phương án kinh doanh hoặc Vận dụng Incoterms® 2020 tính chi phí Logistics, điền thông tin vào form để sinh văn bản tự động và in ra tệp PDF nộp cho Giảng viên.</p>
+        </div>
+
+        <div class="sub-nav-tabs">
+            <button class="sub-tab-btn active" onclick="openPracticeSubTab(event, 'prac-email')">1. THỰC HÀNH VIẾT EMAIL THƯƠNG MẠI</button>
+            <button class="sub-tab-btn" onclick="openPracticeSubTab(event, 'prac-contract')">2. THỰC HÀNH SOẠN THẢO HỢP ĐỒNG</button>
+            <button class="sub-tab-btn" onclick="openPracticeSubTab(event, 'prac-bizplan')">3. LẬP PHƯƠNG ÁN KINH DOANH XNK</button>
+            <button class="sub-tab-btn" onclick="openPracticeSubTab(event, 'prac-incoterms-calc')">4. VẬN DỤNG INCOTERMS® 2020 TÍNH CHI PHÍ LOGISTICS</button>
+        </div>
+
+        <div id="prac-email" class="sub-tab-content active">
+            <div class="card">
+                <h3>Hướng dẫn & Cấu trúc chuẩn Email Thương mại Chuyên nghiệp</h3>
+                <p>Viết email thương mại chuyên nghiệp là kỹ năng quan trọng. Một email chuẩn cần cấu trúc 6 phần:</p>
+                <ul style="margin-left:20px; font-size:14px; margin-top:5px;">
+                    <li><strong>1. Subject Line:</strong> Ngắn gọn, nêu mục đích ([Công ty] + Mục đích).</li>
+                    <li><strong>2. Salutation:</strong> Trang trọng (Kính gửi / Dear Mr./Ms.) hoặc thân thiện (Chào / Hi).</li>
+                    <li><strong>3. Opening:</strong> Nêu rõ lý do viết email trực tiếp, lịch sự.</li>
+                    <li><strong>4. Main Body:</strong> Áp dụng nguyên tắc 7Cs, đi thẳng vấn đề, dùng bullet points.</li>
+                    <li><strong>5. Closing:</strong> Lời chúc, lời cảm ơn & Yêu cầu hành động (CTA).</li>
+                    <li><strong>6. Signature:</strong> Họ tên, chức vụ, tên công ty, SĐT, Email, Website.</li>
+                </ul>
+            </div>
+
+            <div class="practice-grid">
+                <div>
+                    <h4 style="color:var(--dark-blue); margin-bottom:10px;">✍️ Mẫu Form Điền Thông Tin Email</h4>
+                    
+                    <div class="form-group">
+                        <label>Loại Email Mẫu:</label>
+                        <select id="emTemplateType" onchange="loadEmailTemplate()">
+                            <option value="quotation">1. Thư Báo Giá / Chào Hàng (Quotation)</option>
+                            <option value="inquiry">2. Thư Hỏi Hàng (Inquiry)</option>
+                            <option value="counter">3. Thư Hoàn Giá (Counter-Offer)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tiêu đề Email (Subject Line):</label>
+                        <input type="text" id="emSubject" oninput="renderEmailOutput()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Lời chào (Salutation):</label>
+                        <input type="text" id="emSalutation" oninput="renderEmailOutput()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nội dung chính Email (Body Text):</label>
+                        <textarea id="emBody" style="min-height: 150px;" oninput="renderEmailOutput()"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Chữ ký Email (Signature):</label>
+                        <textarea id="emSignature" style="min-height: 80px;" oninput="renderEmailOutput()"></textarea>
+                    </div>
+                </div>
+
+                <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <h4 style="color:var(--dark-blue);">📄 Xem Trước Email Thương Mại</h4>
+                        <button class="btn-success" onclick="printPracticeDoc('emailDoc')">🖨️ In / Export PDF Nộp Bài</button>
+                    </div>
+
+                    <div id="emailDoc" class="paper-preview printable-area">
+                        <div style="border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 15px;">
+                            <strong>BÀI THỰC HÀNH: VIẾT EMAIL THƯƠNG MẠI QUỐC TẾ</strong><br>
+                            <span>Sinh viên thực hiện: <strong id="pdfEmStudentName">....................</strong> - MSSV: <strong id="pdfEmStudentId">....................</strong></span>
+                        </div>
+
+                        <p><strong>Subject:</strong> <span id="prevEmSubject">...</span></p>
+                        <hr style="margin: 10px 0; border:0; border-top: 1px solid #ccc;">
+                        
+                        <p id="prevEmSalutation" style="margin-bottom: 12px; font-weight: bold;">...</p>
+                        
+                        <div id="prevEmBody" style="white-space: pre-wrap; margin-bottom: 20px;">...</div>
+                        
+                        <div id="prevEmSignature" style="border-top: 1px dashed #666; padding-top: 10px; font-style: italic; white-space: pre-wrap;">...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MỤC 2: THỰC HÀNH SOẠN THẢO HỢP ĐỒNG MUA BÁN HÀNG HÓA QUỐC TẾ (ĐÃ NÂNG CẤP ĐẦY ĐỦ CÁC Ô NHẬP LIỆU REAL-WORLD) -->
+        <div id="prac-contract" class="sub-tab-content">
+            <div class="card">
+                <h3>2. Thực Hành Soạn Thảo Hợp Đồng Mua Bán Hàng Hóa Quốc Tế Thực Tế (Sales Contract)</h3>
+                <p>Học viên hãy điền đầy đủ các trường thông tin chi tiết dưới đây (Bên bán, Bên mua, Chi tiết lô hàng, Giá cả, Thanh toán, Bao bì, Giao hàng và Các điều khoản pháp lý) để phần mềm tự động xuất Hợp đồng Thương mại Quốc tế chuẩn A4 chuyên nghiệp.</p>
+            </div>
+
+            <div class="practice-grid">
+                <div>
+                    <h4 style="color:var(--dark-blue); margin-bottom:10px;">✍️ Bảng Điền Thông Tin Điều Khoản Hợp Đồng</h4>
+                    
+                    <div class="form-section-title">THÔNG TIN CHUNG HỢP ĐỒNG</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Số Hợp Đồng (Contract No):</label>
+                            <input type="text" id="ctNo" value="SC-2023/VIE-USA/008" oninput="renderContractOutput()">
+                        </div>
+                        <div class="form-group">
+                            <label>Ngày Ký (Date):</label>
+                            <input type="text" id="ctDate" value="October 25, 2023" oninput="renderContractOutput()">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Địa Điểm Ký Kết (Place of Signing):</label>
+                        <input type="text" id="ctPlace" value="Ho Chi Minh City, Vietnam" oninput="renderContractOutput()">
+                    </div>
+
+                    <div class="form-section-title">BÊN BÁN (THE SELLER)</div>
+                    <div class="form-group">
+                        <label>Tên Công Ty (Company Name):</label>
+                        <input type="text" id="ctSellerName" value="VIETNAM AGRI EXPORT CO., LTD" oninput="renderContractOutput()">
+                    </div>
+                    <div class="form-group">
+                        <label>Địa Chỉ Head Office:</label>
+                        <input type="text" id="ctSellerAddr" value="123 Nguyen Hue Boulevard, District 1, Ho Chi Minh City, Vietnam" oninput="renderContractOutput()">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Điện thoại / Fax / Email:</label>
+                            <input type="text" id="ctSellerContact" value="+84 28 3829 9999 | sales@vietagri.com.vn" oninput="renderContractOutput()">
+                        </div>
+                        <div class="form-group">
+                            <label>Mã Số Thuế (Tax Code):</label>
+                            <input type="text" id="ctSellerTax" value="0301234567" oninput="renderContractOutput()">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Người Đại Diện (Represented by):</label>
+                            <input type="text" id="ctSellerRep" value="Mr. Nguyen Van A - General Director" oninput="renderContractOutput()">
+                        </div>
+                        <div class="form-group">
+                            <label>Tài Khoản Ngân Hàng (Bank Account):</label>
+                            <input type="text" id="ctSellerBank" value="0071000123456 at Vietcombank, HCMC Branch" oninput="renderContractOutput()">
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">BÊN MUA (THE BUYER)</div>
+                    <div class="form-group">
+                        <label>Tên Công Ty (Company Name):</label>
+                        <input type="text" id="ctBuyerName" value="GLOBAL IMPORT & TRADING LLC" oninput="renderContractOutput()">
+                    </div>
+                    <div class="form-group">
+                        <label>Địa Chỉ Head Office:</label>
+                        <input type="text" id="ctBuyerAddr" value="456 Commerce Way, Suite 800, Los Angeles, CA 90001, USA" oninput="renderContractOutput()">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Điện thoại / Email:</label>
+                            <input type="text" id="ctBuyerContact" value="+1 310 555 0199 | import@globaltrade.com" oninput="renderContractOutput()">
+                        </div>
+                        <div class="form-group">
+                            <label>Mã Thuế / Business Registration:</label>
+                            <input type="text" id="ctBuyerTax" value="US-958473201" oninput="renderContractOutput()">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Người Đại Diện (Represented by):</label>
+                            <input type="text" id="ctBuyerRep" value="Mr. David R. Smith - Purchasing Director" oninput="renderContractOutput()">
+                        </div>
+                        <div class="form-group">
+                            <label>Tài Khoản Ngân Hàng (Bank Account):</label>
+                            <input type="text" id="ctBuyerBank" value="9876543210 at Bank of America, LA Branch" oninput="renderContractOutput()">
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">CHI TIẾT ĐIỀU KHOẢN HÀNG HÓA & THƯƠNG MẠI</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tên Hàng Hóa (Commodity):</label>
+                            <input type="text" id="ctCommodity" value="Vietnamese Black Pepper" oninput="renderContractOutput()">
+                        </div>
+                        <div class="form-group">
+                            <label>Mã HS Code:</label>
+                            <input type="text" id="ctHsCode" value="0904.11.20" oninput="renderContractOutput()">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Quy Cách Phẩm Chất (Quality & Specification):</label>
+                        <textarea id="ctSpec" oninput="renderContractOutput()">FAQ Standard, Density: 550 g/l min, Moisture: 13.5% max, Foreign matter: 0.5% max, Mouldy beans: 1.0% max.</textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Số Lượng (Quantity):</label>
+                            <input type="text" id="ctQty" value="20 Metric Tons (20 MT)" oninput="renderContractOutput()">
+                        </div>
+                        <div class="form-group">
+                            <label>Dung Sai Số Lượng (Tolerance):</label>
+                            <input type="text" id="ctTolerance" value="+/- 5% at Seller's option" oninput="renderContractOutput()">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Đơn Giá (Unit Price):</label>
+                            <input type="text" id="ctUnitPrice" value="USD 3,500.00 / MT" oninput="renderContractOutput()">
+                        </div>
+                        <div class="form-group">
+                            <label>Tổng Giá Trị (Total Amount):</label>
+                            <input type="text" id="ctTotalAmount" value="USD 70,000.00 (Say: Seventy Thousand US Dollars only)" oninput="renderContractOutput()">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Điều Kiện Giao Hàng (Incoterms 2020):</label>
+                        <input type="text" id="ctIncoterm" value="FOB Cat Lai Port, Ho Chi Minh City, Vietnam (Incoterms 2020)" oninput="renderContractOutput()">
+                    </div>
+
+                    <div class="form-section-title">VẬN CHUYỂN, BẢO HIỂM & THANH TOÁN</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Cảng Đi / Cảng Xếp (POL):</label>
+                            <input type="text" id="ctPol" value="Cat Lai Port, Ho Chi Minh City, Vietnam" oninput="renderContractOutput()">
+                        </div>
+                        <div class="form-group">
+                            <label>Cảng Đến / Cảng Dỡ (POD):</label>
+                            <input type="text" id="ctPod" value="Los Angeles Port, California, USA" oninput="renderContractOutput()">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Thời Hạn Giao Hàng (Time of Shipment):</label>
+                            <input type="text" id="ctShipTime" value="Not later than November 30, 2023" oninput="renderContractOutput()">
+                        </div>
+                        <div class="form-group">
+                            <label>Giao Hàng Từng Phần & Chuyển Tải:</label>
+                            <input type="text" id="ctShipType" value="Partial shipment: Not Allowed | Transhipment: Allowed" oninput="renderContractOutput()">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Quy Cách Bao Bì & Ký Mã Hiệu (Packing & Marking):</label>
+                        <textarea id="ctPacking" oninput="renderContractOutput()">Packed in 50 kg net single PP bags with inner PE liner. Shipping Mark: "BLACK PEPPER / SC-2023/VIE-USA/008 / NET 50KG / MADE IN VIETNAM" marked on both sides.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Phương Thức Thanh Toán (Terms of Payment):</label>
+                        <textarea id="ctPayment" oninput="renderContractOutput()">By 100% Irrevocable Letter of Credit (L/C) at sight, opened through a First Class International Bank, in favor of the Seller, valid for 45 days from the date of issuance.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Bộ Chứng Từ Thanh Toán Yêu Cầu (Documents Required):</label>
+                        <textarea id="ctDocs" oninput="renderContractOutput()">1. Full set (3/3) Clean Shipped on Board Ocean Bill of Lading.
+2. Signed Commercial Invoice in 03 originals.
+3. Detailed Packing List in 03 originals.
+4. Certificate of Origin Form B issued by VCCI.
+5. Phytosanitary Certificate issued by Ministry of Agriculture, Vietnam.</textarea>
+                    </div>
+
+                    <div class="form-section-title">ĐIỀU KHOẢN PHÁP LÝ & TRANH CHẤP</div>
+                    <div class="form-group">
+                        <label>Phạt Vi Phạm & Khiếu Nại (Penalty & Claims):</label>
+                        <textarea id="ctPenalty" oninput="renderContractOutput()">Late shipment penalty shall be 0.5% of total delayed value per week, but not exceed 5% of total contract value. Claims concerning quantity/quality must be lodged within 30 days after arrival of goods at port of destination.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Bất Khả Kháng (Force Majeure):</label>
+                        <textarea id="ctForceMajeure" oninput="renderContractOutput()">Neither party shall be liable for non-performance resulting from acts of God, wars, strikes, or epidemics. The affected party must notify the other within 7 days with official certificate issued by Chamber of Commerce.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Trọng Tài Giải Quyết Tranh Chấp & Luật Áp Dụng (Arbitration & Law):</label>
+                        <textarea id="ctArbitration" oninput="renderContractOutput()">Any dispute arising out of or in connection with this contract shall be referred to and finally resolved by the Vietnam International Arbitration Centre (VIAC) in Ho Chi Minh City. Applicable Law: CISG 1980.</textarea>
+                    </div>
+                </div>
+
+                <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <h4 style="color:var(--dark-blue);">📄 Xem Trước Văn Bản Hợp Đồng (A4 Standard)</h4>
+                        <button class="btn-success" onclick="printPracticeDoc('contractDoc')">🖨️ In / Export PDF Nộp Bài</button>
+                    </div>
+
+                    <div id="contractDoc" class="paper-preview printable-area">
+                        <div style="border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 12px;">
+                            <strong>BÀI THỰC HÀNH: SOẠN THẢO HỢP ĐỒNG THƯƠNG MẠI QUỐC TẾ</strong><br>
+                            <span>Sinh viên thực hiện: <strong id="pdfCtStudentName">....................</strong> - MSSV: <strong id="pdfCtStudentId">....................</strong></span>
+                        </div>
+
+                        <h3 style="text-align:center; margin-bottom:3px; text-transform:uppercase;">CONTRACT FOR PURCHASE AND SALE OF GOODS</h3>
+                        <p style="text-align:center; font-style:italic; margin-bottom:12px; font-size:10pt;">
+                            Contract No: <span id="prevCtNo" style="font-weight:bold;">...</span> | Date: <span id="prevCtDate">...</span> | Place: <span id="prevCtPlace">...</span>
+                        </p>
+
+                        <div style="margin-bottom:10px; font-size:10pt;">
+                            <p style="text-decoration:underline; font-weight:bold;">THE SELLER (PARTY A):</p>
+                            <p><strong>Company:</strong> <span id="prevCtSellerName">...</span></p>
+                            <p><strong>Address:</strong> <span id="prevCtSellerAddr">...</span></p>
+                            <p><strong>Tel/Email:</strong> <span id="prevCtSellerContact">...</span> | <strong>Tax Code:</strong> <span id="prevCtSellerTax">...</span></p>
+                            <p><strong>Represented by:</strong> <span id="prevCtSellerRep">...</span></p>
+                            <p><strong>Bank Account:</strong> <span id="prevCtSellerBank">...</span></p>
+                        </div>
+
+                        <div style="margin-bottom:12px; font-size:10pt;">
+                            <p style="text-decoration:underline; font-weight:bold;">THE BUYER (PARTY B):</p>
+                            <p><strong>Company:</strong> <span id="prevCtBuyerName">...</span></p>
+                            <p><strong>Address:</strong> <span id="prevCtBuyerAddr">...</span></p>
+                            <p><strong>Tel/Email:</strong> <span id="prevCtBuyerContact">...</span> | <strong>Tax/Reg Code:</strong> <span id="prevCtBuyerTax">...</span></p>
+                            <p><strong>Represented by:</strong> <span id="prevCtBuyerRep">...</span></p>
+                            <p><strong>Bank Account:</strong> <span id="prevCtBuyerBank">...</span></p>
+                        </div>
+
+                        <p style="font-style:italic; font-size:10pt; margin-bottom:8px;">The Seller and Buyer agree to enter into this international sales contract on the following terms and conditions:</p>
+
+                        <table class="report-table">
+                            <tr>
+                                <th style="width:25%;">ARTICLE</th>
+                                <th style="width:75%;">DESCRIPTION & SPECIFICATION DETAILS</th>
+                            </tr>
+                            <tr>
+                                <td><strong>Art 1: Commodity & HS Code</strong></td>
+                                <td><span id="prevCtCommodity" style="font-weight:bold;">...</span> (HS Code: <span id="prevCtHsCode">...</span>)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Art 2: Quality & Specifications</strong></td>
+                                <td id="prevCtSpec" style="white-space: pre-wrap;">...</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Art 3: Quantity & Tolerance</strong></td>
+                                <td><span id="prevCtQty" style="font-weight:bold;">...</span> (Tolerance: <span id="prevCtTolerance">...</span>)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Art 4: Unit Price & Total Value</strong></td>
+                                <td>Unit Price: <span id="prevCtUnitPrice" style="font-weight:bold;">...</span><br>Total Amount: <span id="prevCtTotalAmount" style="font-weight:bold;">...</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Art 5: Delivery & Incoterms</strong></td>
+                                <td>Delivery Condition: <span id="prevCtIncoterm" style="font-weight:bold;">...</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Art 6: Shipment Terms</strong></td>
+                                <td>
+                                    POL: <span id="prevCtPol">...</span> | POD: <span id="prevCtPod">...</span><br>
+                                    Shipment Time: <span id="prevCtShipTime">...</span><br>
+                                    <span id="prevCtShipType">...</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Art 7: Packing & Marking</strong></td>
+                                <td id="prevCtPacking" style="white-space: pre-wrap;">...</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Art 8: Terms of Payment</strong></td>
+                                <td id="prevCtPayment" style="white-space: pre-wrap;">...</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Art 9: Documents Required</strong></td>
+                                <td id="prevCtDocs" style="white-space: pre-wrap;">...</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Art 10: Penalty & Claim</strong></td>
+                                <td id="prevCtPenalty" style="white-space: pre-wrap;">...</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Art 11: Force Majeure</strong></td>
+                                <td id="prevCtForceMajeure" style="white-space: pre-wrap;">...</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Art 12: Arbitration & Law</strong></td>
+                                <td id="prevCtArbitration" style="white-space: pre-wrap;">...</td>
+                            </tr>
+                        </table>
+
+                        <p style="font-size:9pt; font-style:italic; margin-top:5px;">This Contract is made in 04 original copies in English language, 02 copies for each party, having equal legal validity.</p>
+
+                        <div style="display:flex; justify-content:space-between; margin-top:25px; text-align:center;">
+                            <div style="width:45%;">
+                                <strong>FOR AND ON BEHALF OF THE SELLER</strong><br>
+                                <span style="font-size:9pt; font-style:italic;">(Sign, stamp & full name)</span>
+                                <div style="height:50px;"></div>
+                            </div>
+                            <div style="width:45%;">
+                                <strong>FOR AND ON BEHALF OF THE BUYER</strong><br>
+                                <span style="font-size:9pt; font-style:italic;">(Sign, stamp & full name)</span>
+                                <div style="height:50px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="prac-bizplan" class="sub-tab-content">
+            <div class="card">
+                <h3>Thực Hành Lập Phương Án Kinh Doanh Xuất Nhập Khẩu (Export Business Plan)</h3>
+                <p>Nhập thông tin sản phẩm, chi phí đầu vào và cước vận chuyển để tự động phân tích điểm hòa vốn và lợi nhuận của phương án kinh doanh.</p>
+            </div>
+
+            <div class="practice-grid">
+                <div>
+                    <h4 style="color:var(--dark-blue); margin-bottom:10px;">📊 Nhập Thông Số Phương Án Kinh Doanh</h4>
+                    
+                    <div class="form-group">
+                        <label>Tên Phương Án / Dự Án:</label>
+                        <input type="text" id="bpTitle" value="Xuất khẩu Cà phê Robusta sang Thị trường Đức" oninput="renderBizPlanOutput()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mã HS Code & Thị Trường Mục Tiêu:</label>
+                        <div style="display:flex; gap:10px;">
+                            <input type="text" id="bpHsCode" value="0901.11" placeholder="HS Code" oninput="renderBizPlanOutput()">
+                            <input type="text" id="bpMarket" value="Hamburg, Đức (EU)" placeholder="Thị trường" oninput="renderBizPlanOutput()">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Sản Lượng Xuất Khẩu (Tấn / MT):</label>
+                        <input type="number" id="bpQty" value="100" oninput="renderBizPlanOutput()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Giá Mua Gom Đầu Vào / Tấn (COGS - USD/MT):</label>
+                        <input type="number" id="bpCogs" value="2100" oninput="renderBizPlanOutput()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Chi Phí Bao Bì & Đóng Gói / Tấn (USD/MT):</label>
+                        <input type="number" id="bpPacking" value="80" oninput="renderBizPlanOutput()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Chi Phí Nội Địa / Lô Hàng (Local Charges & Trucking - USD):</label>
+                        <input type="number" id="bpLocal" value="1500" oninput="renderBizPlanOutput()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Cước Vận Chuyển Biển Quốc Tế / Container (Ocean Freight - USD):</label>
+                        <input type="number" id="bpFreight" value="2500" oninput="renderBizPlanOutput()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Chi Phí Bán Hàng & Quản Lý Định Phí (Fixed Overhead Costs - USD):</label>
+                        <input type="number" id="bpFixed" value="5000" oninput="renderBizPlanOutput()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Giá Bán Dự Kiến CIF / Tấn (USD/MT):</label>
+                        <input type="number" id="bpPrice" value="2600" oninput="renderBizPlanOutput()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Dự Báo Rủi Ro & Biện Pháp Quản Trị:</label>
+                        <textarea id="bpRisks" oninput="renderBizPlanOutput()">1. Rủi ro biến động giá nguyên liệu cà phê trong nước: Sử dụng hợp đồng tương lai (Futures).
+2. Rủi ro tỷ giá USD/VND: Thực hiện giao dịch kỳ hạn Forward hợp đồng hối đoái.
+3. Rủi ro chậm thanh toán: Áp dụng phương thức thanh toán L/C hối phiếu trả ngay.</textarea>
+                    </div>
+                </div>
+
+                <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <h4 style="color:var(--dark-blue);">📄 Báo Cáo Phương Án Kinh Doanh</h4>
+                        <button class="btn-success" onclick="printPracticeDoc('bizPlanDoc')">🖨️ In / Export PDF Nộp Bài</button>
+                    </div>
+
+                    <div id="bizPlanDoc" class="paper-preview printable-area">
+                        <div style="border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 15px;">
+                            <strong>BÀI THỰC HÀNH: LẬP PHƯƠNG ÁN KINH DOANH XUẤT NHẬP KHẨU</strong><br>
+                            <span>Sinh viên thực hiện: <strong id="pdfBpStudentName">....................</strong> - MSSV: <strong id="pdfBpStudentId">....................</strong></span>
+                        </div>
+
+                        <h3 style="text-align:center; margin-bottom:5px; text-transform:uppercase;">PHƯƠNG ÁN KINH DOANH XUẤT KHẨU</h3>
+                        <p style="text-align:center; font-weight:bold; margin-bottom:15px;" id="prevBpTitle">...</p>
+
+                        <p><strong>1. Thông tin chung lô hàng:</strong></p>
+                        <ul>
+                            <li>Mã HS Code: <span id="prevBpHsCode">...</span> | Thị trường mục tiêu: <span id="prevBpMarket">...</span></li>
+                            <li>Quy mô xuất khẩu: <strong id="prevBpQty">...</strong> MT</li>
+                        </ul>
+
+                        <p style="margin-top:10px;"><strong>2. Bảng Phân Tích Chi Phí & Điểm Hòa Vốn:</strong></p>
+                        <table class="report-table">
+                            <tr>
+                                <th>HẠNG MỤC CHI PHÍ / CHỈ TIÊU</th>
+                                <th>GÍA TRỊ (USD)</th>
+                            </tr>
+                            <tr>
+                               <td>Tổng Tiền Hàng Đầu Vào (COGS)</td>
+                               <td id="bpResTotalCogs">0 USD</td>
+                            </tr>
+                            <tr>
+                               <td>Tổng Chi Phí Đóng Gói & Bao Bì</td>
+                               <td id="bpResTotalPacking">0 USD</td>
+                            </tr>
+                            <tr>
+                               <td>Chi Phí Local Charges & Customs</td>
+                               <td id="bpResLocal">0 USD</td>
+                            </tr>
+                            <tr>
+                               <td>Cước Vận Chuyển Biển (Ocean Freight)</td>
+                               <td id="bpResFreight">0 USD</td>
+                            </tr>
+                            <tr>
+                               <td>Chi Phí Quản Lý & Bán Hàng (Fixed Cost)</td>
+                               <td id="bpResFixed">0 USD</td>
+                            </tr>
+                            <tr style="background-color:#e1f5fe; font-weight:bold;">
+                               <td>TỔNG CHI PHÍ DỰ KIẾN (TOTAL COST)</td>
+                               <td id="bpResTotalCost">0 USD</td>
+                            </tr>
+                            <tr style="background-color:#fffde7; font-weight:bold;">
+                               <td>TỔNG DOANH THU DỰ KIẾN (TOTAL REVENUE)</td>
+                               <td id="bpResTotalRevenue">0 USD</td>
+                            </tr>
+                            <tr style="background-color:#e8f5e9; font-weight:bold; color:#2e7d32;">
+                               <td>LỢI NHUẬN GỘP DỰ KIẾN (GROSS PROFIT)</td>
+                               <td id="bpResGrossProfit">0 USD</td>
+                            </tr>
+                            <tr>
+                               <td>Tỷ Suất Lợi Nhuận / Doanh Thu (Margin %)</td>
+                               <td id="bpResMargin">0%</td>
+                            </tr>
+                            <tr>
+                               <td>Sản Lượng Hòa Vốn (Break-even Volume)</td>
+                               <td id="bpResBreakEven">0 MT</td>
+                            </tr>
+                        </table>
+
+                        <p><strong>3. Đánh Giá Rủi Ro & Phương Án Quản Trị:</strong></p>
+                        <div id="prevBpRisks" style="font-size:11pt;">...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="prac-incoterms-calc" class="sub-tab-content">
+            <div class="card">
+                <h3>4. Thực Hành Vận Dụng Incoterms® 2020 Trong Tính Toán Chi Phí Logistics Ngoại Thương</h3>
+                <p>Nội dung này giúp học viên nắm vững quy trình phân bổ chi phí logistics qua các mắt xích vận tải, từ đó vận dụng các công thức chuẩn mực của Incoterms® 2020 để tự động tính toán cấu thành giá chào hàng (EXW, FCA, FOB, CFR, CIF, DDP...) và xuất file PDF báo cáo chuẩn A4 nộp cho Giảng viên.</p>
+            </div>
+
+            <div class="card-info" style="margin-bottom: 20px;">
+                <h4 style="color:var(--dark-blue); margin-bottom:8px;">📌 Quy Trình & Nội Dung Cần Thực Hiện Khi Vận Dụng Incoterms® 2020:</h4>
+                <ol style="margin-left: 20px; font-size: 13px;">
+                    <li><strong>Bước 1 - Xác định giá gốc tại xưởng (EXW):</strong> Bao gồm Giá thành sản xuất (COGS) + Chi phí đóng gói xuất khẩu + Biên lợi nhuận dự kiến của nhà xuất khẩu.</li>
+                    <li><strong>Bước 2 - Phân bổ chi phí nội địa đầu xuất (Origin Local Charges):</strong> Bao gồm Trucking từ kho ra cảng/sân bay + Chi phí làm thủ tục hải quan xuất khẩu + Phí THC, Lift on/off, Seal, C/O...</li>
+                    <li><strong>Bước 3 - Xác định cước vận tải quốc tế (Freight):</strong> Cước chặng chính Sea Freight (FCL/LCL) hoặc Air Freight từ Cảng đi (POL) đến Cảng đích (POD).</li>
+                    <li><strong>Bước 4 - Tính phí bảo hiểm hàng hóa quốc tế (I):</strong> Áp dụng công thức quy đổi chuẩn: <code>CIF = (FOB + Freight) / [1 - (r * 1.1)]</code> hoặc <code>CIP = (FCA + Freight) / [1 - (r * 1.1)]</code> với r là tỷ lệ phí bảo hiểm.</li>
+                    <li><strong>Bước 5 - Phân bổ chi phí đầu nhập & Thuế (Destination Charges & Import Duty):</strong> Bao gồm Phí dỡ hàng tại cảng đích + Trucking giao tới kho người mua + Thuế nhập khẩu & VAT.</li>
+                </ol>
+            </div>
+
+            <div class="practice-grid">
+                <div>
+                    <h4 style="color:var(--dark-blue); margin-bottom:10px;">✍️ Bảng Nhập Liệu Thông Số Chi Phí Logistics</h4>
+                    
+                    <div class="form-group">
+                        <label>Tên Lô Hàng / Mặt Hàng Xuất Khẩu:</label>
+                        <input type="text" id="icProductName" value="Cà phê nhân xanh Robusta Grade 1 (20 FCL)" oninput="calculateIncotermsMatrix()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Số Lượng & Đơn Vị Tính (Quantity & Unit):</label>
+                        <div style="display:flex; gap:10px;">
+                            <input type="number" id="icQuantity" value="18" oninput="calculateIncotermsMatrix()">
+                            <input type="text" id="icUnit" value="Tấn (MT)" oninput="calculateIncotermsMatrix()">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>1. Giá Thành Hàng Tại Xưởng (EXW - USD):</label>
+                        <input type="number" id="icCostEXW" value="36000" placeholder="Tổng giá EXW lô hàng" oninput="calculateIncotermsMatrix()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>2. Chi Phí Bốc Hàng + Trucking Nội Địa Đầu Xuất (USD):</label>
+                        <input type="number" id="icCostTruckingOrigin" value="450" oninput="calculateIncotermsMatrix()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>3. Chi Phí Hải Quan Xuất Khẩu & Phí C/O, Phụ Phí Cảng Đi (Local Charges - USD):</label>
+                        <input type="number" id="icCostCustomsOrigin" value="350" oninput="calculateIncotermsMatrix()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>4. Cước Vận Chuyển Quốc Tế Chặng Chính (Ocean/Air Freight - USD):</label>
+                        <input type="number" id="icCostFreight" value="1800" oninput="calculateIncotermsMatrix()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>5. Tỷ Lệ Phí Bảo Hiểm Hàng Hóa (r - %):</label>
+                        <input type="number" step="0.01" id="icInsuranceRate" value="0.3" placeholder="Ví dụ: 0.3%" oninput="calculateIncotermsMatrix()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>6. Chi Phí Local Charges & Dỡ Hàng Tại Cảng Đích (USD):</label>
+                        <input type="number" id="icCostDestLocal" value="500" oninput="calculateIncotermsMatrix()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>7. Chi Phí Trucking Từ Cảng Đích Về Kho Người Mua (USD):</label>
+                        <input type="number" id="icCostTruckingDest" value="400" oninput="calculateIncotermsMatrix()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>8. Thuế Nhập Khẩu & Chi Phí Thông Quan Nhập Khẩu (%):</label>
+                        <input type="number" step="0.1" id="icImportTaxRate" value="5.0" placeholder="Thuế NK %" oninput="calculateIncotermsMatrix()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ghi Chú Phân Tích / Đánh Giá Phương Án logistics:</label>
+                        <textarea id="icNotes" oninput="calculateIncotermsMatrix()">Lô hàng đóng trong 01 container 20 feet. Tuyến vận chuyển: Cảng Cát Lái (Việt Nam) đi Cảng Hamburg (Đức). Thời gian vận chuyển dự kiến 28 ngày. Nên sử dụng điều kiện CIF hoặc CFR để người bán chủ động booking tàu tốt hơn.</textarea>
+                    </div>
+                </div>
+
+                <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <h4 style="color:var(--dark-blue);">📄 Báo Cáo Ma Trận Giá Incoterms® 2020</h4>
+                        <button class="btn-success" onclick="printPracticeDoc('incotermsDoc')">🖨️ In / Export PDF Nộp Bài</button>
+                    </div>
+
+                    <div id="incotermsDoc" class="paper-preview printable-area">
+                        <div style="border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 15px;">
+                            <strong>BÀI THỰC HÀNH: VẬN DỤNG INCOTERMS® 2020 TRONG TÍNH TOÁN CHI PHÍ LOGISTICS NGOẠI THƯƠNG</strong><br>
+                            <span>Sinh viên thực hiện: <strong id="pdfIcStudentName">....................</strong> - MSSV: <strong id="pdfIcStudentId">....................</strong></span>
+                        </div>
+
+                        <h3 style="text-align:center; margin-bottom:5px; text-transform:uppercase;">BÁO CÁO TÍNH TOÁN GIÁ CẢ LOGISTICS NGOẠI THƯƠNG</h3>
+                        <p style="text-align:center; font-style:italic; margin-bottom:15px;">(Mô hình cấu thành giá theo các điều kiện Incoterms® 2020)</p>
+
+                        <p><strong>1. Thông tin chung lô hàng:</strong></p>
+                        <ul>
+                            <li>Tên mặt hàng: <strong id="prevIcProductName">...</strong></li>
+                            <li>Số lượng lô hàng: <strong id="prevIcQuantity">0</strong> <span id="prevIcUnit">MT</span></li>
+                        </ul>
+
+                        <p style="margin-top:10px;"><strong>2. Ma trận tổng hợp giá theo 6 Điều kiện Incoterms® 2020 phổ biến:</strong></p>
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>Điều Kiện Incoterms® 2020</th>
+                                    <th>Tổng Giá Lô Hàng (USD)</th>
+                                    <th>Đơn Giá / Đơn Vị (USD)</th>
+                                    <th>Cấu Thành Chi Phí Bao Gồm</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>1. EXW (Ex Works)</strong></td>
+                                    <td id="resIcEXWTotal">0 USD</td>
+                                    <td id="resIcEXWUnit">0 USD</td>
+                                    <td>Giá hàng tại kho người bán</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>2. FCA (Free Carrier)</strong></td>
+                                    <td id="resIcFCATotal">0 USD</td>
+                                    <td id="resIcFCAUnit">0 USD</td>
+                                    <td>EXW + Inland Trucking + Customs Export</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>3. FOB (Free on Board)</strong></td>
+                                    <td id="resIcFOBTotal">0 USD</td>
+                                    <td id="resIcFOBUnit">0 USD</td>
+                                    <td>FCA + Phụ phí xếp hàng tại cảng đi (THC)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>4. CFR (Cost & Freight)</strong></td>
+                                    <td id="resIcCFRTotal">0 USD</td>
+                                    <td id="resIcCFRUnit">0 USD</td>
+                                    <td>FOB + Cước vận tải chặng chính (Freight)</td>
+                                </tr>
+                                <tr style="background-color:#e1f5fe; font-weight:bold;">
+                                    <td><strong>5. CIF (Cost Insurance Freight)</strong></td>
+                                    <td id="resIcCIFTotal">0 USD</td>
+                                    <td id="resIcCIFUnit">0 USD</td>
+                                    <td>CFR + Phí bảo hiểm I = (CFR * r * 1.1) / [1 - (r * 1.1)]</td>
+                                </tr>
+                                <tr style="background-color:#fffde7; font-weight:bold;">
+                                    <td><strong>6. DDP (Delivered Duty Paid)</strong></td>
+                                    <td id="resIcDDPTotal">0 USD</td>
+                                    <td id="resIcDDPUnit">0 USD</td>
+                                    <td>CIF + Local Cảng đích + Trucking đích + Thuế NK</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <p><strong>3. Phân tích chi tiết thành phần chi phí Logistics:</strong></p>
+                        <table class="report-table" style="font-size: 10pt;">
+                            <tr>
+                                <td>Tiền bảo hiểm đường biển (CIF Insurance - I):</td>
+                                <td id="resIcInsuranceVal">0 USD</td>
+                            </tr>
+                            <tr>
+                                <td>Chi phí vận tải & Local Charges chặng đích:</td>
+                                <td id="resIcDestChargesVal">0 USD</td>
+                            </tr>
+                            <tr>
+                                <td>Tiền Thuế nhập khẩu ước tính (Import Tax):</td>
+                                <td id="resIcTaxVal">0 USD</td>
+                            </tr>
+                        </table>
+
+                        <p style="margin-top:10px;"><strong>4. Nhận xét & Đánh giá của Sinh viên:</strong></p>
+                        <div id="prevIcNotes" style="font-size:11pt; white-space: pre-wrap;">...</div>
+
+                        <div style="display:flex; justify-content:space-between; margin-top:30px; text-align:center;">
+                            <div style="width:45%;">
+                                <strong>NGƯỜI LẬP BÁO CÁO</strong><br>
+                                <span style="font-size:10pt;">(Ký và ghi rõ họ tên)</span>
+                            </div>
+                            <div style="width:45%;">
+                                <strong>GIẢNG VIÊN CHẤM BÀI</strong><br>
+                                <span style="font-size:10pt;">(Xác nhận & Điểm số)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-practice" class="tab-content">
+        <div class="card-info">
+            <h2>BÀI TẬP THỰC HÀNH TÍNH TOÁN GIÁ & LOGISTICS (EXCEL SIMULATION)</h2>
+            <p>Học viên nhập thông số chi phí thực tế vào bảng ma trận dưới đây để hệ thống tự động tính toán giá FOB, CFR, CIF và biên lợi nhuận của lô hàng.</p>
+        </div>
+
+        <div class="excel-matrix">
+            <table class="excel-table">
+                <thead>
+                    <tr>
+                        <th>Hạng mục Chi phí / Thông số</th>
+                        <th>Giá trị nhập vào (USD)</th>
+                        <th>Công thức tính toán (MS Excel / Logic)</th>
+                        <th>Kết quả tính tự động (USD)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Giá thành hàng tại kho (EXW)</td>
+                        <td><input type="number" id="exwVal" value="50000" oninput="calculateMatrix()"></td>
+                        <td><code>= EXW</code></td>
+                        <td id="resEXW">50,000.00</td>
+                    </tr>
+                    <tr>
+                        <td>Chi phí Vận chuyển nội địa & Hải quan xuất</td>
+                        <td><input type="number" id="localVal" value="1200" oninput="calculateMatrix()"></td>
+                        <td><code>= Chi phí nội địa</code></td>
+                        <td id="resLocal">1,200.00</td>
+                    </tr>
+                    <tr style="background-color: #e1f5fe; font-weight: bold;">
+                        <td>GIÁ CHÀO FOB (Free on Board)</td>
+                        <td>-</td>
+                        <td><code>= EXW + Local Charges</code></td>
+                        <td id="resFOB">51,200.00</td>
+                    </tr>
+                    <tr>
+                        <td>Cước vận chuyển biển quốc tế (Ocean Freight - F)</td>
+                        <td><input type="number" id="freightVal" value="3500" oninput="calculateMatrix()"></td>
+                        <td><code>= Freight</code></td>
+                        <td id="resFreight">3,500.00</td>
+                    </tr>
+                    <tr style="background-color: #e1f5fe; font-weight: bold;">
+                        <td>GIÁ CHÀO CFR (Cost and Freight)</td>
+                        <td>-</td>
+                        <td><code>= FOB + Freight</code></td>
+                        <td id="resCFR">54,700.00</td>
+                    </tr>
+                    <tr>
+                        <td>Tỷ lệ phí bảo hiểm hàng hóa (r)</td>
+                        <td><input type="number" id="insRate" value="0.003" step="0.001" oninput="calculateMatrix()"></td>
+                        <td><code>r = 0.3% (Tỷ lệ phí BH)</code></td>
+                        <td id="resInsRate">0.3%</td>
+                    </tr>
+                    <tr style="background-color: #fffde7; font-weight: bold; color: var(--bright-red);">
+                        <td>GIÁ CHÀO CIF (Cost, Insurance & Freight)</td>
+                        <td>-</td>
+                        <td><code>= CFR / (1 - (r * 1.1))</code></td>
+                        <td id="resCIF">54,881.02</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="tab-exam" class="tab-content">
+        <div class="card-alert">
+            <h2>BÀI KIỂM TRA TRẮC NGHIỆM CHƯƠNG 3</h2>
+            <p>Học viên trả lời các câu hỏi dưới đây và bấm Nộp bài để xem kết quả đánh giá.</p>
+        </div>
+
+        <form id="examForm">
+            <div class="question-block">
+                <div class="question-title">Câu 1: Theo Incoterms® 2020, điều kiện giao hàng nào bắt buộc người bán phải mua bảo hiểm ở Mức A (All Risks)?</div>
+                <ul class="options-list">
+                    <li><input type="radio" name="q1" value="A" id="q1a"><label for="q1a">A. CIF</label></li>
+                    <li><input type="radio" name="q1" value="B" id="q1b"><label for="q1b">B. FOB</label></li>
+                    <li><input type="radio" name="q1" value="C" id="q1c"><label for="q1c">C. CIP</label></li>
+                    <li><input type="radio" name="q1" value="D" id="q1d"><label for="q1d">D. CFR</label></li>
+                </ul>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">Câu 2: Công ước CISG 1980 áp dụng cho loại hợp đồng nào sau đây?</div>
+                <ul class="options-list">
+                    <li><input type="radio" name="q2" value="A" id="q2a"><label for="q2a">A. Hợp đồng mua bán hàng hóa giữa các bên có trụ sở thương mại ở các quốc gia khác nhau.</label></li>
+                    <li><input type="radio" name="q2" value="B" id="q2b"><label for="q2b">B. Hợp đồng mua bán hàng hóa dùng cho tiêu dùng cá nhân.</label></li>
+                    <li><input type="radio" name="q2" value="C" id="q2c"><label for="q2c">C. Hợp đồng bán đấu giá và phát mại.</label></li>
+                    <li><input type="radio" name="q2" value="D" id="q2d"><label for="q2d">D. Hợp đồng cung ứng dịch vụ thuần túy.</label></li>
+                </ul>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">Câu 3: Trong điều kiện CFR (Incoterms 2020), điểm chuyển giao rủi ro từ người bán sang người mua diễn ra ở đâu, mặc dù người bán vẫn phải chịu cước phí vận chuyển đến cảng dỡ?</div>
+                <ul class="options-list">
+                    <li><input type="radio" name="q3" value="A" id="q3a"><label for="q3a">A. Tại kho người mua</label></li>
+                    <li><input type="radio" name="q3" value="B" id="q3b"><label for="q3b">B. Tại cảng dỡ hàng (POD)</label></li>
+                    <li><input type="radio" name="q3" value="C" id="q3c"><label for="q3c">C. Khi hàng đã xếp an toàn lên tàu tại cảng đi (POL)</label></li>
+                    <li><input type="radio" name="q3" value="D" id="q3d"><label for="q3d">D. Tại xưởng người bán</label></li>
+                </ul>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">Câu 4: Bẫy pháp lý "FOB Warehouse" trong hợp đồng xuất khẩu có nguy cơ gì cho bên bán?</div>
+                <ul class="options-list">
+                    <li><input type="radio" name="q4" value="A" id="q4a"><label for="q4a">A. Bên bán phải chịu chi phí và rủi ro vận chuyển đường biển.</label></li>
+                    <li><input type="radio" name="q4" value="B" id="q4b"><label for="q4b">B. Sai lệch địa điểm chuyển giao rủi ro chuẩn (Port of Loading), gây tranh chấp trách nhiệm khi hàng hỏng trên đường ra cảng.</label></li>
+                    <li><input type="radio" name="q4" value="C" id="q4c"><label for="q4c">C. Bên bán bị ép giảm giá 10%.</label></li>
+                    <li><input type="radio" name="q4" value="D" id="q4d"><label for="q4d">D. Không có rủi ro nào.</label></li>
+                </ul>
+            </div>
+
+            <button type="button" class="btn" onclick="submitExam()">Nộp Bài Kiểm Tra</button>
+        </form>
+
+        <div id="resultBox" class="result-box"></div>
+    </div>
+</div>
+
+<script>
+    // Xử lý Chuyển Tab Chính
+    function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].classList.remove("active");
+        }
+        tablinks = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].classList.remove("active");
+        }
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+
+    // Xử lý Chuyển Tab Phụ trong Tab Lý Thuyết
+    function openSubTab(evt, subTabName) {
+        var i, subtabcontent, subtablinks;
+        subtabcontent = document.getElementsByClassName("sub-tab-content");
+        for (i = 0; i < subtabcontent.length; i++) {
+            subtabcontent[i].classList.remove("active");
+        }
+        subtablinks = document.getElementsByClassName("sub-tab-btn");
+        for (i = 0; i < subtablinks.length; i++) {
+            subtablinks[i].classList.remove("active");
+        }
+        document.getElementById(subTabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+
+    // Xử lý Chuyển Micro Sub Tab cho mục 3.2
+    function openMicroSubTab(evt, microSubTabName) {
+        var i, microtabcontent, microtablinks;
+        microtabcontent = document.getElementsByClassName("micro-sub-tab-content");
+        for (i = 0; i < microtabcontent.length; i++) {
+            microtabcontent[i].classList.remove("active");
+        }
+        microtablinks = document.getElementsByClassName("micro-sub-tab-btn");
+        for (i = 0; i < microtablinks.length; i++) {
+            microtablinks[i].classList.remove("active");
+        }
+        document.getElementById(microSubTabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+
+    // Xử lý Chuyển Sub Tab trong Tab Thực Hành Kỹ Năng
+    function openPracticeSubTab(evt, pracSubTabName) {
+        var i, subtabcontent, subtablinks;
+        var parentDiv = document.getElementById("tab-skills-practice");
+        subtabcontent = parentDiv.getElementsByClassName("sub-tab-content");
+        for (i = 0; i < subtabcontent.length; i++) {
+            subtabcontent[i].classList.remove("active");
+        }
+        subtablinks = parentDiv.getElementsByClassName("sub-tab-btn");
+        for (i = 0; i < subtablinks.length; i++) {
+            subtablinks[i].classList.remove("active");
+        }
+        document.getElementById(pracSubTabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+
+    // Lưu Thông Tin Sinh Viên
+    function saveStudentInfo() {
+        var name = document.getElementById("studentName").value;
+        var id = document.getElementById("studentId").value;
+        if(name === "" || id === "") {
+            alert("Vui lòng nhập đầy đủ Họ tên và MSSV!");
+            return;
+        }
+        document.getElementById("displayName").innerText = name;
+        document.getElementById("displayId").innerText = id;
+        document.getElementById("infoDisplay").style.display = "block";
+        updateStudentHeader();
+        alert("Lưu thông tin thành công!");
+    }
+
+    function updateStudentHeader() {
+        var name = document.getElementById("studentName").value || "....................";
+        var id = document.getElementById("studentId").value || "....................";
+        
+        if(document.getElementById("pdfEmStudentName")) {
+            document.getElementById("pdfEmStudentName").innerText = name;
+            document.getElementById("pdfEmStudentId").innerText = id;
+        }
+        
+        if(document.getElementById("pdfCtStudentName")) {
+            document.getElementById("pdfCtStudentName").innerText = name;
+            document.getElementById("pdfCtStudentId").innerText = id;
+        }
+        
+        if(document.getElementById("pdfBpStudentName")) {
+            document.getElementById("pdfBpStudentName").innerText = name;
+            document.getElementById("pdfBpStudentId").innerText = id;
+        }
+
+        if(document.getElementById("pdfIcStudentName")) {
+            document.getElementById("pdfIcStudentName").innerText = name;
+            document.getElementById("pdfIcStudentId").innerText = id;
+        }
+    }
+
+    /* --- MO PHONG MARKETING (MUC 3.1) --- */
+    function simStepMarketing(step) {
+        var display = document.getElementById("simMarketingDisplay");
+        display.style.display = "block";
+        if(step === 1) {
+            display.innerHTML = "<strong>Bước 1: Tra cứu HS Code & Thuế xuất nhập khẩu</strong><br>• Công cụ sử dụng: Trademap.org, Hải quan Việt Nam (customs.gov.vn).<br>• Việc cần làm: Xác định 6 số đầu chuẩn WCO, tra cứu thuế MFN, VAT và ưu đãi EVFTA/CPTPP.";
+        } else if(step === 2) {
+            display.innerHTML = "<strong>Bước 2: Phân tích Chi Phí & Tính Điểm Hòa Vốn</strong><br>• Công cụ sử dụng: File Ma trận giá Excel / Báo cáo tài chính.<br>• Việc cần làm: Tập hợp biến phí (COGS, Bao bì, Freight) & Định phí (Sản xuất, QLDN) để xác định giá bán tối thiểu.";
+        } else if(step === 3) {
+            display.innerHTML = "<strong>Bước 3: Tiếp thị B2B & Đăng ký bảo hộ Nhãn hiệu</strong><br>• Công cụ sử dụng: Nền tảng Alibaba, GlobalSources, Hệ thống Madrid WIPO.<br>• Việc cần làm: Tạo gian hàng B2B Verified, nộp đơn bảo hộ Trademark quốc tế trước khi tung sản phẩm.";
+        }
+    }
+
+    /* --- MO PHONG INCOTERMS (MUC 3.2) --- */
+    function runIncotermSim() {
+        var val = document.getElementById("simIncotermSelect").value;
+        var ship = document.getElementById("movingShip");
+        var status = document.getElementById("incotermStatus");
+
+        if(val === "EXW") {
+            ship.style.left = "0%";
+            status.innerHTML = "<strong>EXW (Ex Works):</strong> Người bán giao hàng tại Kho mình. Người mua chịu mọi rủi ro & chi phí từ kho người bán đến kho người mua.";
+        } else if(val === "FOB") {
+            ship.style.left = "25%";
+            status.innerHTML = "<strong>FOB (Free on Board):</strong> Rủi ro và chi phí chuyển giao cho Người mua ngay khi hàng nằm an toàn trên tàu tại Cảng đi (POL).";
+        } else if(val === "CFR") {
+            ship.style.left = "75%";
+            status.innerHTML = "<strong>CFR (Cost and Freight):</strong> Rủi ro chuyển tại Cảng đi (POL), nhưng người bán phải trả cước biển đến Cảng đích (POD).";
+        } else if(val === "CIF") {
+            ship.style.left = "75%";
+            status.innerHTML = "<strong>CIF (Cost Insurance Freight):</strong> Giống CFR nhưng Người bán bắt buộc mua thêm Bảo hiểm đường biển (Tối thiểu ICC C) cho Người mua.";
+        } else if(val === "DDP") {
+            ship.style.left = "100%";
+            status.innerHTML = "<strong>DDP (Delivered Duty Paid):</strong> Nghĩa vụ tối đa của Người bán. Giao tại kho người mua, đã nộp xong toàn bộ thuế nhập khẩu.";
+        }
+    }
+
+    /* --- XỬ LÝ DỮ LIỆU VÀ TEMPLATE CỦA TAB THỰC HÀNH KỸ NĂNG --- */
+    var emailTemplates = {
+        quotation: {
+            subject: "QUOTATION FOR VIETNAMESE COFFEE BEANS - ABC EXPORT CO.",
+            salutation: "Dear Mr. John Smith / Purchasing Manager,",
+            body: "Thank you very much for your inquiry regarding our Robusta Coffee Beans.\n\nWe are pleased to offer you our best price as follows:\n- Commodity: Vietnamese Robusta Coffee Beans Grade 1 (5% Black & Broken)\n- Quantity: 20 Metric Tons (01 x 20ft Container)\n- Unit Price: USD 2,450 / MT FOB Cat Lai Port, HCMC (Incoterms 2020)\n- Payment Term: 100% L/C at sight issued by First Class Bank\n- Shipment: Within 15 days after receipt of L/C.\n\nThis quotation remains valid until October 30, 2023. We look forward to receiving your official purchase order.",
+            signature: "Best Regards,\nNguyen Van A (Sales Manager)\nABC EXPORT-IMPORT CO., LTD\nTel/WhatsApp: +84 901 234 567 | Email: sales@abcexport.com"
+        },
+        inquiry: {
+            subject: "INQUIRY FOR SOLAR PANELS 550W - GLOBAL TRADING LTD",
+            salutation: "Dear Sales Department / SunPower Tech,",
+            body: "We are Global Trading Ltd, a leading importer in Vietnam. We are currently searching for qualified suppliers of Solar Panels 550W for our upcoming commercial project.\n\nPlease kindly provide us with your best Quotation based on CIF Haiphong Port (Incoterms 2020) for a trial order of 500 units.\n\nCould you also send us your latest Product Catalog, Technical Data Sheets, and Warranty Policies?\n\nWe appreciate your prompt response.",
+            signature: "Sincerely yours,\nTran Thi B (Procurement Director)\nGLOBAL TRADING LTD\nWebsite: www.globaltrading.vn | Mobile: +84 988 776 655"
+        },
+        counter: {
+            subject: "RE: COUNTER-OFFER FOR CASHEW NUTS WW320 - CONTRACT SC-88",
+            salutation: "Dear Ms. Sarah Jenkins,",
+            body: "Thank you for your quotation dated October 15 for Cashew Nuts WW320.\n\nWe have carefully evaluated your offer of USD 6,800/MT CIF Hamburg. However, due to severe price competition in the EU market, your offered price is above our target budget.\n\nWe would like to propose a counter-offer of USD 6,550/MT CIF Hamburg. If you can accept this price, we are ready to place an immediate order for 2 Containers (32 MT).\n\nWe hope you consider this counter-offer favourably.",
+            signature: "Warm regards,\nLe Van C (Import Executive)\nVINAFOOD TRADING CORP"
+        }
+    };
+
+    function loadEmailTemplate() {
+        var type = document.getElementById("emTemplateType").value;
+        var tpl = emailTemplates[type];
+        document.getElementById("emSubject").value = tpl.subject;
+        document.getElementById("emSalutation").value = tpl.salutation;
+        document.getElementById("emBody").value = tpl.body;
+        document.getElementById("emSignature").value = tpl.signature;
+        renderEmailOutput();
+    }
+
+    function renderEmailOutput() {
+        document.getElementById("prevEmSubject").innerText = document.getElementById("emSubject").value;
+        document.getElementById("prevEmSalutation").innerText = document.getElementById("emSalutation").value;
+        document.getElementById("prevEmBody").innerText = document.getElementById("emBody").value;
+        document.getElementById("prevEmSignature").innerText = document.getElementById("emSignature").value;
+    }
+
+    // RENDER HỢP ĐỒNG ĐẦY ĐỦ THÔNG TIN
+    function renderContractOutput() {
+        // Thông tin chung
+        document.getElementById("prevCtNo").innerText = document.getElementById("ctNo").value;
+        document.getElementById("prevCtDate").innerText = document.getElementById("ctDate").value;
+        document.getElementById("prevCtPlace").innerText = document.getElementById("ctPlace").value;
+
+        // Bên bán
+        document.getElementById("prevCtSellerName").innerText = document.getElementById("ctSellerName").value;
+        document.getElementById("prevCtSellerAddr").innerText = document.getElementById("ctSellerAddr").value;
+        document.getElementById("prevCtSellerContact").innerText = document.getElementById("ctSellerContact").value;
+        document.getElementById("prevCtSellerTax").innerText = document.getElementById("ctSellerTax").value;
+        document.getElementById("prevCtSellerRep").innerText = document.getElementById("ctSellerRep").value;
+        document.getElementById("prevCtSellerBank").innerText = document.getElementById("ctSellerBank").value;
+
+        // Bên mua
+        document.getElementById("prevCtBuyerName").innerText = document.getElementById("ctBuyerName").value;
+        document.getElementById("prevCtBuyerAddr").innerText = document.getElementById("ctBuyerAddr").value;
+        document.getElementById("prevCtBuyerContact").innerText = document.getElementById("ctBuyerContact").value;
+        document.getElementById("prevCtBuyerTax").innerText = document.getElementById("ctBuyerTax").value;
+        document.getElementById("prevCtBuyerRep").innerText = document.getElementById("ctBuyerRep").value;
+        document.getElementById("prevCtBuyerBank").innerText = document.getElementById("ctBuyerBank").value;
+
+        // Điều khoản thương mại
+        document.getElementById("prevCtCommodity").innerText = document.getElementById("ctCommodity").value;
+        document.getElementById("prevCtHsCode").innerText = document.getElementById("ctHsCode").value;
+        document.getElementById("prevCtSpec").innerText = document.getElementById("ctSpec").value;
+        document.getElementById("prevCtQty").innerText = document.getElementById("ctQty").value;
+        document.getElementById("prevCtTolerance").innerText = document.getElementById("ctTolerance").value;
+        document.getElementById("prevCtUnitPrice").innerText = document.getElementById("ctUnitPrice").value;
+        document.getElementById("prevCtTotalAmount").innerText = document.getElementById("ctTotalAmount").value;
+        document.getElementById("prevCtIncoterm").innerText = document.getElementById("ctIncoterm").value;
+
+        // Vận chuyển & Thanh toán
+        document.getElementById("prevCtPol").innerText = document.getElementById("ctPol").value;
+        document.getElementById("prevCtPod").innerText = document.getElementById("ctPod").value;
+        document.getElementById("prevCtShipTime").innerText = document.getElementById("ctShipTime").value;
+        document.getElementById("prevCtShipType").innerText = document.getElementById("ctShipType").value;
+        document.getElementById("prevCtPacking").innerText = document.getElementById("ctPacking").value;
+        document.getElementById("prevCtPayment").innerText = document.getElementById("ctPayment").value;
+        document.getElementById("prevCtDocs").innerText = document.getElementById("ctDocs").value;
+
+        // Điều khoản pháp lý
+        document.getElementById("prevCtPenalty").innerText = document.getElementById("ctPenalty").value;
+        document.getElementById("prevCtForceMajeure").innerText = document.getElementById("ctForceMajeure").value;
+        document.getElementById("prevCtArbitration").innerText = document.getElementById("ctArbitration").value;
+    }
+
+    function renderBizPlanOutput() {
+        var title = document.getElementById("bpTitle").value;
+        var hsCode = document.getElementById("bpHsCode").value;
+        var market = document.getElementById("bpMarket").value;
+        var qty = parseFloat(document.getElementById("bpQty").value) || 0;
+        var cogs = parseFloat(document.getElementById("bpCogs").value) || 0;
+        var packing = parseFloat(document.getElementById("bpPacking").value) || 0;
+        var local = parseFloat(document.getElementById("bpLocal").value) || 0;
+        var freight = parseFloat(document.getElementById("bpFreight").value) || 0;
+        var fixed = parseFloat(document.getElementById("bpFixed").value) || 0;
+        var price = parseFloat(document.getElementById("bpPrice").value) || 0;
+
+        var totalCogs = cogs * qty;
+        var totalPacking = packing * qty;
+        var localCost = local;
+        var freightCost = freight;
+        var fixedCost = fixed;
+
+        var totalCost = totalCogs + totalPacking + localCost + freightCost + fixedCost;
+        var totalRevenue = price * qty;
+        var grossProfit = totalRevenue - totalCost;
+        var margin = totalRevenue > 0 ? (grossProfit / totalRevenue) * 100 : 0;
+
+        var variableCostPerUnit = cogs + packing;
+        var contributionMargin = price - variableCostPerUnit;
+        var breakEvenVol = contributionMargin > 0 ? (fixedCost / contributionMargin) : 0;
+
+        document.getElementById("prevBpTitle").innerText = title;
+        document.getElementById("prevBpHsCode").innerText = hsCode;
+        document.getElementById("prevBpMarket").innerText = market;
+        document.getElementById("prevBpQty").innerText = qty;
+
+        document.getElementById("bpResTotalCogs").innerText = totalCogs.toLocaleString('en-US', {minimumFractionDigits: 2}) + " USD";
+        document.getElementById("bpResTotalPacking").innerText = totalPacking.toLocaleString('en-US', {minimumFractionDigits: 2}) + " USD";
+        document.getElementById("bpResLocal").innerText = localCost.toLocaleString('en-US', {minimumFractionDigits: 2}) + " USD";
+        document.getElementById("bpResFreight").innerText = freightCost.toLocaleString('en-US', {minimumFractionDigits: 2}) + " USD";
+        document.getElementById("bpResFixed").innerText = fixedCost.toLocaleString('en-US', {minimumFractionDigits: 2}) + " USD";
+        document.getElementById("bpResTotalCost").innerText = totalCost.toLocaleString('en-US', {minimumFractionDigits: 2}) + " USD";
+        document.getElementById("bpResTotalRevenue").innerText = totalRevenue.toLocaleString('en-US', {minimumFractionDigits: 2}) + " USD";
+        document.getElementById("bpResGrossProfit").innerText = grossProfit.toLocaleString('en-US', {minimumFractionDigits: 2}) + " USD";
+        document.getElementById("bpResMargin").innerText = margin.toFixed(2) + "%";
+        document.getElementById("bpResBreakEven").innerText = breakEvenVol.toFixed(2);
+
+        var risksText = document.getElementById("bpRisks").value;
+        var formattedRisks = risksText.split('\n').map(line => `<p style="margin-bottom:4px;">${line}</p>`).join('');
+        document.getElementById("prevBpRisks").innerHTML = formattedRisks;
+    }
+
+    /* --- XỬ LÝ TÍNH TOÁN MỤC 4: VẬN DỤNG INCOTERMS 2020 --- */
+    function calculateIncotermsMatrix() {
+        var prodName = document.getElementById("icProductName").value;
+        var qty = parseFloat(document.getElementById("icQuantity").value) || 1;
+        var unit = document.getElementById("icUnit").value || "MT";
+
+        var exw = parseFloat(document.getElementById("icCostEXW").value) || 0;
+        var truckOrigin = parseFloat(document.getElementById("icCostTruckingOrigin").value) || 0;
+        var customsOrigin = parseFloat(document.getElementById("icCostCustomsOrigin").value) || 0;
+        var freight = parseFloat(document.getElementById("icCostFreight").value) || 0;
+        var insRatePercent = parseFloat(document.getElementById("icInsuranceRate").value) || 0;
+        var destLocal = parseFloat(document.getElementById("icCostDestLocal").value) || 0;
+        var truckDest = parseFloat(document.getElementById("icCostTruckingDest").value) || 0;
+        var taxRatePercent = parseFloat(document.getElementById("icImportTaxRate").value) || 0;
+
+        var r = insRatePercent / 100.0;
+        var taxRate = taxRatePercent / 100.0;
+
+        var fca = exw + truckOrigin;
+        var fob = fca + customsOrigin;
+        var cfr = fob + freight;
+        
+        var denominator = 1 - (r * 1.1);
+        var cif = denominator > 0 ? (cfr / denominator) : cfr;
+        var insuranceVal = cif - cfr;
+
+        var destCharges = destLocal + truckDest;
+        var importTaxVal = cif * taxRate;
+        var ddp = cif + destCharges + importTaxVal;
+
+        document.getElementById("prevIcProductName").innerText = prodName;
+        document.getElementById("prevIcQuantity").innerText = qty;
+        document.getElementById("prevIcUnit").innerText = unit;
+
+        document.getElementById("resIcEXWTotal").innerText = exw.toLocaleString('en-US', {minimumFractionDigits: 2}) + " USD";
+        document.getElementById("resIcEXWUnit").innerText = (exw / qty).toLocaleString('en-US', {minimumFractionDigits: 2}) + " USD";
+
+        document.getElementById("resIcFCATotal").innerText = fca.toLocaleString('en-US', {minimumFractionDigits: 2}) + " USD";
+        document.getElementById("resIcFCAUnit").innerText = (fca / qty).toLocaleString('en-US', {minimumFractionDigits: 2}) + " USD";
+
+        document.getElementById("resIcFOBTotal").innerText = fob.toLocaleString('en-US', {minimumFractionDigits: 2}) + " USD";
+        document.getElementById("resIcFOBUnit").innerText = (fob / qty).toLocaleString('en-US', {minimumFractionDigits: 2}) + " USD";
+
+        document.getElementById("resIcCFRTotal").innerText = cfr.toLocaleString('en-US', {minimumFractionDigits: 2}) + " USD";
+        document.getElementById("resIcCFRUnit").innerText = (cfr / qty).toLocaleString('en-US', {minimumFractionDigits: 2}) + " USD";
+
+        document.getElementById("resIcCIFTotal").innerText = cif.toLocaleString('en-US', {minimumFractionDigits: 2}) + " USD";
+        document.getElementById("resIcCIFUnit").innerText = (cif / qty).toLocaleString('en-US', {minimumFractionDigits: 2}) + " USD";
+
+        document.getElementById("resIcDDPTotal").innerText = ddp.toLocaleString('en-US', {minimumFractionDigits: 2}) + " USD";
+        document.getElementById("resIcDDPUnit").innerText = (ddp / qty).toLocaleString('en-US', {minimumFractionDigits: 2}) + " USD";
+
+        document.getElementById("resIcInsuranceVal").innerText = insuranceVal.toLocaleString('en-US', {minimumFractionDigits: 2}) + " USD";
+        document.getElementById("resIcDestChargesVal").innerText = destCharges.toLocaleString('en-US', {minimumFractionDigits: 2}) + " USD";
+        document.getElementById("resIcTaxVal").innerText = importTaxVal.toLocaleString('en-US', {minimumFractionDigits: 2}) + " USD";
+
+        document.getElementById("prevIcNotes").innerText = document.getElementById("icNotes").value;
+    }
+
+    /* --- XỬ LÝ MA TRẬN GIÁ Ở TAB BÀI TẬP MINH HỌA --- */
+    function calculateMatrix() {
+        var exw = parseFloat(document.getElementById("exwVal").value) || 0;
+        var local = parseFloat(document.getElementById("localVal").value) || 0;
+        var freight = parseFloat(document.getElementById("freightVal").value) || 0;
+        var r = parseFloat(document.getElementById("insRate").value) || 0;
+
+        var fob = exw + local;
+        var cfr = fob + freight;
+        var denominator = 1 - (r * 1.1);
+        var cif = denominator > 0 ? (cfr / denominator) : cfr;
+
+        document.getElementById("resEXW").innerText = exw.toLocaleString('en-US', {minimumFractionDigits: 2});
+        document.getElementById("resLocal").innerText = local.toLocaleString('en-US', {minimumFractionDigits: 2});
+        document.getElementById("resFOB").innerText = fob.toLocaleString('en-US', {minimumFractionDigits: 2});
+        document.getElementById("resFreight").innerText = freight.toLocaleString('en-US', {minimumFractionDigits: 2});
+        document.getElementById("resCFR").innerText = cfr.toLocaleString('en-US', {minimumFractionDigits: 2});
+        document.getElementById("resInsRate").innerText = (r * 100).toFixed(2) + "%";
+        document.getElementById("resCIF").innerText = cif.toLocaleString('en-US', {minimumFractionDigits: 2});
+    }
+
+    /* --- XỬ LÝ NỘP BÀI KIỂM TRA TRẮC NGHIỆM --- */
+    function submitExam() {
+        var answers = { q1: "C", q2: "A", q3: "C", q4: "B" };
+        var score = 0;
+        var total = 4;
+
+        for (var q in answers) {
+            var selected = document.querySelector(`input[name="${q}"]:checked`);
+            if (selected && selected.value === answers[q]) {
+                score++;
+            }
+        }
+
+        var percent = (score / total) * 100;
+        var resBox = document.getElementById("resultBox");
+        resBox.style.display = "block";
+        if (score >= 3) {
+            resBox.style.backgroundColor = "#e8f5e9";
+            resBox.style.color = "#2e7d32";
+            resBox.innerHTML = `🎉 CHÚC MỪNG! Bạn đạt ${score}/${total} câu (${percent}%). Đạt yêu cầu Chương 3!`;
+        } else {
+            resBox.style.backgroundColor = "#ffebee";
+            resBox.style.color = "#c62828";
+            resBox.innerHTML = `⚠️ RẤT TIẾC! Bạn chỉ đạt ${score}/${total} câu (${percent}%). Hãy ôn lại lý thuyết và thử lại!`;
+        }
+    }
+
+    /* --- XỬ LÝ IN BÀI THỰC HÀNH TẠO FILE PDF --- */
+    function printPracticeDoc(docId) {
+        window.print();
+    }
+
+    // Khởi tạo dữ liệu ban đầu khi tải trang
+    window.onload = function() {
+        loadEmailTemplate();
+        renderContractOutput();
+        renderBizPlanOutput();
+        calculateIncotermsMatrix();
+        runIncotermSim();
+    };
+</script>
+
+</body>
+</html>
