@@ -560,48 +560,33 @@
         .q-exp.good{display:block;background:#e8f5e9;color:#2e7d32}
         .q-exp.bad{display:block;background:#ffebee;color:#c62828}
     
-        /* ===== HƯỚNG DẪN THỰC HÀNH CHI TIẾT ===== */
-        .guide{border:2px solid var(--primary-blue);border-radius:8px;margin-bottom:22px;background:#fff}
-        .guide>summary{cursor:pointer;padding:12px 16px;font-weight:bold;font-size:15px;color:#fff;background:var(--primary-blue);border-radius:6px;list-style:none}
-        .guide[open]>summary{border-radius:6px 6px 0 0}
-        .guide .g-body{padding:14px 20px 18px;font-size:14px;line-height:1.7}
-        .guide h4{color:var(--dark-blue);margin:16px 0 6px;font-size:15px;border-bottom:1px dashed var(--border-color);padding-bottom:3px}
-        .guide p{margin:6px 0}
-        .guide ul,.guide ol{margin:6px 0 6px 22px}
-        .guide .fbox{background:#f1f8e9;border-left:5px solid #689f38;padding:8px 14px;margin:8px 0;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.8;overflow-x:auto}
-        .guide .ebox{background:#fffde7;border-left:5px solid var(--accent-yellow);padding:8px 14px;margin:8px 0}
-        .guide .wbox{background:#ffebee;border-left:5px solid var(--bright-red);padding:8px 14px;margin:8px 0}
-        .guide table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:13px}
-        .guide th,.guide td{border:1px solid var(--border-color);padding:6px 8px;text-align:left;vertical-align:top}
-        .guide th{background:#e1f5fe}
-        .guide td.num{text-align:right;white-space:nowrap}
-        .guide pre.mail{background:#fafafa;border:1px solid #ccc;padding:10px 14px;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:12.5px;margin:8px 0}
-    
-        .guide table.ftable td:first-child{white-space:nowrap;width:1%}
-        .guide .steps{background:#f1f8e9;border-left:5px solid #689f38;padding:8px 14px;margin:8px 0}
-        .guide .steps div{padding:3px 0}
-        /* ===== MỞ RỘNG Ô NHẬP LIỆU TAB THỰC HÀNH ===== */
-        #tab-skills-practice .practice-grid{grid-template-columns:1fr}
-        #tab-skills-practice .form-row{flex-wrap:wrap}
-        #tab-skills-practice .form-row .form-group{flex:1 1 320px;min-width:0}
-        #tab-skills-practice input[type=text],#tab-skills-practice input[type=number],#tab-skills-practice select,#tab-skills-practice textarea{width:100%;padding:9px 10px;font-size:14.5px;line-height:1.5;border:1px solid var(--primary-blue);border-radius:4px;background:#fff}
-        #tab-skills-practice textarea{min-height:110px;resize:vertical}
-        #tab-skills-practice textarea.autogrow{min-height:40px;resize:none;overflow:hidden;font-family:inherit;display:block}
-        #tab-skills-practice .form-group label{display:block;margin-bottom:4px}
-        #tab-skills-practice .paper-preview{max-width:900px;margin:0 auto}
-    
-        /* ===== NÚT MẸ / NÚT CON TAB THỰC HÀNH ===== */
-        .pc-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:8px 10px;background:#f5fbff;border:1px solid var(--border-color);border-radius:8px}
-        .pc-btn{padding:8px 16px;border:1px solid var(--primary-blue);background:#fff;color:var(--dark-blue);font-size:13.5px;font-weight:600;border-radius:20px;cursor:pointer;transition:all .2s}
-        .pc-btn:hover{background:var(--bg-light-yellow);color:var(--bright-red);border-color:var(--bright-red)}
-        .pc-btn.active{background:var(--primary-blue);color:#fff;border-color:var(--primary-blue)}
-        .pc-btn.pc-btn-main{margin-left:auto;border-color:var(--bright-red);color:var(--bright-red)}
-        .pc-btn.pc-btn-main.active{background:var(--bright-red);color:#fff}
-        .pc-pane{display:none}
-        .pc-pane.active{display:block}
-        .pc-pane.guide{border:none;margin:0;background:transparent}
-        .pc-pane.guide .g-body{padding:4px 4px 10px}
-        #tab-skills-practice .practice-grid{margin-top:0}
+        .gv-only{display:none !important}
+        body.teacher-mode .gv-only{display:inline-block !important}
+        .gvbar{margin-top:12px;font-size:13px}
+        .gvbar span{margin-left:8px;color:#555}
+
+        #examPrintArea{display:none}
+        @media print {
+            body.printing-exam .container{display:none !important}
+            body.printing-exam #examPrintArea{display:block !important;position:static !important}
+            @page{size:A4 portrait;margin:12mm 12mm}
+            .printable-area.exam-print, .printable-area.exam-print *{font-family:'Times New Roman',Times,serif !important;font-size:9pt !important;line-height:1.25 !important;color:#000 !important}
+            .exam-print .ep-title{font-weight:bold;text-align:center;text-transform:uppercase;margin-bottom:3px}
+            .exam-print .ep-sub{text-align:center;margin-bottom:6px;font-style:italic}
+            .exam-print .ep-bai{font-weight:bold;margin:8px 0 3px;border-bottom:1px solid #000;padding-bottom:1px}
+            .exam-print .ep-note{margin:3px 0 4px;font-style:italic}
+            .exam-print .ep-t{width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:4px}
+            .exam-print .ep-t th,.exam-print .ep-t td{border:0.5pt solid #000;padding:2px 4px;vertical-align:top;word-wrap:break-word;text-align:left}
+            .exam-print .ep-t th{background:#eee !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:center}
+            .exam-print .ep-sum td,.exam-print .ep-sum th{text-align:center}
+            .exam-print .ep-ans tr{page-break-inside:avoid}
+            .exam-print .ep-sign{margin-top:10px;page-break-inside:avoid}
+            .exam-print .ep-sign td{border:none}
+        }
+
+        .exin{min-width:90px}
+        .question-block textarea{width:100%}
+        #tab-exam .ex-table td{min-width:110px}
     </style>
 </head>
 <body>
@@ -908,16 +893,15 @@
         </div>
 
         <div class="sub-nav-tabs">
-            <button class="sub-tab-btn active" onclick="openPracticeSubTab(event, 'prac-email')">1. EMAIL THƯƠNG MẠI</button>
-            <button class="sub-tab-btn" onclick="openPracticeSubTab(event, 'prac-contract')">2. SOẠN THẢO HỢP ĐỒNG</button>
-            <button class="sub-tab-btn" onclick="openPracticeSubTab(event, 'prac-bizplan')">3. PHƯƠNG ÁN KINH DOANH XNK</button>
-            <button class="sub-tab-btn" onclick="openPracticeSubTab(event, 'prac-incoterms-calc')">4. INCOTERMS® 2020 &amp; LOGISTICS</button>
-            <button class="sub-tab-btn" onclick="openPracticeSubTab(event, 'prac-exercises')">5. BỘ BÀI TẬP (CAO ĐẲNG)</button>
+            <button class="sub-tab-btn active" onclick="openPracticeSubTab(event, 'prac-email')">1. THỰC HÀNH VIẾT EMAIL THƯƠNG MẠI</button>
+            <button class="sub-tab-btn" onclick="openPracticeSubTab(event, 'prac-contract')">2. THỰC HÀNH SOẠN THẢO HỢP ĐỒNG</button>
+            <button class="sub-tab-btn" onclick="openPracticeSubTab(event, 'prac-bizplan')">3. LẬP PHƯƠNG ÁN KINH DOANH XNK</button>
+            <button class="sub-tab-btn" onclick="openPracticeSubTab(event, 'prac-incoterms-calc')">4. VẬN DỤNG INCOTERMS® 2020 TÍNH CHI PHÍ LOGISTICS</button>
+            <button class="sub-tab-btn" onclick="openPracticeSubTab(event, 'prac-exercises')">5. BỘ BÀI TẬP THỰC HÀNH (CAO ĐẲNG)</button>
         </div>
 
         <div id="prac-email" class="sub-tab-content active">
-<div class="pc-nav"><button class="pc-btn active" onclick="openPracChild(event,'prac-email-c1')">📖 Lý thuyết</button><button class="pc-btn" onclick="openPracChild(event,'prac-email-c2')">🛠 Hướng dẫn cách làm</button><button class="pc-btn" onclick="openPracChild(event,'prac-email-c3')">💡 Ví dụ & Checklist</button><button class="pc-btn pc-btn-main" onclick="openPracChild(event,'prac-email-c4')">✍️ Thực hành</button></div>
-<div id="prac-email-c1" class="pc-pane guide active"><div class="card">
+            <div class="card">
                 <h3>Hướng dẫn & Cấu trúc chuẩn Email Thương mại Chuyên nghiệp</h3>
                 <p>Viết email thương mại chuyên nghiệp là kỹ năng quan trọng. Một email chuẩn cần cấu trúc 6 phần:</p>
                 <ul style="margin-left:20px; font-size:14px; margin-top:5px;">
@@ -928,101 +912,9 @@
                     <li><strong>5. Closing:</strong> Lời chúc, lời cảm ơn & Yêu cầu hành động (CTA).</li>
                     <li><strong>6. Signature:</strong> Họ tên, chức vụ, tên công ty, SĐT, Email, Website.</li>
                 </ul>
-            </div><div class="g-body"><h4>A. Lý thuyết nền tảng</h4>
-<p><strong>Email thương mại</strong> là văn bản giao dịch có giá trị chứng cứ: nội dung email (báo giá, xác nhận, khiếu nại...) có thể được dùng để chứng minh thỏa thuận khi phát sinh tranh chấp. Vì vậy email phải <em>chính xác về số liệu, rõ ràng về nghĩa vụ và lịch sự về giọng văn</em>.</p>
-<p><strong>Nguyên tắc 7Cs</strong> – dùng làm tiêu chí tự chấm bài:</p>
-<table>
-<tr><th>Nguyên tắc</th><th>Ý nghĩa</th><th>Ví dụ sai → ví dụ đúng</th></tr>
-<tr><td>Clear (Rõ ràng)</td><td>Mỗi email một mục đích chính</td><td>“About the rice…” → “Quotation for 25 MT White Rice 5% broken – FCA Cat Lai”</td></tr>
-<tr><td>Concise (Ngắn gọn)</td><td>Đi thẳng vấn đề, câu ≤ 25 từ</td><td>Bỏ lời rào đón dài dòng</td></tr>
-<tr><td>Concrete (Cụ thể)</td><td>Có số liệu, ngày, điều kiện</td><td>“soon” → “by 15 December 2026”</td></tr>
-<tr><td>Correct (Chính xác)</td><td>Đúng số liệu, đơn vị, chính tả, tên người nhận</td><td>Kiểm tra USD/MT, MT/kg, tên công ty</td></tr>
-<tr><td>Coherent (Mạch lạc)</td><td>Ý sắp xếp theo thứ tự logic</td><td>Hàng hóa → giá → điều kiện → hiệu lực</td></tr>
-<tr><td>Complete (Đầy đủ)</td><td>Người nhận không phải hỏi lại</td><td>Báo giá phải có: hàng, số lượng, giá, Incoterms, thanh toán, thời hạn giao, hiệu lực</td></tr>
-<tr><td>Courteous (Lịch sự)</td><td>Tôn trọng, tích cực, kể cả khi khiếu nại</td><td>“You must pay” → “We would appreciate your payment by…”</td></tr>
-</table>
+            </div>
 
-<h4>B. Cấu trúc 6 phần và câu mẫu</h4>
-<table>
-<tr><th>Phần</th><th>Cách viết</th><th>Câu mẫu (tiếng Anh thương mại)</th></tr>
-<tr><td>Subject</td><td>Nêu mục đích + mã tham chiếu, ≤ 10 từ</td><td>Quotation No. Q-1126 – 25 MT White Rice</td></tr>
-<tr><td>Salutation</td><td>Biết tên → Dear Ms. Santos,<br>Không biết tên → Dear Sir/Madam,</td><td>Dear Ms. Santos,</td></tr>
-<tr><td>Opening</td><td>Cảm ơn + nêu lý do viết</td><td>Thank you for your inquiry dated 20 November. We are pleased to offer you as follows:</td></tr>
-<tr><td>Main body</td><td>Chia đoạn/gạch đầu dòng; mỗi đoạn một ý; số liệu đặt thành danh sách</td><td>Commodity: … / Quantity: … / Price: … / Payment: …</td></tr>
-<tr><td>Closing</td><td>Yêu cầu hành động (CTA) + thời hạn + lời chúc</td><td>Please confirm by 30 November. We look forward to your reply.</td></tr>
-<tr><td>Signature</td><td>Họ tên, chức danh, công ty, SĐT, email, website</td><td>Best regards, Nguyen Van A – Sales Manager …</td></tr>
-</table>
-<p><strong>Lời chào cuối thư:</strong> trang trọng: <em>Yours faithfully</em> (Dear Sir/Madam), <em>Yours sincerely</em> (biết tên); thông dụng: <em>Best regards / Kind regards</em>.</p>
-
-</div></div>
-<div id="prac-email-c2" class="pc-pane guide"><div class="g-body"><h4>C. Quy trình làm bài trên phần mềm (5 bước)</h4>
-<ol>
-<li><strong>Nhập Họ tên, MSSV</strong> ở tab “Thông tin chung” (để tên hiện trên bản in PDF).</li>
-<li><strong>Chọn “Loại Email Mẫu”</strong> trong form; phần mềm nạp sẵn email mẫu vào các ô To, Cc, Ref, Attachment, Subject, Salutation, Body, Signature.</li>
-<li><strong>Đọc kỹ mẫu, rồi sửa theo tình huống của bạn</strong> (tên công ty, số lượng, giá, ngày...). Không giữ nguyên mẫu – bài giữ nguyên sẽ không được tính điểm.</li>
-<li><strong>Đối chiếu khung xem trước</strong> bên phải: kiểm tra bố cục, xuống dòng, số liệu.</li>
-<li><strong>Tự chấm theo checklist mục E</strong>, sau đó bấm “In / Export PDF Nộp Bài”.</li>
-</ol>
-
-<h4>D. Nội dung bắt buộc của từng loại email</h4>
-<table>
-<tr><th>Loại email</th><th>Mục đích</th><th>Bắt buộc phải có</th><th>Lỗi thường gặp</th></tr>
-<tr><td>1. Quotation (chào hàng)</td><td>Bán – đưa ra đề nghị giao dịch</td><td>Hàng hóa & quy cách; số lượng; đơn giá + Incoterms + địa điểm; thanh toán; thời gian giao; <strong>thời hạn hiệu lực</strong> của chào hàng</td><td>Quên hiệu lực; ghi giá không rõ Incoterms</td></tr>
-<tr><td>2. Inquiry (hỏi hàng)</td><td>Mua – hỏi thông tin/giá</td><td>Giới thiệu bản thân; hàng cần mua; số lượng dự kiến; yêu cầu thông tin cụ thể (giá, MOQ, mẫu, thời gian giao)</td><td>Hỏi chung chung “send me your price”</td></tr>
-<tr><td>3. Counter-offer (hoàn giá)</td><td>Mặc cả</td><td>Cảm ơn → nêu mức giá/điều kiện đề nghị → <strong>lý do</strong> (giá thị trường, số lượng lớn) → nhượng bộ đổi lại → hạn trả lời</td><td>Từ chối cộc lốc, không đưa lý do</td></tr>
-<tr><td>4. Freight RFQ (hỏi cước)</td><td>Hỏi forwarder/hãng tàu</td><td>Cảng đi–đến; loại hàng, HS, trọng lượng, CBM; loại cont; Incoterms; ETD mong muốn; yêu cầu báo cước kèm local charges, thời hạn hiệu lực cước, transit time</td><td>Thiếu trọng lượng/CBM nên không báo được giá</td></tr>
-<tr><td>5. Booking request</td><td>Đặt chỗ tàu</td><td>Tên hàng; số cont; POL/POD; ETD; cut-off; shipper/consignee/notify; số booking tham chiếu; yêu cầu xác nhận booking</td><td>Quên ghi notify party, free time</td></tr>
-<tr><td>6. Shipping advice</td><td>Báo hàng đã giao lên tàu</td><td>Tên tàu/chuyến; B/L No.; cont/seal; ETD – ETA; số lượng, trọng lượng; chứng từ đính kèm</td><td>Sai số B/L hoặc ngày so với chứng từ</td></tr>
-<tr><td>7. Cargo claim (khiếu nại)</td><td>Khiếu nại hàng tổn thất/chậm</td><td>Thông tin lô hàng (B/L, cont, hợp đồng); <strong>sự việc có ngày giờ</strong>; chứng cứ đính kèm (ảnh, biên bản, survey); thiệt hại bằng số tiền; <strong>yêu cầu giải quyết cụ thể</strong>; hạn trả lời; bảo lưu quyền</td><td>Giọng gay gắt; không nêu số tiền/đề xuất</td></tr>
-</table>
-
-</div></div>
-<div id="prac-email-c3" class="pc-pane guide"><div class="g-body"><h4>E. Ví dụ so sánh: sai và đúng</h4>
-<div class="wbox"><strong>❌ Bản sai</strong>
-<pre class="mail">Subject: price
-Hi, we have rice, cheap. Tell me how many you want. Pay by TT.</pre>
-Lỗi: tiêu đề mơ hồ; thiếu quy cách, giá, Incoterms, hiệu lực; không có chữ ký; giọng suồng sã.</div>
-<div class="ebox"><strong>✅ Bản đúng</strong>
-<pre class="mail">Subject: Quotation Q-1126 – 25 MT White Rice 5% Broken (FCA Cat Lai)
-
-Dear Ms. Santos,
-
-Thank you for your inquiry dated 20 November 2026. We are pleased
-to offer as follows:
-
-- Commodity : Vietnam White Rice, long grain, 5% broken
-- Quantity  : 25 MT (±5% at Seller's option)
-- Price     : USD 520 per MT, FCA Cat Lai CY (Incoterms® 2020)
-- Packing   : New PP bags 50 kg net
-- Payment   : T/T 30% in advance, 70% against copy of B/L
-- Shipment  : within 30 days after receipt of advance payment
-- Validity  : until 30 November 2026
-
-Please confirm your acceptance by return email before the validity
-date. We look forward to doing business with you.
-
-Best regards,
-Nguyen Van A | Sales Manager | Mekong Rice Co.
-Tel: +84 28 xxxx xxxx | Email: sales@mekongrice.example</pre></div>
-
-<h4>F. Checklist tự chấm trước khi nộp (mỗi mục 1 điểm, đạt ≥ 8/10)</h4>
-<ol>
-<li>Subject nêu đúng mục đích và có số tham chiếu.</li>
-<li>Lời chào đúng tên, chức danh người nhận.</li>
-<li>Câu mở đầu nêu rõ lý do viết thư.</li>
-<li>Thông tin chính được liệt kê rõ (không viết gộp thành đoạn dài).</li>
-<li>Mọi số liệu (số lượng, đơn giá, tổng tiền, ngày) khớp nhau và đúng đơn vị.</li>
-<li>Giá luôn đi kèm Incoterms® 2020 + địa điểm (ví dụ FCA Cat Lai CY).</li>
-<li>Có thời hạn hiệu lực hoặc hạn trả lời.</li>
-<li>Có yêu cầu hành động cụ thể ở phần kết.</li>
-<li>Giọng văn lịch sự, không viết tắt kiểu nhắn tin, không lỗi chính tả.</li>
-<li>Chữ ký đầy đủ thông tin liên hệ.</li>
-</ol>
-
-<h4>G. Mẹo dùng AI (ChatGPT/Claude) để cải thiện email</h4>
-<p>Cho AI đủ dữ kiện rồi nhờ <em>rà soát</em> thay vì chỉ nhờ viết hộ. Ví dụ prompt: <em>“Bạn là nhân viên xuất nhập khẩu 10 năm kinh nghiệm. Hãy rà soát email chào hàng dưới đây theo 7Cs, chỉ ra lỗi thiếu thông tin hoặc mâu thuẫn số liệu, rồi đề xuất bản sửa. [dán email]”</em>. Sinh viên phải tự kiểm tra lại số liệu AI đưa ra.</p>
-</div></div>
-<div id="prac-email-c4" class="pc-pane"><div class="practice-grid">
+            <div class="practice-grid">
                 <div>
                     <h4 style="color:var(--dark-blue); margin-bottom:10px;">✍️ Mẫu Form Điền Thông Tin Email</h4>
                     
@@ -1035,15 +927,15 @@ Tel: +84 28 xxxx xxxx | Email: sales@mekongrice.example</pre></div>
                         </select>
                     </div>
 
-                    <div class="form-row"><div class="form-group"><label>Người nhận (To):</label><textarea class="autogrow" rows="1" id="emTo" placeholder="" oninput="renderEmailOutput()"></textarea></div><div class="form-group"><label>Cc (Sales/Docs/Forwarder):</label><textarea class="autogrow" rows="1" id="emCc" placeholder="" oninput="renderEmailOutput()"></textarea></div></div><div class="form-row"><div class="form-group"><label>Số tham chiếu (PO/SC/Booking/BL No.):</label><textarea class="autogrow" rows="1" id="emRef" placeholder="" oninput="renderEmailOutput()"></textarea></div><div class="form-group"><label>Tệp đính kèm:</label><textarea class="autogrow" rows="1" id="emAttach" placeholder="" oninput="renderEmailOutput()"></textarea></div></div>
+                    <div class="form-row"><div class="form-group"><label>Người nhận (To):</label><input type="text" id="emTo" value="" placeholder="" oninput="renderEmailOutput()"></div><div class="form-group"><label>Cc (Sales/Docs/Forwarder):</label><input type="text" id="emCc" value="" placeholder="" oninput="renderEmailOutput()"></div></div><div class="form-row"><div class="form-group"><label>Số tham chiếu (PO/SC/Booking/BL No.):</label><input type="text" id="emRef" value="" placeholder="" oninput="renderEmailOutput()"></div><div class="form-group"><label>Tệp đính kèm:</label><input type="text" id="emAttach" value="" placeholder="" oninput="renderEmailOutput()"></div></div>
 <div class="form-group">
                         <label>Tiêu đề Email (Subject Line):</label>
-                        <textarea class="autogrow" rows="1" id="emSubject" oninput="renderEmailOutput()"></textarea>
+                        <input type="text" id="emSubject" oninput="renderEmailOutput()">
                     </div>
 
                     <div class="form-group">
                         <label>Lời chào (Salutation):</label>
-                        <textarea class="autogrow" rows="1" id="emSalutation" oninput="renderEmailOutput()"></textarea>
+                        <input type="text" id="emSalutation" oninput="renderEmailOutput()">
                     </div>
 
                     <div class="form-group">
@@ -1079,92 +971,17 @@ Tel: +84 28 xxxx xxxx | Email: sales@mekongrice.example</pre></div>
                         <div id="prevEmSignature" style="border-top: 1px dashed #666; padding-top: 10px; font-style: italic; white-space: pre-wrap;">...</div>
                     </div>
                 </div>
-            </div></div>
+            </div>
         </div>
 
         <!-- MỤC 2: THỰC HÀNH SOẠN THẢO HỢP ĐỒNG MUA BÁN HÀNG HÓA QUỐC TẾ (ĐÃ NÂNG CẤP ĐẦY ĐỦ CÁC Ô NHẬP LIỆU REAL-WORLD) -->
         <div id="prac-contract" class="sub-tab-content">
-<div class="pc-nav"><button class="pc-btn active" onclick="openPracChild(event,'prac-contract-c1')">📖 Lý thuyết</button><button class="pc-btn" onclick="openPracChild(event,'prac-contract-c2')">🛠 Hướng dẫn điền & thanh toán</button><button class="pc-btn" onclick="openPracChild(event,'prac-contract-c3')">⚠️ Lỗi thường gặp</button><button class="pc-btn pc-btn-main" onclick="openPracChild(event,'prac-contract-c4')">✍️ Thực hành</button></div>
-<div id="prac-contract-c1" class="pc-pane guide active"><div class="card">
+            <div class="card">
                 <h3>2. Thực Hành Soạn Thảo Hợp Đồng Mua Bán Hàng Hóa Quốc Tế Thực Tế (Sales Contract)</h3>
                 <p>Học viên hãy điền đầy đủ các trường thông tin chi tiết dưới đây (Bên bán, Bên mua, Chi tiết lô hàng, Giá cả, Thanh toán, Bao bì, Giao hàng và Các điều khoản pháp lý) để phần mềm tự động xuất Hợp đồng Thương mại Quốc tế chuẩn A4 chuyên nghiệp.</p>
-            </div><div class="g-body"><h4>A. Lý thuyết nền tảng</h4>
-<p><strong>Hợp đồng mua bán hàng hóa quốc tế (Sales Contract)</strong> là thỏa thuận giữa các bên có trụ sở ở các quốc gia khác nhau, theo đó người bán giao hàng, chuyển quyền sở hữu; người mua nhận hàng và trả tiền. Các nguồn luật và tập quán thường được dẫn chiếu:</p>
-<ul>
-<li><strong>Luật Thương mại 2005, Bộ luật Dân sự 2015</strong> của Việt Nam.</li>
-<li><strong>CISG 1980</strong> (Công ước Vienna về mua bán hàng hóa quốc tế) – Việt Nam là thành viên, có hiệu lực từ 01/01/2017; tự động áp dụng nếu hai bên ở hai nước thành viên và không loại trừ.</li>
-<li><strong>Incoterms® 2020</strong> – quy tắc về giao hàng, chuyển rủi ro, phân chia chi phí (chỉ có hiệu lực khi được dẫn chiếu trong hợp đồng).</li>
-<li><strong>UCP 600</strong> – nếu thanh toán bằng L/C.</li>
-</ul>
-<p><strong>Nguyên tắc soạn thảo:</strong> rõ ràng – nhất quán – đầy đủ – có thể thực thi. Mỗi điều khoản phải trả lời được các câu hỏi: <em>Ai? Làm gì? Khi nào? Ở đâu? Bao nhiêu? Nếu vi phạm thì sao?</em></p>
+            </div>
 
-<h4>B. Cấu trúc hợp đồng chuẩn</h4>
-<table>
-<tr><th>Phần</th><th>Điều khoản</th></tr>
-<tr><td>Phần mở đầu</td><td>Số HĐ, ngày, nơi ký; thông tin Bên bán, Bên mua (tên, địa chỉ, người đại diện, tài khoản ngân hàng)</td></tr>
-<tr><td>Điều khoản thương mại</td><td>1. Hàng hóa &amp; quy cách; 2. Số lượng; 3. Giá cả &amp; tổng giá trị; 4. Giao hàng (Incoterms, cảng, thời hạn); 5. Thanh toán; 6. Bao bì, ký mã hiệu</td></tr>
-<tr><td>Điều khoản logistics</td><td>Phương tiện/container, consignee &amp; notify party, bảo hiểm, giám định, free time/phạt lưu cont</td></tr>
-<tr><td>Điều khoản pháp lý</td><td>Phạt vi phạm &amp; khiếu nại; bất khả kháng; trọng tài &amp; luật áp dụng; điều khoản chung; chữ ký</td></tr>
-</table>
-
-</div></div>
-<div id="prac-contract-c2" class="pc-pane guide"><div class="g-body"><h4>C. Cách điền từng điều khoản trong form</h4>
-<table>
-<tr><th>Ô nhập liệu</th><th>Cách viết đúng</th><th>Ví dụ</th></tr>
-<tr><td>Số hợp đồng, ngày, nơi ký</td><td>Số HĐ có quy luật (loại-năm/số); ngày ghi đầy đủ ngày-tháng-năm</td><td>SC-2026/VN-PH/012; 25 November 2026</td></tr>
-<tr><td>Thông tin 2 bên</td><td>Ghi đúng tên pháp lý trong giấy đăng ký kinh doanh; người ký phải có thẩm quyền (giám đốc hoặc được ủy quyền)</td><td>Mekong Rice Co., Ltd – Mr. Nguyen Van A, Director</td></tr>
-<tr><td>Tên hàng &amp; HS Code</td><td>Tên thương mại + tên khoa học (nếu cần) + vụ mùa/xuất xứ; HS Code 6–8 số</td><td>Vietnam White Rice, 2026 crop; HS 1006.30</td></tr>
-<tr><td>Quy cách phẩm chất</td><td>Nêu chỉ tiêu <strong>đo lường được</strong>: độ ẩm, tạp chất, tỷ lệ tấm... và tiêu chuẩn tham chiếu</td><td>Broken 5% max; moisture 14% max</td></tr>
-<tr><td>Số lượng &amp; dung sai</td><td>Ghi đơn vị chuẩn (MT) và dung sai; nói rõ <em>ai</em> có quyền chọn (thường là Người bán)</td><td>25 MT (±5% at Seller's option)</td></tr>
-<tr><td>Đơn giá &amp; tổng giá trị</td><td>Đơn giá + <strong>đồng tiền</strong> + <strong>Incoterms + địa điểm</strong>. Tổng giá trị ghi bằng số và bằng chữ</td><td>USD 520/MT FCA Cat Lai CY; Total: USD 13,000 (Say: Thirteen thousand US dollars)</td></tr>
-<tr><td>Điều kiện giao hàng</td><td>Phải chọn điều kiện hợp với phương thức vận tải. <strong>Hàng đóng container</strong> → FCA, CPT, CIP (không dùng FOB/CFR/CIF)</td><td>FCA Cat Lai CY, Incoterms® 2020</td></tr>
-<tr><td>Cảng đi / cảng đến</td><td>Ghi tên cảng cụ thể (kèm mã UN/LOCODE nếu có)</td><td>Cat Lai (VNSGN) – Manila South Harbor (PHMNL)</td></tr>
-<tr><td>Thời hạn giao hàng</td><td>Dùng mốc “không muộn hơn” hoặc “trong vòng… ngày kể từ…”; tránh “as soon as possible”</td><td>Not later than 31 January 2027</td></tr>
-<tr><td>Giao từng phần/chuyển tải</td><td>Nêu rõ cho phép hay không (nếu không nêu, theo luật áp dụng/UCP 600 nếu dùng L/C)</td><td>Partial shipment: allowed; Transhipment: allowed</td></tr>
-<tr><td>Bao bì, ký mã hiệu</td><td>Loại bao, trọng lượng tịnh/cả bì, nội dung ký hiệu</td><td>New PP bags 50 kg net; marks: shipper, destination, weight</td></tr>
-<tr><td>Thanh toán</td><td>Chọn phương thức theo mức độ tin cậy (xem mục D); nêu thời điểm, chứng từ, ngân hàng, phí ai chịu</td><td>L/C irrevocable at sight, UCP 600; hoặc T/T 30% / 70%</td></tr>
-<tr><td>Bộ chứng từ</td><td>Liệt kê đủ: Invoice, Packing list, B/L (hoặc AWB), C/O, Phyto, Insurance... với số bản gốc/sao</td><td>Full set 3/3 original clean on-board B/L...</td></tr>
-<tr><td>Bảo hiểm</td><td>Theo Incoterms: CIF/CIP người bán mua; còn lại tùy người mua. Ghi điều kiện ICC (A)/(C) và <strong>110%</strong> giá trị</td><td>FCA: Buyer's account; if CIP: Seller buys ICC (A) for 110% of invoice value</td></tr>
-<tr><td>Giám định</td><td>Tổ chức giám định độc lập, giám định ở nơi nào là chung thẩm</td><td>SGS/Vinacontrol at loading port, final</td></tr>
-<tr><td>Phạt &amp; khiếu nại</td><td>Mức phạt (ví dụ 0,5%/tuần chậm giao, tối đa 5%); thời hạn khiếu nại; hồ sơ khiếu nại. Lưu ý Luật Thương mại 2005 giới hạn mức phạt vi phạm tối đa 8% giá trị phần nghĩa vụ bị vi phạm</td><td>0.5% per week, max 5%; claim within 30 days after discharge</td></tr>
-<tr><td>Bất khả kháng</td><td>Định nghĩa sự kiện; nghĩa vụ thông báo (≤ 7–15 ngày), chứng nhận của cơ quan có thẩm quyền; quyền hủy HĐ khi kéo dài</td><td>Notice within 15 days with certificate from Chamber of Commerce</td></tr>
-<tr><td>Trọng tài &amp; luật áp dụng</td><td>Chọn cơ quan, nơi, ngôn ngữ, luật; <strong>không để trống</strong></td><td>VIAC, Ho Chi Minh City, Vietnamese law (hoặc SIAC/ICC)</td></tr>
-</table>
-
-<h4>D. Chọn phương thức thanh toán</h4>
-<table>
-<tr><th>Phương thức</th><th>Rủi ro người bán</th><th>Rủi ro người mua</th><th>Khi nào dùng</th></tr>
-<tr><td>T/T trả trước 100%</td><td>Thấp nhất</td><td>Cao nhất</td><td>Khách mới, tiền lẻ, hàng đặt riêng</td></tr>
-<tr><td>T/T 30% + 70% đối ứng B/L (copy)</td><td>Thấp</td><td>Trung bình</td><td>Phổ biến, đối tác đã quen</td></tr>
-<tr><td>L/C không hủy ngang trả ngay</td><td>Thấp (ngân hàng cam kết nếu chứng từ phù hợp)</td><td>Trung bình; tốn phí</td><td>Giá trị lớn, chưa tin cậy</td></tr>
-<tr><td>D/P, D/A (nhờ thu)</td><td>Cao</td><td>Thấp</td><td>Đối tác thân thiết lâu năm</td></tr>
-<tr><td>O/A (ghi sổ)</td><td>Cao nhất</td><td>Thấp nhất</td><td>Khách rất uy tín, thường có bảo hiểm tín dụng</td></tr>
-</table>
-<p><strong>Tính tổng giá trị:</strong></p>
-<table class="ftable"><tr><th>Bước</th><th>Công thức</th><th>Ví dụ</th></tr><tr><td>1. Tổng giá trị</td><td>Số lượng × Đơn giá</td><td>25 MT × USD 520/MT = <b>USD 13.000</b></td></tr><tr><td>2. T/T trả trước 30%</td><td>Tổng giá trị × 30%</td><td>13.000 × 30% = <b>USD 3.900</b></td></tr><tr><td>3. Còn lại 70%</td><td>Tổng giá trị − Trả trước</td><td>13.000 − 3.900 = <b>USD 9.100</b></td></tr><tr><td>4. Giá trị tối thiểu (dung sai −5%)</td><td>Số lượng × 95% × Đơn giá</td><td>23,75 MT × 520 = <b>USD 12.350</b></td></tr><tr><td>5. Giá trị tối đa (dung sai +5%)</td><td>Số lượng × 105% × Đơn giá</td><td>26,25 MT × 520 = <b>USD 13.650</b></td></tr></table>
-
-<h4>E. Quy trình làm bài trên phần mềm</h4>
-<ol>
-<li>Nhập Họ tên, MSSV ở tab “Thông tin chung”.</li>
-<li>Điền lần lượt 4 nhóm: <em>Thông tin chung → Hàng hóa &amp; thương mại → Vận chuyển, bảo hiểm &amp; thanh toán → Logistics → Pháp lý &amp; tranh chấp</em>.</li>
-<li>Xem khung hợp đồng bên phải sau mỗi nhóm; kiểm tra số liệu khớp nhau.</li>
-<li>Đối chiếu danh sách lỗi mục F rồi mới bấm in PDF.</li>
-</ol>
-
-</div></div>
-<div id="prac-contract-c3" class="pc-pane guide"><div class="g-body"><h4>F. Các lỗi thường gặp (hãy rà soát)</h4>
-<div class="wbox"><ul>
-<li><strong>Mâu thuẫn số liệu:</strong> Số lượng × đơn giá ≠ tổng giá trị; tổng bằng số khác tổng bằng chữ.</li>
-<li><strong>Incoterms sai:</strong> dùng FOB/CIF cho hàng container; thiếu địa điểm; không ghi “Incoterms® 2020”.</li>
-<li><strong>Thanh toán – chứng từ không khớp:</strong> L/C yêu cầu chứng từ người bán không thể xuất trình (ví dụ chứng thư do bên thứ ba mà không ai có nghĩa vụ cấp) hoặc loại chứng từ vận tải không phù hợp với điều kiện giao hàng.</li>
-<li><strong>Thời hạn mơ hồ:</strong> “prompt shipment”, “as soon as possible”.</li>
-<li><strong>Bỏ trống điều khoản tranh chấp</strong> hoặc ghi mâu thuẫn (trọng tài ở một nước nhưng luật áp dụng không rõ).</li>
-<li><strong>Mức phạt quá cao</strong> hoặc không có trần.</li>
-<li><strong>Ngày giao hàng trước ngày mở L/C</strong> hoặc ngày hết hạn L/C trước hạn giao hàng.</li>
-</ul></div>
-<p><em>Gợi ý rà soát nhanh:</em> đọc hợp đồng như người mua rồi như người bán; hỏi “nếu có tranh chấp, điều khoản này có đủ để chứng minh quyền lợi của tôi không?”.</p>
-</div></div>
-<div id="prac-contract-c4" class="pc-pane"><div class="practice-grid">
+            <div class="practice-grid">
                 <div>
                     <h4 style="color:var(--dark-blue); margin-bottom:10px;">✍️ Bảng Điền Thông Tin Điều Khoản Hợp Đồng</h4>
                     
@@ -1172,75 +989,75 @@ Tel: +84 28 xxxx xxxx | Email: sales@mekongrice.example</pre></div>
                     <div class="form-row">
                         <div class="form-group">
                             <label>Số Hợp Đồng (Contract No):</label>
-                            <textarea class="autogrow" rows="1" id="ctNo" oninput="renderContractOutput()">SC-2023/VIE-USA/008</textarea>
+                            <input type="text" id="ctNo" value="SC-2023/VIE-USA/008" oninput="renderContractOutput()">
                         </div>
                         <div class="form-group">
                             <label>Ngày Ký (Date):</label>
-                            <textarea class="autogrow" rows="1" id="ctDate" oninput="renderContractOutput()">October 25, 2023</textarea>
+                            <input type="text" id="ctDate" value="October 25, 2023" oninput="renderContractOutput()">
                         </div>
                     </div>
                     <div class="form-group">
                         <label>Địa Điểm Ký Kết (Place of Signing):</label>
-                        <textarea class="autogrow" rows="1" id="ctPlace" oninput="renderContractOutput()">Ho Chi Minh City, Vietnam</textarea>
+                        <input type="text" id="ctPlace" value="Ho Chi Minh City, Vietnam" oninput="renderContractOutput()">
                     </div>
 
                     <div class="form-section-title">BÊN BÁN (THE SELLER)</div>
                     <div class="form-group">
                         <label>Tên Công Ty (Company Name):</label>
-                        <textarea class="autogrow" rows="1" id="ctSellerName" oninput="renderContractOutput()">VIETNAM AGRI EXPORT CO., LTD</textarea>
+                        <input type="text" id="ctSellerName" value="VIETNAM AGRI EXPORT CO., LTD" oninput="renderContractOutput()">
                     </div>
                     <div class="form-group">
                         <label>Địa Chỉ Head Office:</label>
-                        <textarea class="autogrow" rows="1" id="ctSellerAddr" oninput="renderContractOutput()">123 Nguyen Hue Boulevard, District 1, Ho Chi Minh City, Vietnam</textarea>
+                        <input type="text" id="ctSellerAddr" value="123 Nguyen Hue Boulevard, District 1, Ho Chi Minh City, Vietnam" oninput="renderContractOutput()">
                     </div>
                     <div class="form-row">
                         <div class="form-group">
                             <label>Điện thoại / Fax / Email:</label>
-                            <textarea class="autogrow" rows="1" id="ctSellerContact" oninput="renderContractOutput()">+84 28 3829 9999 | sales@vietagri.com.vn</textarea>
+                            <input type="text" id="ctSellerContact" value="+84 28 3829 9999 | sales@vietagri.com.vn" oninput="renderContractOutput()">
                         </div>
                         <div class="form-group">
                             <label>Mã Số Thuế (Tax Code):</label>
-                            <textarea class="autogrow" rows="1" id="ctSellerTax" oninput="renderContractOutput()">0301234567</textarea>
+                            <input type="text" id="ctSellerTax" value="0301234567" oninput="renderContractOutput()">
                         </div>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
                             <label>Người Đại Diện (Represented by):</label>
-                            <textarea class="autogrow" rows="1" id="ctSellerRep" oninput="renderContractOutput()">Mr. Nguyen Van A - General Director</textarea>
+                            <input type="text" id="ctSellerRep" value="Mr. Nguyen Van A - General Director" oninput="renderContractOutput()">
                         </div>
                         <div class="form-group">
                             <label>Tài Khoản Ngân Hàng (Bank Account):</label>
-                            <textarea class="autogrow" rows="1" id="ctSellerBank" oninput="renderContractOutput()">0071000123456 at Vietcombank, HCMC Branch</textarea>
+                            <input type="text" id="ctSellerBank" value="0071000123456 at Vietcombank, HCMC Branch" oninput="renderContractOutput()">
                         </div>
                     </div>
 
                     <div class="form-section-title">BÊN MUA (THE BUYER)</div>
                     <div class="form-group">
                         <label>Tên Công Ty (Company Name):</label>
-                        <textarea class="autogrow" rows="1" id="ctBuyerName" oninput="renderContractOutput()">GLOBAL IMPORT & TRADING LLC</textarea>
+                        <input type="text" id="ctBuyerName" value="GLOBAL IMPORT & TRADING LLC" oninput="renderContractOutput()">
                     </div>
                     <div class="form-group">
                         <label>Địa Chỉ Head Office:</label>
-                        <textarea class="autogrow" rows="1" id="ctBuyerAddr" oninput="renderContractOutput()">456 Commerce Way, Suite 800, Los Angeles, CA 90001, USA</textarea>
+                        <input type="text" id="ctBuyerAddr" value="456 Commerce Way, Suite 800, Los Angeles, CA 90001, USA" oninput="renderContractOutput()">
                     </div>
                     <div class="form-row">
                         <div class="form-group">
                             <label>Điện thoại / Email:</label>
-                            <textarea class="autogrow" rows="1" id="ctBuyerContact" oninput="renderContractOutput()">+1 310 555 0199 | import@globaltrade.com</textarea>
+                            <input type="text" id="ctBuyerContact" value="+1 310 555 0199 | import@globaltrade.com" oninput="renderContractOutput()">
                         </div>
                         <div class="form-group">
                             <label>Mã Thuế / Business Registration:</label>
-                            <textarea class="autogrow" rows="1" id="ctBuyerTax" oninput="renderContractOutput()">US-958473201</textarea>
+                            <input type="text" id="ctBuyerTax" value="US-958473201" oninput="renderContractOutput()">
                         </div>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
                             <label>Người Đại Diện (Represented by):</label>
-                            <textarea class="autogrow" rows="1" id="ctBuyerRep" oninput="renderContractOutput()">Mr. David R. Smith - Purchasing Director</textarea>
+                            <input type="text" id="ctBuyerRep" value="Mr. David R. Smith - Purchasing Director" oninput="renderContractOutput()">
                         </div>
                         <div class="form-group">
                             <label>Tài Khoản Ngân Hàng (Bank Account):</label>
-                            <textarea class="autogrow" rows="1" id="ctBuyerBank" oninput="renderContractOutput()">9876543210 at Bank of America, LA Branch</textarea>
+                            <input type="text" id="ctBuyerBank" value="9876543210 at Bank of America, LA Branch" oninput="renderContractOutput()">
                         </div>
                     </div>
 
@@ -1248,11 +1065,11 @@ Tel: +84 28 xxxx xxxx | Email: sales@mekongrice.example</pre></div>
                     <div class="form-row">
                         <div class="form-group">
                             <label>Tên Hàng Hóa (Commodity):</label>
-                            <textarea class="autogrow" rows="1" id="ctCommodity" oninput="renderContractOutput()">Vietnamese Black Pepper</textarea>
+                            <input type="text" id="ctCommodity" value="Vietnamese Black Pepper" oninput="renderContractOutput()">
                         </div>
                         <div class="form-group">
                             <label>Mã HS Code:</label>
-                            <textarea class="autogrow" rows="1" id="ctHsCode" oninput="renderContractOutput()">0904.11.20</textarea>
+                            <input type="text" id="ctHsCode" value="0904.11.20" oninput="renderContractOutput()">
                         </div>
                     </div>
                     <div class="form-group">
@@ -1262,47 +1079,47 @@ Tel: +84 28 xxxx xxxx | Email: sales@mekongrice.example</pre></div>
                     <div class="form-row">
                         <div class="form-group">
                             <label>Số Lượng (Quantity):</label>
-                            <textarea class="autogrow" rows="1" id="ctQty" oninput="renderContractOutput()">20 Metric Tons (20 MT)</textarea>
+                            <input type="text" id="ctQty" value="20 Metric Tons (20 MT)" oninput="renderContractOutput()">
                         </div>
                         <div class="form-group">
                             <label>Dung Sai Số Lượng (Tolerance):</label>
-                            <textarea class="autogrow" rows="1" id="ctTolerance" oninput="renderContractOutput()">+/- 5% at Seller's option</textarea>
+                            <input type="text" id="ctTolerance" value="+/- 5% at Seller's option" oninput="renderContractOutput()">
                         </div>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
                             <label>Đơn Giá (Unit Price):</label>
-                            <textarea class="autogrow" rows="1" id="ctUnitPrice" oninput="renderContractOutput()">USD 3,500.00 / MT</textarea>
+                            <input type="text" id="ctUnitPrice" value="USD 3,500.00 / MT" oninput="renderContractOutput()">
                         </div>
                         <div class="form-group">
                             <label>Tổng Giá Trị (Total Amount):</label>
-                            <textarea class="autogrow" rows="1" id="ctTotalAmount" oninput="renderContractOutput()">USD 70,000.00 (Say: Seventy Thousand US Dollars only)</textarea>
+                            <input type="text" id="ctTotalAmount" value="USD 70,000.00 (Say: Seventy Thousand US Dollars only)" oninput="renderContractOutput()">
                         </div>
                     </div>
                     <div class="form-group">
                         <label>Điều Kiện Giao Hàng (Incoterms 2020):</label>
-                        <textarea class="autogrow" rows="1" id="ctIncoterm" oninput="renderContractOutput()">FOB Cat Lai Port, Ho Chi Minh City, Vietnam (Incoterms 2020)</textarea>
+                        <input type="text" id="ctIncoterm" value="FOB Cat Lai Port, Ho Chi Minh City, Vietnam (Incoterms 2020)" oninput="renderContractOutput()">
                     </div>
 
                     <div class="form-section-title">VẬN CHUYỂN, BẢO HIỂM & THANH TOÁN</div>
                     <div class="form-row">
                         <div class="form-group">
                             <label>Cảng Đi / Cảng Xếp (POL):</label>
-                            <textarea class="autogrow" rows="1" id="ctPol" oninput="renderContractOutput()">Cat Lai Port, Ho Chi Minh City, Vietnam</textarea>
+                            <input type="text" id="ctPol" value="Cat Lai Port, Ho Chi Minh City, Vietnam" oninput="renderContractOutput()">
                         </div>
                         <div class="form-group">
                             <label>Cảng Đến / Cảng Dỡ (POD):</label>
-                            <textarea class="autogrow" rows="1" id="ctPod" oninput="renderContractOutput()">Los Angeles Port, California, USA</textarea>
+                            <input type="text" id="ctPod" value="Los Angeles Port, California, USA" oninput="renderContractOutput()">
                         </div>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
                             <label>Thời Hạn Giao Hàng (Time of Shipment):</label>
-                            <textarea class="autogrow" rows="1" id="ctShipTime" oninput="renderContractOutput()">Not later than November 30, 2023</textarea>
+                            <input type="text" id="ctShipTime" value="Not later than November 30, 2023" oninput="renderContractOutput()">
                         </div>
                         <div class="form-group">
                             <label>Giao Hàng Từng Phần & Chuyển Tải:</label>
-                            <textarea class="autogrow" rows="1" id="ctShipType" oninput="renderContractOutput()">Partial shipment: Not Allowed | Transhipment: Allowed</textarea>
+                            <input type="text" id="ctShipType" value="Partial shipment: Not Allowed | Transhipment: Allowed" oninput="renderContractOutput()">
                         </div>
                     </div>
                     <div class="form-group">
@@ -1322,7 +1139,7 @@ Tel: +84 28 xxxx xxxx | Email: sales@mekongrice.example</pre></div>
 5. Phytosanitary Certificate issued by Ministry of Agriculture, Vietnam.</textarea>
                     </div>
 
-                    <div class="form-section-title">GIAO NHẬN, BẢO HIỂM & GIÁM ĐỊNH (LOGISTICS)</div><div class="form-group"><label>Phương tiện / Container & Hình thức giao nhận:</label><textarea class="autogrow" rows="1" id="ctContainer" placeholder="" oninput="renderContractOutput()">1 x 20' DC, FCL/FCL (CY-CY), Freight Collect (FOB)</textarea></div><div class="form-group"><label>Consignee & Notify Party trên B/L:</label><textarea class="autogrow" rows="1" id="ctNotify" placeholder="" oninput="renderContractOutput()">Consignee: To order of issuing bank | Notify: Global Import & Trading LLC</textarea></div><div class="form-group"><label>Thuê tàu, Free time & Phạt lưu cont (D&D):</label><textarea class="autogrow" rows="1" id="ctDemurrage" placeholder="" oninput="renderContractOutput()">Buyer nominates vessel; Seller delivers cargo within cut-off. Free time at POD 07 days, excess D&D for Buyer's account.</textarea></div><div class="form-group"><label>Bảo hiểm hàng hóa (ai mua, điều kiện, % giá trị):</label><textarea class="autogrow" rows="1" id="ctInsurance" placeholder="" oninput="renderContractOutput()">Covered by Buyer (FOB). ICC (A), 110% of invoice value. Seller to send shipping advice within 24h after B/L date.</textarea></div><div class="form-group"><label>Giám định chất lượng & số lượng:</label><textarea class="autogrow" rows="1" id="ctInspection" placeholder="" oninput="renderContractOutput()">Inspected by SGS Vietnam at POL before loading; certificate is final as to quality and quantity.</textarea></div>
+                    <div class="form-section-title">GIAO NHẬN, BẢO HIỂM & GIÁM ĐỊNH (LOGISTICS)</div><div class="form-group"><label>Phương tiện / Container & Hình thức giao nhận:</label><input type="text" id="ctContainer" value="1 x 20' DC, FCL/FCL (CY-CY), Freight Collect (FOB)" placeholder="" oninput="renderContractOutput()"></div><div class="form-group"><label>Consignee & Notify Party trên B/L:</label><input type="text" id="ctNotify" value="Consignee: To order of issuing bank | Notify: Global Import & Trading LLC" placeholder="" oninput="renderContractOutput()"></div><div class="form-group"><label>Thuê tàu, Free time & Phạt lưu cont (D&D):</label><input type="text" id="ctDemurrage" value="Buyer nominates vessel; Seller delivers cargo within cut-off. Free time at POD 07 days, excess D&D for Buyer's account." placeholder="" oninput="renderContractOutput()"></div><div class="form-group"><label>Bảo hiểm hàng hóa (ai mua, điều kiện, % giá trị):</label><input type="text" id="ctInsurance" value="Covered by Buyer (FOB). ICC (A), 110% of invoice value. Seller to send shipping advice within 24h after B/L date." placeholder="" oninput="renderContractOutput()"></div><div class="form-group"><label>Giám định chất lượng & số lượng:</label><input type="text" id="ctInspection" value="Inspected by SGS Vietnam at POL before loading; certificate is final as to quality and quantity." placeholder="" oninput="renderContractOutput()"></div>
                     <div class="form-section-title">ĐIỀU KHOẢN PHÁP LÝ & TRANH CHẤP</div>
                     <div class="form-group">
                         <label>Phạt Vi Phạm & Khiếu Nại (Penalty & Claims):</label>
@@ -1452,96 +1269,29 @@ Tel: +84 28 xxxx xxxx | Email: sales@mekongrice.example</pre></div>
                         </div>
                     </div>
                 </div>
-            </div></div>
+            </div>
         </div>
 
         <div id="prac-bizplan" class="sub-tab-content">
-<div class="pc-nav"><button class="pc-btn active" onclick="openPracChild(event,'prac-bizplan-c1')">📖 Lý thuyết & công thức</button><button class="pc-btn" onclick="openPracChild(event,'prac-bizplan-c2')">🧮 Ví dụ tính tay</button><button class="pc-btn" onclick="openPracChild(event,'prac-bizplan-c3')">🛠 Quy trình & đánh giá</button><button class="pc-btn pc-btn-main" onclick="openPracChild(event,'prac-bizplan-c4')">✍️ Thực hành</button></div>
-<div id="prac-bizplan-c1" class="pc-pane guide active"><div class="card">
+            <div class="card">
                 <h3>Thực Hành Lập Phương Án Kinh Doanh Xuất Nhập Khẩu (Export Business Plan)</h3>
                 <p>Nhập thông tin sản phẩm, chi phí đầu vào và cước vận chuyển để tự động phân tích điểm hòa vốn và lợi nhuận của phương án kinh doanh.</p>
-            </div><div class="g-body"><h4>A. Lý thuyết nền tảng</h4>
-<p><strong>Phương án kinh doanh xuất khẩu</strong> là bản tính toán trước khi ký hợp đồng nhằm trả lời ba câu hỏi: (1) <em>có lãi không?</em> (2) <em>lãi bao nhiêu, rủi ro thế nào?</em> (3) <em>cần bán tối thiểu bao nhiêu để hòa vốn?</em></p>
-<p>Nội dung chuẩn gồm: giới thiệu lô hàng &amp; thị trường → doanh thu → các khoản chi phí → lợi nhuận &amp; hiệu quả → điểm hòa vốn → phân tích độ nhạy → rủi ro và biện pháp quản trị.</p>
-<p><strong>Phân loại chi phí:</strong></p>
-<ul>
-<li><strong>Biến phí</strong> (thay đổi theo sản lượng): giá mua/giá thành, bao bì, cước biển (theo số cont), phí bảo hiểm, phí ngân hàng, thuế xuất khẩu.</li>
-<li><strong>Định phí</strong> (không đổi trong lô hàng): chi phí bán hàng &amp; quản lý, phí giao dịch cố định.</li>
-<li><strong>Chi phí tài chính:</strong> lãi vay vốn lưu động trong thời gian vốn bị “đọng” (từ lúc mua hàng đến khi nhận tiền).</li>
-</ul>
-<div class="wbox"><strong>Lưu ý:</strong> nếu giá bán là <strong>CIF</strong> thì người bán trả cả cước biển và bảo hiểm, nên phải đưa các khoản đó vào chi phí. Nếu bán FOB/FCA thì không có cước và bảo hiểm trong chi phí.</div>
+            </div>
 
-<h4>B. Các công thức phần mềm sử dụng</h4>
-<table class="ftable"><tr><th>Chỉ tiêu</th><th>Công thức</th></tr><tr><td>Doanh thu</td><td>Giá bán CIF/MT × Sản lượng (MT)</td></tr><tr><td>Chi phí mua hàng</td><td>Giá mua gom/MT × Sản lượng</td></tr><tr><td>Chi phí bao bì</td><td>Chi phí đóng gói/MT × Sản lượng</td></tr><tr><td>Cước biển</td><td>Cước/container × Số container</td></tr><tr><td>Lãi vay</td><td>(Chi phí mua hàng + Bao bì) × Lãi suất năm × Số ngày vòng quay vốn ÷ 365</td></tr><tr><td>Phí ngân hàng &amp; L/C</td><td>Doanh thu × Tỷ lệ %</td></tr><tr><td>Phí bảo hiểm</td><td>Doanh thu × 110% × Tỷ lệ phí bảo hiểm %</td></tr><tr><td>Thuế xuất khẩu</td><td>Doanh thu × Thuế suất %</td></tr><tr><td><b>Tổng chi phí</b></td><td>Mua hàng + Bao bì + Chi phí nội địa + Cước biển + Định phí + Lãi vay + Phí ngân hàng + Bảo hiểm + Thuế XK</td></tr><tr><td><b>Lợi nhuận</b></td><td>Doanh thu − Tổng chi phí</td></tr><tr><td>Tỷ suất lợi nhuận (margin)</td><td>Lợi nhuận ÷ Doanh thu × 100%</td></tr><tr><td>Lợi nhuận/container</td><td>Lợi nhuận ÷ Số container</td></tr><tr><td>Điểm hòa vốn (công cụ) [MT]</td><td>Định phí ÷ (Giá bán − Giá mua − Bao bì)</td></tr></table>
-<p><strong>Giải thích điểm hòa vốn:</strong> mỗi MT bán thêm đóng góp “số dư đảm phí” = Giá bán − biến phí đơn vị. Hòa vốn là sản lượng mà tổng số dư đảm phí vừa đủ bù định phí. Phần mềm dùng phiên bản đơn giản chỉ coi giá mua và bao bì là biến phí; khi trình bày bài, nên nêu rõ giả định này (thực tế cước, bảo hiểm cũng thay đổi theo sản lượng nên điểm hòa vốn thực tế cao hơn).</p>
-
-</div></div>
-<div id="prac-bizplan-c2" class="pc-pane guide"><div class="g-body"><h4>C. Ví dụ tính tay với số liệu mặc định của form</h4>
-<p>Xuất 100 MT cà phê Robusta sang Hamburg, giá bán CIF 2.600 USD/MT, mua 2.100 USD/MT, bao bì 80 USD/MT, chi phí nội địa 1.500 USD, cước 2.500 USD/cont × 5 cont, định phí 5.000 USD, phí NH 0,3%, bảo hiểm 0,25%, lãi vay 9%/năm × 60 ngày.</p>
-<table>
-<tr><th>Khoản mục</th><th>Cách tính</th><th>Kết quả (USD)</th></tr>
-<tr><td>Doanh thu</td><td>2.600 × 100</td><td class="num">260.000,00</td></tr>
-<tr><td>Chi phí mua hàng</td><td>2.100 × 100</td><td class="num">210.000,00</td></tr>
-<tr><td>Bao bì</td><td>80 × 100</td><td class="num">8.000,00</td></tr>
-<tr><td>Chi phí nội địa</td><td>nhập trực tiếp</td><td class="num">1.500,00</td></tr>
-<tr><td>Cước biển</td><td>2.500 × 5</td><td class="num">12.500,00</td></tr>
-<tr><td>Định phí</td><td>nhập trực tiếp</td><td class="num">5.000,00</td></tr>
-<tr><td>Lãi vay</td><td>(210.000 + 8.000) × 9% × 60/365</td><td class="num">3.225,21</td></tr>
-<tr><td>Phí ngân hàng</td><td>260.000 × 0,3%</td><td class="num">780,00</td></tr>
-<tr><td>Phí bảo hiểm</td><td>260.000 × 110% × 0,25%</td><td class="num">715,00</td></tr>
-<tr><td><strong>Tổng chi phí</strong></td><td>cộng các khoản trên</td><td class="num"><strong>241.720,21</strong></td></tr>
-<tr><td><strong>Lợi nhuận</strong></td><td>260.000 − 241.720,21</td><td class="num"><strong>18.279,79</strong></td></tr>
-<tr><td>Margin</td><td>18.279,79 / 260.000</td><td class="num">7,03%</td></tr>
-<tr><td>Lợi nhuận/cont</td><td>18.279,79 / 5</td><td class="num">3.655,96</td></tr>
-<tr><td>Quy VND (tỷ giá 25.400)</td><td>18.279,79 × 25.400</td><td class="num">≈ 464,3 triệu VND</td></tr>
-<tr><td>Điểm hòa vốn (công cụ)</td><td>5.000 / (2.600 − 2.100 − 80)</td><td class="num">11,9 MT</td></tr>
-</table>
-<p><strong>Kiểm tra tải trọng:</strong> 100 MT / 5 cont = 20 MT/cont, thấp hơn mức khai thác ~25 MT của cont 20'DC → hợp lý.</p>
-
-</div></div>
-<div id="prac-bizplan-c3" class="pc-pane guide"><div class="g-body"><h4>D. Quy trình làm bài trên phần mềm</h4>
-<ol>
-<li>Nhập <strong>thông tin lô hàng</strong>: tên dự án, HS Code, thị trường, sản lượng, số container.</li>
-<li>Nhập <strong>giá vốn &amp; chi phí</strong>: giá mua, bao bì, chi phí nội địa, cước biển/cont, định phí. Dữ liệu lấy từ báo giá nhà cung cấp, forwarder (xem mục 1, email RFQ).</li>
-<li>Nhập <strong>chi phí tài chính – bảo hiểm – thuế</strong>: phí NH, bảo hiểm, lãi vay, vòng quay vốn, thuế XK, tỷ giá.</li>
-<li>Nhập <strong>giá bán dự kiến CIF/MT</strong> và theo dõi bảng kết quả bên phải.</li>
-<li>Viết phần <strong>rủi ro &amp; biện pháp</strong> (ít nhất 3 rủi ro, mỗi rủi ro có biện pháp riêng).</li>
-<li>In PDF.</li>
-</ol>
-
-<h4>E. Cách đánh giá kết quả</h4>
-<ul>
-<li><strong>Margin &lt; 0:</strong> lỗ – phải tăng giá, giảm chi phí hoặc bỏ phương án.</li>
-<li><strong>Margin thấp (dưới ~3–5%):</strong> rất mong manh, chỉ cần cước hoặc tỷ giá biến động là lỗ.</li>
-<li><strong>Sản lượng so với điểm hòa vốn:</strong> biên an toàn = (Sản lượng − Hòa vốn)/Sản lượng. Ở ví dụ: (100 − 11,9)/100 ≈ 88%.</li>
-<li><strong>Độ nhạy:</strong> thay lần lượt từng biến (cước +25%, giá bán −3%, giá mua +3%) rồi tính lại lợi nhuận để biết yếu tố nào nguy hiểm nhất. Ví dụ ở bảng trên, giá bán giảm 3% = giảm 7.800 USD doanh thu, kéo lợi nhuận từ 18.279,79 xuống khoảng 10.500 USD (các chi phí tính theo doanh thu giảm theo rất ít).</li>
-</ul>
-
-<h4>F. Rủi ro điển hình và biện pháp quản trị</h4>
-<table>
-<tr><th>Rủi ro</th><th>Biện pháp</th></tr>
-<tr><td>Biến động giá mua/giá thị trường</td><td>Ký hợp đồng mua trước hoặc chốt giá cùng lúc với giá bán; dùng hợp đồng kỳ hạn</td></tr>
-<tr><td>Biến động cước, thiếu chỗ tàu</td><td>Chốt cước/booking sớm, thỏa thuận cước hiệu lực dài hạn với forwarder</td></tr>
-<tr><td>Tỷ giá</td><td>Bán ngoại tệ kỳ hạn, vay cùng loại ngoại tệ, điều chỉnh giá</td></tr>
-<tr><td>Rủi ro thanh toán</td><td>L/C, T/T trả trước một phần, bảo hiểm tín dụng</td></tr>
-<tr><td>Tổn thất hàng hóa</td><td>Mua bảo hiểm ICC (A)/(C), đóng gói chuẩn, giám định trước khi giao</td></tr>
-<tr><td>Chất lượng/khiếu nại</td><td>Quy cách đo lường được trong hợp đồng, giám định độc lập, lưu mẫu</td></tr>
-</table>
-</div></div>
-<div id="prac-bizplan-c4" class="pc-pane"><div class="practice-grid">
+            <div class="practice-grid">
                 <div>
                     <h4 style="color:var(--dark-blue); margin-bottom:10px;">📊 Nhập Thông Số Phương Án Kinh Doanh</h4>
                     
                     <div class="form-group">
                         <label>Tên Phương Án / Dự Án:</label>
-                        <textarea class="autogrow" rows="1" id="bpTitle" oninput="renderBizPlanOutput()">Xuất khẩu Cà phê Robusta sang Thị trường Đức</textarea>
+                        <input type="text" id="bpTitle" value="Xuất khẩu Cà phê Robusta sang Thị trường Đức" oninput="renderBizPlanOutput()">
                     </div>
 
                     <div class="form-group">
                         <label>Mã HS Code & Thị Trường Mục Tiêu:</label>
                         <div style="display:flex; gap:10px;">
-                            <textarea class="autogrow" rows="1" id="bpHsCode" placeholder="HS Code" oninput="renderBizPlanOutput()">0901.11</textarea>
-                            <textarea class="autogrow" rows="1" id="bpMarket" placeholder="Thị trường" oninput="renderBizPlanOutput()">Hamburg, Đức (EU)</textarea>
+                            <input type="text" id="bpHsCode" value="0901.11" placeholder="HS Code" oninput="renderBizPlanOutput()">
+                            <input type="text" id="bpMarket" value="Hamburg, Đức (EU)" placeholder="Thị trường" oninput="renderBizPlanOutput()">
                         </div>
                     </div>
 
@@ -1664,93 +1414,16 @@ Tel: +84 28 xxxx xxxx | Email: sales@mekongrice.example</pre></div>
                         <div id="prevBpRisks" style="font-size:11pt;">...</div>
                     </div>
                 </div>
-            </div></div>
+            </div>
         </div>
 
         <div id="prac-incoterms-calc" class="sub-tab-content">
-<div class="pc-nav"><button class="pc-btn active" onclick="openPracChild(event,'prac-incoterms-calc-c1')">📖 Lý thuyết & công thức</button><button class="pc-btn" onclick="openPracChild(event,'prac-incoterms-calc-c2')">🧮 Ví dụ tính tay</button><button class="pc-btn" onclick="openPracChild(event,'prac-incoterms-calc-c3')">🛠 Quy trình & lưu ý</button><button class="pc-btn pc-btn-main" onclick="openPracChild(event,'prac-incoterms-calc-c4')">✍️ Thực hành</button></div>
-<div id="prac-incoterms-calc-c1" class="pc-pane guide active"><div class="card">
+            <div class="card">
                 <h3>4. Thực Hành Vận Dụng Incoterms® 2020 Trong Tính Toán Chi Phí Logistics Ngoại Thương</h3>
                 <p>Nội dung này giúp học viên nắm vững quy trình phân bổ chi phí logistics qua các mắt xích vận tải, từ đó vận dụng các công thức chuẩn mực của Incoterms® 2020 để tự động tính toán cấu thành giá chào hàng (EXW, FCA, FOB, CFR, CIF, DDP...) và xuất file PDF báo cáo chuẩn A4 nộp cho Giảng viên.</p>
-            </div><div class="g-body"><h4>A. Lý thuyết nền tảng</h4>
-<p><strong>Incoterms® 2020</strong> (ICC) gồm 11 điều kiện, xác định ba việc: (1) <em>địa điểm giao hàng</em>; (2) <em>nơi rủi ro chuyển từ người bán sang người mua</em>; (3) <em>ai chịu chi phí nào</em> (vận tải, bảo hiểm, thông quan, bốc dỡ). Khi chuyển từ điều kiện “thấp” sang “cao”, người bán gánh thêm chi phí nên <strong>giá chào tăng dần</strong>:</p>
-<div class="steps"><div><b>EXW → FCA → FOB → CFR/CPT → CIF/CIP → DAP → DDP</b></div><div>Chi phí và nghĩa vụ của người bán tăng dần từ trái sang phải.</div></div>
-<table>
-<tr><th>Nhóm</th><th>Điều kiện</th><th>Dùng cho</th><th>Lưu ý</th></tr>
-<tr><td>Mọi phương thức</td><td>EXW, FCA, CPT, CIP, DAP, DPU, DDP</td><td>Container, hàng không, đa phương thức</td><td>Nên dùng cho hàng container</td></tr>
-<tr><td>Đường biển/thủy nội địa</td><td>FAS, FOB, CFR, CIF</td><td>Hàng rời, hàng lỏng, hàng nặng</td><td>Rủi ro chuyển khi hàng lên tàu; <strong>không phù hợp với container</strong> vì hàng giao tại bãi CY trước khi lên tàu</td></tr>
-</table>
+            </div>
 
-<h4>B. Cấu thành giá (đúng theo công thức của phần mềm)</h4>
-<table class="ftable"><tr><th>Điều kiện</th><th>Công thức</th><th>Ghi chú</th></tr><tr><td><b>EXW</b></td><td>(COGS + Đóng gói) × (1 + Biên lợi nhuận %)</td><td>Giá gốc tại xưởng</td></tr><tr><td><b>FCA</b></td><td>EXW + Trucking nội địa + Thông quan XK + C/O, kiểm dịch</td><td>Đã thông quan xuất khẩu</td></tr><tr><td><b>FOB</b></td><td>FCA + THC, seal, B/L tại cảng đi</td><td>Hàng lên tàu</td></tr><tr><td><b>CFR</b> (= CPT trong bảng)</td><td>FOB + Cước vận tải quốc tế (gồm phụ phí)</td><td>Phần mềm tính CPT cùng giá trị với CFR</td></tr><tr><td><b>CIF</b></td><td>CFR ÷ (1 − 1,1 × r<sub>C</sub>)</td><td>r<sub>C</sub> = tỷ lệ phí bảo hiểm ICC (C)</td></tr><tr><td><b>CIP</b></td><td>CFR ÷ (1 − 1,1 × r<sub>A</sub>)</td><td>r<sub>A</sub> = tỷ lệ phí bảo hiểm ICC (A)</td></tr><tr><td><b>DAP</b></td><td>CFR + (THC/D/O đầu nhập + Trucking về kho người mua)</td><td>Chưa gồm thuế nhập khẩu</td></tr><tr><td>Thuế nhập khẩu</td><td>CIF × Thuế suất NK</td><td>Tính trên giá CIF</td></tr><tr><td><b>DDP</b></td><td>DAP + Thuế nhập khẩu</td><td>VAT nhập khẩu hiển thị riêng (thường được khấu trừ)</td></tr></table>
-
-<h4>C. Vì sao CIF = CFR / (1 − 1,1 × r)?</h4>
-<p>Phí bảo hiểm tính trên 110% giá CIF, mà giá CIF lại chứa phí bảo hiểm → phải giải phương trình:</p>
-<div class="steps"><div>① Phí bảo hiểm: I = CIF × 110% × r</div><div>② CIF = CFR + I</div><div>③ Thay ① vào ②: CIF = CFR + 1,1 × r × CIF</div><div>④ Chuyển vế: CIF × (1 − 1,1 × r) = CFR</div><div>⑤ <b>CIF = CFR ÷ (1 − 1,1 × r)</b></div></div>
-<p><strong>Quy định bảo hiểm:</strong> CIF cần tối thiểu ICC (C); CIP cần ICC (A); mức mua tối thiểu 110% giá trị hợp đồng. Vì phạm vi ICC (A) rộng hơn nên r_A thường cao hơn r_C → giá CIP cao hơn CIF.</p>
-
-<h4>D. Cách tính cước vận tải theo từng phương thức</h4>
-<table>
-<tr><th>Phương thức</th><th>Cách tính số lượng/cước</th><th>Giải thích</th></tr>
-<tr><td>FCL 20'DC / 40'DC / 40'HC</td><td>Số cont = max( ⌈Khối lượng / tải trọng khai thác⌉ ; ⌈CBM / thể tích khai thác⌉ ; 1 )<br>Cước = Số cont × (Cước cơ bản + Phụ phí)</td><td>Phần mềm dùng: 20'DC ≈ 25 MT/30 CBM; 40'DC ≈ 26 MT/60 CBM; 40'HC ≈ 26 MT/68 CBM. Nếu số cont theo trọng lượng lớn hơn → hàng <em>nặng</em>; nếu theo thể tích lớn hơn → hàng <em>cồng kềnh</em></td></tr>
-<tr><td>LCL (hàng lẻ)</td><td>Cước = max(MT ; CBM) × (Cước/đơn vị + Phụ phí)</td><td>Tính theo W/M: lấy lớn hơn giữa trọng lượng (tấn) và thể tích (CBM)</td></tr>
-<tr><td>Hàng không</td><td>Trọng lượng tính cước = max(kg thực ; CBM × 167) ; Cước = TL tính cước × (Cước/kg + Phụ phí/kg)</td><td>1 CBM quy đổi 167 kg (tỷ lệ 6.000 cm³/kg)</td></tr>
-</table>
-
-</div></div>
-<div id="prac-incoterms-calc-c2" class="pc-pane guide"><div class="g-body"><h4>E. Ví dụ tính tay với số liệu mặc định</h4>
-<p>Cà phê Robusta, 18 MT, 30 CBM, FCL 20'DC, Cát Lái → Hamburg. COGS 32.400; đóng gói 1.080; lợi nhuận 8%; trucking 450; thông quan 250; C/O 150; THC 180; cước 1.800 + phụ phí 200; bảo hiểm r_C = 0,3%, r_A = 0,45%; chi phí đầu nhập 500 + 400; thuế NK 5%; VAT 19%.</p>
-<table>
-<tr><th>Bước</th><th>Cách tính</th><th>Kết quả (USD)</th></tr>
-<tr><td>Số cont</td><td>Theo trọng lượng ⌈18/25⌉ = 1; theo thể tích ⌈30/30⌉ = 1 → 1 cont</td><td class="num">1 cont</td></tr>
-<tr><td>Cước quốc tế</td><td>1 × (1.800 + 200)</td><td class="num">2.000,00</td></tr>
-<tr><td><strong>EXW</strong></td><td>(32.400 + 1.080) × 1,08</td><td class="num">36.158,40</td></tr>
-<tr><td><strong>FCA</strong></td><td>36.158,40 + 450 + 250 + 150</td><td class="num">37.008,40</td></tr>
-<tr><td><strong>FOB</strong></td><td>37.008,40 + 180</td><td class="num">37.188,40</td></tr>
-<tr><td><strong>CFR (= CPT)</strong></td><td>37.188,40 + 2.000</td><td class="num">39.188,40</td></tr>
-<tr><td><strong>CIF</strong></td><td>39.188,40 / (1 − 1,1 × 0,003) = 39.188,40 / 0,9967</td><td class="num">39.318,15</td></tr>
-<tr><td>Phí bảo hiểm trong CIF</td><td>39.318,15 − 39.188,40</td><td class="num">129,75</td></tr>
-<tr><td><strong>CIP</strong></td><td>39.188,40 / (1 − 1,1 × 0,0045) = 39.188,40 / 0,99505</td><td class="num">39.383,35</td></tr>
-<tr><td>CIP − CIF</td><td>39.383,35 − 39.318,15</td><td class="num">65,20</td></tr>
-<tr><td><strong>DAP</strong></td><td>39.188,40 + 500 + 400</td><td class="num">40.088,40</td></tr>
-<tr><td>Thuế NK</td><td>39.318,15 × 5%</td><td class="num">1.965,91</td></tr>
-<tr><td><strong>DDP</strong></td><td>40.088,40 + 1.965,91</td><td class="num">42.054,31</td></tr>
-<tr><td>VAT NK (tham khảo)</td><td>(39.318,15 + 1.965,91) × 19%</td><td class="num">7.843,97</td></tr>
-<tr><td>Đơn giá CIF/MT</td><td>39.318,15 / 18</td><td class="num">2.184,34</td></tr>
-</table>
-<p><strong>Nhận xét:</strong> từ EXW đến DDP, giá tăng khoảng 5.900 USD (~16%) – đó là chi phí logistics + thuế mà người bán gánh thêm. Người bán phải đưa chúng vào giá chào, nếu quên sẽ bị lỗ.</p>
-
-</div></div>
-<div id="prac-incoterms-calc-c3" class="pc-pane guide"><div class="g-body"><h4>F. Quy trình làm bài trên phần mềm</h4>
-<ol>
-<li><strong>Nhóm A – Hàng hóa &amp; vận tải:</strong> nhập khối lượng, CBM, chọn hình thức vận chuyển. Xem dòng thông báo xuất hiện (số cont, hàng nặng hay cồng kềnh, hiệu suất khai thác).</li>
-<li><strong>Nhóm B – Giá gốc EXW:</strong> nhập COGS, đóng gói, biên lợi nhuận.</li>
-<li><strong>Nhóm C – Chi phí đầu xuất:</strong> trucking, thông quan, C/O, THC (lấy từ báo giá forwarder/hãng tàu).</li>
-<li><strong>Nhóm D – Cước:</strong> cước cơ bản + phụ phí (BAF, LSS, EBS...).</li>
-<li><strong>Nhóm E – Bảo hiểm:</strong> tỷ lệ phí r cho ICC (C) và ICC (A).</li>
-<li><strong>Nhóm F – Đầu nhập &amp; thuế:</strong> THC, D/O, trucking về kho, thuế NK, VAT.</li>
-<li>Đọc <strong>Ma trận giá</strong> (9 điều kiện) và <strong>Bảng phân tích</strong>, viết <strong>nhận xét/đề xuất</strong> vào ô ghi chú, rồi in PDF.</li>
-</ol>
-
-<h4>G. Cách đọc kết quả và chọn điều kiện</h4>
-<ul>
-<li><strong>Hàng container:</strong> ưu tiên chào FCA/CPT/CIP; chỉ dùng FOB/CFR/CIF khi hàng rời đường biển hoặc theo thông lệ của khách hàng và nêu rõ rủi ro.</li>
-<li><strong>Người bán thiếu kinh nghiệm vận tải:</strong> chọn FCA/FOB để người mua lo cước, ít rủi ro cho người bán.</li>
-<li><strong>Muốn kiểm soát chuỗi vận chuyển và tăng giá trị:</strong> chọn CIP/CIF nhưng phải tự tính chính xác cước và bảo hiểm.</li>
-<li><strong>DDP:</strong> rủi ro cao nhất vì người bán chịu thuế, thủ tục nhập khẩu; chỉ dùng khi hiểu rõ luật nước nhập.</li>
-</ul>
-
-<h4>H. Lỗi thường gặp</h4>
-<div class="wbox"><ul>
-<li>Quên tính phụ phí vào cước, hoặc tính cước cho 1 cont trong khi hàng cần 2 cont (khi CBM lớn).</li>
-<li>Tính bảo hiểm trực tiếp bằng “CFR × r” thay vì công thức CIF = CFR/(1 − 1,1r) → giá CIF thấp hơn thực tế.</li>
-<li>Nhập tỷ lệ bảo hiểm 0,3 thay vì 0,3% (ô nhập đã là %, chỉ gõ 0,3).</li>
-<li>Tính thuế NK trên giá FOB thay vì giá CIF (cơ sở tính thuế NK là giá CIF tại cảng đến).</li>
-<li>Lẫn lộn đơn vị (MT/kg, USD/VND) hoặc cộng VAT vào DDP trong khi đó là khoản thường được khấu trừ.</li>
-</ul></div>
-<p><em>Kiểm tra cuối:</em> thứ tự phải luôn là EXW &lt; FCA &lt; FOB &lt; CFR &lt; CIF &lt; DAP &lt; DDP (CIP ≥ CPT). Nếu thấy thứ tự bị đảo, hãy kiểm tra lại số liệu nhập.</p>
-</div></div>
-<div id="prac-incoterms-calc-c4" class="pc-pane"><div class="card-info" style="margin-bottom: 20px;">
+            <div class="card-info" style="margin-bottom: 20px;">
                 <h4 style="color:var(--dark-blue); margin-bottom:8px;">📌 Quy Trình & Nội Dung Cần Thực Hiện Khi Vận Dụng Incoterms® 2020:</h4>
                 <ol style="margin-left: 20px; font-size: 13px;">
                     <li><strong>Bước 1 - Xác định giá gốc tại xưởng (EXW):</strong> Bao gồm Giá thành sản xuất (COGS) + Chi phí đóng gói xuất khẩu + Biên lợi nhuận dự kiến của nhà xuất khẩu.</li>
@@ -1763,7 +1436,7 @@ Tel: +84 28 xxxx xxxx | Email: sales@mekongrice.example</pre></div>
 
             <div class="practice-grid">
                 <div>
-                    <h4 style="color:var(--dark-blue); margin-bottom:10px;">✍️ Bảng Nhập Liệu Thông Số Chi Phí Logistics</h4><div class="form-group"><label>Tên Lô Hàng / Mặt Hàng Xuất Khẩu:</label><textarea class="autogrow" rows="1" id="icProductName" placeholder="" oninput="calculateIncotermsMatrix()">Cà phê nhân xanh Robusta Grade 1</textarea></div><div class="form-section-title">A. HÀNG HÓA & PHƯƠNG THỨC VẬN TẢI</div><div class="form-row"><div class="form-group"><label>Khối lượng hàng (MT):</label><input type="number" id="icQuantity" value="18" placeholder="" oninput="calculateIncotermsMatrix()"></div><div class="form-group"><label>Thể tích hàng (CBM):</label><input type="number" id="icCbm" value="30" placeholder="" oninput="calculateIncotermsMatrix()"></div><div class="form-group"><label>Đơn vị tính giá:</label><textarea class="autogrow" rows="1" id="icUnit" placeholder="" oninput="calculateIncotermsMatrix()">MT</textarea></div></div><div class="form-group"><label>Hình thức vận chuyển (Equipment/Mode):</label><select id="icMode" onchange="calculateIncotermsMatrix()"><option value="f20">FCL 20'DC (tải khai thác ~25 MT / 30 CBM)</option><option value="f40">FCL 40'DC (~26 MT / 60 CBM)</option><option value="f40h">FCL 40'HC (~26 MT / 68 CBM)</option><option value="lcl">LCL - hàng lẻ đường biển (tính W/M)</option><option value="air">Hàng không (tính trọng lượng tính cước)</option></select></div><div class="form-section-title">B. GIÁ GỐC TẠI XƯỞNG (EXW) = (COGS + ĐÓNG GÓI) x (1 + LỢI NHUẬN)</div><div class="form-row"><div class="form-group"><label>Giá thành SX/thu mua - COGS (USD):</label><input type="number" id="icCogs" value="32400" placeholder="" oninput="calculateIncotermsMatrix()"></div><div class="form-group"><label>Đóng gói, kê chèn, ký mã hiệu (USD):</label><input type="number" id="icPack" value="1080" placeholder="" oninput="calculateIncotermsMatrix()"></div></div><div class="form-group"><label>Biên lợi nhuận dự kiến trên giá thành (%):</label><input type="number" id="icMargin" value="8" step="0.1" placeholder="" oninput="calculateIncotermsMatrix()"></div><div class="form-section-title">C. CHI PHÍ ĐẦU XUẤT (ORIGIN)</div><div class="form-row"><div class="form-group"><label>Trucking kho → cảng/ICD, nâng hạ (USD):</label><input type="number" id="icCostTruckingOrigin" value="450" placeholder="" oninput="calculateIncotermsMatrix()"></div><div class="form-group"><label>Thông quan XK, kiểm hóa, phí hải quan (USD):</label><input type="number" id="icCostCustomsOrigin" value="250" placeholder="" oninput="calculateIncotermsMatrix()"></div></div><div class="form-row"><div class="form-group"><label>C/O, kiểm dịch, giám định chất lượng (USD):</label><input type="number" id="icCostCert" value="150" placeholder="" oninput="calculateIncotermsMatrix()"></div><div class="form-group"><label>THC, seal, B/L fee, EDI tại cảng đi (USD):</label><input type="number" id="icThcOrigin" value="180" placeholder="" oninput="calculateIncotermsMatrix()"></div></div><div class="form-section-title">D. CƯỚC VẬN TẢI QUỐC TẾ</div><div class="form-row"><div class="form-group"><label id="icRateLabel">Cước cơ bản / container (USD):</label><input type="number" id="icRate" value="1800" oninput="calculateIncotermsMatrix()"></div><div class="form-group"><label>Phụ phí BAF/LSS/EBS... / đơn vị cước (USD):</label><input type="number" id="icSurcharge" value="200" placeholder="" oninput="calculateIncotermsMatrix()"></div></div><div class="form-section-title">E. BẢO HIỂM HÀNG HÓA (110% GIÁ TRỊ)</div><div class="form-row"><div class="form-group"><label>Phí BH ICC (C) cho CIF (r - %):</label><input type="number" id="icInsuranceRate" value="0.3" step="0.01" placeholder="" oninput="calculateIncotermsMatrix()"></div><div class="form-group"><label>Phí BH ICC (A) cho CIP (r - %):</label><input type="number" id="icInsuranceRateA" value="0.45" step="0.01" placeholder="" oninput="calculateIncotermsMatrix()"></div></div><div class="form-section-title">F. CHI PHÍ ĐẦU NHẬP (DESTINATION) & THUẾ</div><div class="form-row"><div class="form-group"><label>THC, D/O, phí cảng đích (USD):</label><input type="number" id="icCostDestLocal" value="500" placeholder="" oninput="calculateIncotermsMatrix()"></div><div class="form-group"><label>Trucking cảng đích → kho người mua (USD):</label><input type="number" id="icCostTruckingDest" value="400" placeholder="" oninput="calculateIncotermsMatrix()"></div></div><div class="form-row"><div class="form-group"><label>Thuế nhập khẩu (% giá CIF):</label><input type="number" id="icImportTaxRate" value="5" step="0.1" placeholder="" oninput="calculateIncotermsMatrix()"></div><div class="form-group"><label>VAT hàng nhập khẩu (%):</label><input type="number" id="icVatRate" value="19" step="0.1" placeholder="" oninput="calculateIncotermsMatrix()"></div></div><div class="form-group"><label>Ghi Chú Phân Tích / Đánh Giá Phương Án Logistics:</label><textarea id="icNotes" oninput="calculateIncotermsMatrix()">Tuyến Cát Lái (VNSGN) - Hamburg (DEHAM), transit time ~28 ngày. Lô hàng đóng container nên chào FCA/CPT/CIP thay cho FOB/CFR/CIF theo khuyến nghị của Incoterms® 2020. Đề xuất: ......</textarea></div>
+                    <h4 style="color:var(--dark-blue); margin-bottom:10px;">✍️ Bảng Nhập Liệu Thông Số Chi Phí Logistics</h4><div class="form-group"><label>Tên Lô Hàng / Mặt Hàng Xuất Khẩu:</label><input type="text" id="icProductName" value="Cà phê nhân xanh Robusta Grade 1" placeholder="" oninput="calculateIncotermsMatrix()"></div><div class="form-section-title">A. HÀNG HÓA & PHƯƠNG THỨC VẬN TẢI</div><div class="form-row"><div class="form-group"><label>Khối lượng hàng (MT):</label><input type="number" id="icQuantity" value="18" placeholder="" oninput="calculateIncotermsMatrix()"></div><div class="form-group"><label>Thể tích hàng (CBM):</label><input type="number" id="icCbm" value="30" placeholder="" oninput="calculateIncotermsMatrix()"></div><div class="form-group"><label>Đơn vị tính giá:</label><input type="text" id="icUnit" value="MT" placeholder="" oninput="calculateIncotermsMatrix()"></div></div><div class="form-group"><label>Hình thức vận chuyển (Equipment/Mode):</label><select id="icMode" onchange="calculateIncotermsMatrix()"><option value="f20">FCL 20'DC (tải khai thác ~25 MT / 30 CBM)</option><option value="f40">FCL 40'DC (~26 MT / 60 CBM)</option><option value="f40h">FCL 40'HC (~26 MT / 68 CBM)</option><option value="lcl">LCL - hàng lẻ đường biển (tính W/M)</option><option value="air">Hàng không (tính trọng lượng tính cước)</option></select></div><div class="form-section-title">B. GIÁ GỐC TẠI XƯỞNG (EXW) = (COGS + ĐÓNG GÓI) x (1 + LỢI NHUẬN)</div><div class="form-row"><div class="form-group"><label>Giá thành SX/thu mua - COGS (USD):</label><input type="number" id="icCogs" value="32400" placeholder="" oninput="calculateIncotermsMatrix()"></div><div class="form-group"><label>Đóng gói, kê chèn, ký mã hiệu (USD):</label><input type="number" id="icPack" value="1080" placeholder="" oninput="calculateIncotermsMatrix()"></div></div><div class="form-group"><label>Biên lợi nhuận dự kiến trên giá thành (%):</label><input type="number" id="icMargin" value="8" step="0.1" placeholder="" oninput="calculateIncotermsMatrix()"></div><div class="form-section-title">C. CHI PHÍ ĐẦU XUẤT (ORIGIN)</div><div class="form-row"><div class="form-group"><label>Trucking kho → cảng/ICD, nâng hạ (USD):</label><input type="number" id="icCostTruckingOrigin" value="450" placeholder="" oninput="calculateIncotermsMatrix()"></div><div class="form-group"><label>Thông quan XK, kiểm hóa, phí hải quan (USD):</label><input type="number" id="icCostCustomsOrigin" value="250" placeholder="" oninput="calculateIncotermsMatrix()"></div></div><div class="form-row"><div class="form-group"><label>C/O, kiểm dịch, giám định chất lượng (USD):</label><input type="number" id="icCostCert" value="150" placeholder="" oninput="calculateIncotermsMatrix()"></div><div class="form-group"><label>THC, seal, B/L fee, EDI tại cảng đi (USD):</label><input type="number" id="icThcOrigin" value="180" placeholder="" oninput="calculateIncotermsMatrix()"></div></div><div class="form-section-title">D. CƯỚC VẬN TẢI QUỐC TẾ</div><div class="form-row"><div class="form-group"><label id="icRateLabel">Cước cơ bản / container (USD):</label><input type="number" id="icRate" value="1800" oninput="calculateIncotermsMatrix()"></div><div class="form-group"><label>Phụ phí BAF/LSS/EBS... / đơn vị cước (USD):</label><input type="number" id="icSurcharge" value="200" placeholder="" oninput="calculateIncotermsMatrix()"></div></div><div class="form-section-title">E. BẢO HIỂM HÀNG HÓA (110% GIÁ TRỊ)</div><div class="form-row"><div class="form-group"><label>Phí BH ICC (C) cho CIF (r - %):</label><input type="number" id="icInsuranceRate" value="0.3" step="0.01" placeholder="" oninput="calculateIncotermsMatrix()"></div><div class="form-group"><label>Phí BH ICC (A) cho CIP (r - %):</label><input type="number" id="icInsuranceRateA" value="0.45" step="0.01" placeholder="" oninput="calculateIncotermsMatrix()"></div></div><div class="form-section-title">F. CHI PHÍ ĐẦU NHẬP (DESTINATION) & THUẾ</div><div class="form-row"><div class="form-group"><label>THC, D/O, phí cảng đích (USD):</label><input type="number" id="icCostDestLocal" value="500" placeholder="" oninput="calculateIncotermsMatrix()"></div><div class="form-group"><label>Trucking cảng đích → kho người mua (USD):</label><input type="number" id="icCostTruckingDest" value="400" placeholder="" oninput="calculateIncotermsMatrix()"></div></div><div class="form-row"><div class="form-group"><label>Thuế nhập khẩu (% giá CIF):</label><input type="number" id="icImportTaxRate" value="5" step="0.1" placeholder="" oninput="calculateIncotermsMatrix()"></div><div class="form-group"><label>VAT hàng nhập khẩu (%):</label><input type="number" id="icVatRate" value="19" step="0.1" placeholder="" oninput="calculateIncotermsMatrix()"></div></div><div class="form-group"><label>Ghi Chú Phân Tích / Đánh Giá Phương Án Logistics:</label><textarea id="icNotes" oninput="calculateIncotermsMatrix()">Tuyến Cát Lái (VNSGN) - Hamburg (DEHAM), transit time ~28 ngày. Lô hàng đóng container nên chào FCA/CPT/CIP thay cho FOB/CFR/CIF theo khuyến nghị của Incoterms® 2020. Đề xuất: ......</textarea></div>
                 </div>
 
                 <div>
@@ -1808,7 +1481,7 @@ Tel: +84 28 xxxx xxxx | Email: sales@mekongrice.example</pre></div>
                         </div>
                     </div>
                 </div>
-            </div></div>
+            </div>
         </div>
         <div id="prac-exercises" class="sub-tab-content">
 <div class="card-info"><h3 style="margin-bottom:6px">5. BỘ BÀI TẬP THỰC HÀNH (TRÌNH ĐỘ CAO ĐẲNG)</h3><p>Gồm 12 bài, mỗi kỹ năng 3 bài, đi từ cơ bản (★: có hướng dẫn, dữ liệu đủ) đến vận dụng (★★: tự phát hiện vấn đề, so sánh phương án). Cách làm: (1) nhập Họ tên, MSSV ở tab Thông tin chung; (2) mở bài, bấm nút ▶ để nạp dữ liệu vào form (nếu có); (3) hoàn thiện nội dung; (4) bấm "In / Export PDF Nộp Bài" ở mục tương ứng; phần nhận xét viết trong ô ghi chú hoặc tệp Word nộp kèm.</p><p style="margin-top:6px"><b>Thang điểm chung:</b> nội dung đúng và đủ 4 điểm; tính toán chính xác 3 điểm; nhận xét, ngôn ngữ 2 điểm; trình bày 1 điểm. Điều kiện giao hàng đúng phương thức vận tải được tính trong điểm nội dung.</p></div>
@@ -1893,56 +1566,16 @@ Tel: +84 28 xxxx xxxx | Email: sales@mekongrice.example</pre></div>
     </div>
 
     <div id="tab-exam" class="tab-content">
-<div class="card-info"><h2>BÀI TẬP KIỂM TRA CHƯƠNG 3 - 40 CÂU TRẮC NGHIỆM TÍNH TOÁN</h2><p>Thời gian gợi ý: 60 phút. Được dùng máy tính. Làm tròn đến 2 chữ số thập phân, đơn vị tiền tệ USD nếu không ghi khác. Quy ước: bảo hiểm mua 110% giá CIF, CIF = CFR / [1 - (1,1 x r)]; 1 CBM hàng không = 167 kg; 1 năm = 365 ngày. Đạt yêu cầu khi đúng từ 28/40 câu.</p></div>
-<form id="examForm" onsubmit="return false;"><div class="form-section-title" style="margin:18px 0 10px;">A. Tính giá theo Incoterms® 2020 (câu 1-12)</div>
-<div class="question-block" id="qb1"><div class="question-title">Câu 1: Giá EXW lô hàng là 50.000 USD; chi phí vận chuyển nội địa và thông quan xuất khẩu là 1.200 USD. Giá chào FOB là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q1" value="A" id="q1a"><label for="q1a">A. 51,200.00</label></li><li><input type="radio" name="q1" value="B" id="q1b"><label for="q1b">B. 50,000.00</label></li><li><input type="radio" name="q1" value="C" id="q1c"><label for="q1c">C. 52,400.00</label></li><li><input type="radio" name="q1" value="D" id="q1d"><label for="q1d">D. 48,800.00</label></li></ul><div class="q-exp" id="qe1"></div></div>
-<div class="question-block" id="qb2"><div class="question-title">Câu 2: Giá FOB là 51.200 USD, cước biển 3.500 USD. Giá CFR là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q2" value="A" id="q2a"><label for="q2a">A. 51,200.00</label></li><li><input type="radio" name="q2" value="B" id="q2b"><label for="q2b">B. 54,700.00</label></li><li><input type="radio" name="q2" value="C" id="q2c"><label for="q2c">C. 47,700.00</label></li><li><input type="radio" name="q2" value="D" id="q2d"><label for="q2d">D. 58,200.00</label></li></ul><div class="q-exp" id="qe2"></div></div>
-<div class="question-block" id="qb3"><div class="question-title">Câu 3: CFR = 54.700 USD, tỷ lệ phí bảo hiểm r = 0,3% (mua 110% giá CIF). Giá CIF là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q3" value="A" id="q3a"><label for="q3a">A. 54,864.59</label></li><li><input type="radio" name="q3" value="B" id="q3b"><label for="q3b">B. 54,864.10</label></li><li><input type="radio" name="q3" value="C" id="q3c"><label for="q3c">C. 54,881.11</label></li><li><input type="radio" name="q3" value="D" id="q3d"><label for="q3d">D. 54,700.00</label></li></ul><div class="q-exp" id="qe3"></div></div>
-<div class="question-block" id="qb4"><div class="question-title">Câu 4: Với CFR = 54.700 USD và r = 0,3%, tiền phí bảo hiểm I = CIF - CFR xấp xỉ bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q4" value="A" id="q4a"><label for="q4a">A. 164.10</label></li><li><input type="radio" name="q4" value="B" id="q4b"><label for="q4b">B. 180.51</label></li><li><input type="radio" name="q4" value="C" id="q4c"><label for="q4c">C. 198.56</label></li><li><input type="radio" name="q4" value="D" id="q4d"><label for="q4d">D. 181.11</label></li></ul><div class="q-exp" id="qe4"></div></div>
-<div class="question-block" id="qb5"><div class="question-title">Câu 5: Lô hàng CIF 60.000 USD, mua bảo hiểm 110% giá CIF với tỷ lệ phí 0,25%. Phí bảo hiểm phải trả là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q5" value="A" id="q5a"><label for="q5a">A. 165.00</label></li><li><input type="radio" name="q5" value="B" id="q5b"><label for="q5b">B. 150.00</label></li><li><input type="radio" name="q5" value="C" id="q5c"><label for="q5c">C. 181.50</label></li><li><input type="radio" name="q5" value="D" id="q5d"><label for="q5d">D. 1,650.00</label></li></ul><div class="q-exp" id="qe5"></div></div>
-<div class="question-block" id="qb6"><div class="question-title">Câu 6: CFR = 40.000 USD. Bảo hiểm ICC (C) r = 0,3% cho CIF, ICC (A) r = 0,45% cho CIP. Giá CIP cao hơn CIF khoảng bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q6" value="A" id="q6a"><label for="q6a">A. 60.00</label></li><li><input type="radio" name="q6" value="B" id="q6b"><label for="q6b">B. 66.55</label></li><li><input type="radio" name="q6" value="C" id="q6c"><label for="q6c">C. 66.00</label></li><li><input type="radio" name="q6" value="D" id="q6d"><label for="q6d">D. 132.00</label></li></ul><div class="q-exp" id="qe6"></div></div>
-<div class="question-block" id="qb7"><div class="question-title">Câu 7: Hàng đóng container: FCA = 80.000 USD, THC/B/L đầu xuất 600 USD, cước 4.000 USD. Giá CPT (đã gồm THC đầu xuất) là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q7" value="A" id="q7a"><label for="q7a">A. 84,000.00</label></li><li><input type="radio" name="q7" value="B" id="q7b"><label for="q7b">B. 80,600.00</label></li><li><input type="radio" name="q7" value="C" id="q7c"><label for="q7c">C. 84,600.00</label></li><li><input type="radio" name="q7" value="D" id="q7d"><label for="q7d">D. 4,600.00</label></li></ul><div class="q-exp" id="qe7"></div></div>
-<div class="question-block" id="qb8"><div class="question-title">Câu 8: Giá DAP là 90.000 USD; giá CIF làm giá tính thuế là 85.000 USD, thuế nhập khẩu 8%. Giá DDP (chưa tính VAT khấu trừ) là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q8" value="A" id="q8a"><label for="q8a">A. 97,200.00</label></li><li><input type="radio" name="q8" value="B" id="q8b"><label for="q8b">B. 90,000.00</label></li><li><input type="radio" name="q8" value="C" id="q8c"><label for="q8c">C. 98,000.00</label></li><li><input type="radio" name="q8" value="D" id="q8d"><label for="q8d">D. 96,800.00</label></li></ul><div class="q-exp" id="qe8"></div></div>
-<div class="question-block" id="qb9"><div class="question-title">Câu 9: Giá CIF 85.000 USD, thuế NK 10%, VAT 10%. VAT hàng nhập khẩu là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q9" value="A" id="q9a"><label for="q9a">A. 9,350.00</label></li><li><input type="radio" name="q9" value="B" id="q9b"><label for="q9b">B. 8,500.00</label></li><li><input type="radio" name="q9" value="C" id="q9c"><label for="q9c">C. 9,000.00</label></li><li><input type="radio" name="q9" value="D" id="q9d"><label for="q9d">D. 8,850.00</label></li></ul><div class="q-exp" id="qe9"></div></div>
-<div class="question-block" id="qb10"><div class="question-title">Câu 10: Giá FOB 30.000 USD, cước 2.500 USD, r = 0,2%. Giá chào CIF là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q10" value="A" id="q10a"><label for="q10a">A. 32,565.13</label></li><li><input type="radio" name="q10" value="B" id="q10b"><label for="q10b">B. 32,571.66</label></li><li><input type="radio" name="q10" value="C" id="q10c"><label for="q10c">C. 32,500.00</label></li><li><input type="radio" name="q10" value="D" id="q10d"><label for="q10d">D. 32,565.00</label></li></ul><div class="q-exp" id="qe10"></div></div>
-<div class="question-block" id="qb11"><div class="question-title">Câu 11: Tổng giá CIF lô hàng là 39.318,15 USD cho 18 MT. Đơn giá CIF mỗi MT xấp xỉ bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q11" value="A" id="q11a"><label for="q11a">A. 1,965.91</label></li><li><input type="radio" name="q11" value="B" id="q11b"><label for="q11b">B. 707,726.70</label></li><li><input type="radio" name="q11" value="C" id="q11c"><label for="q11c">C. 2,184.34</label></li><li><input type="radio" name="q11" value="D" id="q11d"><label for="q11d">D. 2,200.00</label></li></ul><div class="q-exp" id="qe11"></div></div>
-<div class="question-block" id="qb12"><div class="question-title">Câu 12: Giá FOB 2.400 USD/MT, cước 130 USD/MT, r = 0,3%. Giá chào CIF mỗi MT là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q12" value="A" id="q12a"><label for="q12a">A. 2,530.00</label></li><li><input type="radio" name="q12" value="B" id="q12b"><label for="q12b">B. 2,537.61</label></li><li><input type="radio" name="q12" value="C" id="q12c"><label for="q12c">C. 2,540.59</label></li><li><input type="radio" name="q12" value="D" id="q12d"><label for="q12d">D. 2,538.38</label></li></ul><div class="q-exp" id="qe12"></div></div>
-<div class="form-section-title" style="margin:18px 0 10px;">B. Bảo hiểm, hợp đồng & L/C (câu 13-18)</div>
-<div class="question-block" id="qb13"><div class="question-title">Câu 13: Lô hàng CIF 60.000 USD được bảo hiểm 110%, hàng bị tổn thất 10% giá trị (không khấu trừ). Số tiền bồi thường là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q13" value="A" id="q13a"><label for="q13a">A. 6,600.00</label></li><li><input type="radio" name="q13" value="B" id="q13b"><label for="q13b">B. 6,000.00</label></li><li><input type="radio" name="q13" value="C" id="q13c"><label for="q13c">C. 5,400.00</label></li><li><input type="radio" name="q13" value="D" id="q13d"><label for="q13d">D. 7,260.00</label></li></ul><div class="q-exp" id="qe13"></div></div>
-<div class="question-block" id="qb14"><div class="question-title">Câu 14: Hợp đồng 20 MT, dung sai ±5%, đơn giá 3.500 USD/MT. Giá trị tối đa của lô hàng được giao và thanh toán là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q14" value="A" id="q14a"><label for="q14a">A. 70,000.00</label></li><li><input type="radio" name="q14" value="B" id="q14b"><label for="q14b">B. 73,500.00</label></li><li><input type="radio" name="q14" value="C" id="q14c"><label for="q14c">C. 66,500.00</label></li><li><input type="radio" name="q14" value="D" id="q14d"><label for="q14d">D. 77,000.00</label></li></ul><div class="q-exp" id="qe14"></div></div>
-<div class="question-block" id="qb15"><div class="question-title">Câu 15: Giá trị hợp đồng 70.000 USD, phạt giao chậm 0,5%/tuần, tối đa 5%. Giao chậm 3 tuần, tiền phạt là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q15" value="A" id="q15a"><label for="q15a">A. 350.00</label></li><li><input type="radio" name="q15" value="B" id="q15b"><label for="q15b">B. 3,500.00</label></li><li><input type="radio" name="q15" value="C" id="q15c"><label for="q15c">C. 1,050.00</label></li><li><input type="radio" name="q15" value="D" id="q15d"><label for="q15d">D. 1,500.00</label></li></ul><div class="q-exp" id="qe15"></div></div>
-<div class="question-block" id="qb16"><div class="question-title">Câu 16: Cùng hợp đồng 70.000 USD (phạt 0,5%/tuần, tối đa 5%). Giao chậm 12 tuần, tiền phạt là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q16" value="A" id="q16a"><label for="q16a">A. 4,200.00</label></li><li><input type="radio" name="q16" value="B" id="q16b"><label for="q16b">B. 420.00</label></li><li><input type="radio" name="q16" value="C" id="q16c"><label for="q16c">C. 2,100.00</label></li><li><input type="radio" name="q16" value="D" id="q16d"><label for="q16d">D. 3,500.00</label></li></ul><div class="q-exp" id="qe16"></div></div>
-<div class="question-block" id="qb17"><div class="question-title">Câu 17: Hợp đồng 80.000 USD, phạt 0,5%/tuần (phần tuần lẻ tính tròn 1 tuần), tối đa 5%. Giao chậm 17 ngày, tiền phạt là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q17" value="A" id="q17a"><label for="q17a">A. 1,200.00</label></li><li><input type="radio" name="q17" value="B" id="q17b"><label for="q17b">B. 800.00</label></li><li><input type="radio" name="q17" value="C" id="q17c"><label for="q17c">C. 971.43</label></li><li><input type="radio" name="q17" value="D" id="q17d"><label for="q17d">D. 1,600.00</label></li></ul><div class="q-exp" id="qe17"></div></div>
-<div class="question-block" id="qb18"><div class="question-title">Câu 18: Vận đơn (B/L) phát hành ngày 28/11/2026; L/C quy định xuất trình chứng từ trong vòng 21 ngày sau ngày giao hàng. Hạn chót xuất trình chứng từ là ngày nào?</div><ul class="options-list"><li><input type="radio" name="q18" value="A" id="q18a"><label for="q18a">A. 12/12/2026</label></li><li><input type="radio" name="q18" value="B" id="q18b"><label for="q18b">B. 19/12/2026</label></li><li><input type="radio" name="q18" value="C" id="q18c"><label for="q18c">C. 21/12/2026</label></li><li><input type="radio" name="q18" value="D" id="q18d"><label for="q18d">D. 28/12/2026</label></li></ul><div class="q-exp" id="qe18"></div></div>
-<div class="form-section-title" style="margin:18px 0 10px;">C. Container, cước & phí lưu cont (câu 19-28)</div>
-<div class="question-block" id="qb19"><div class="question-title">Câu 19: Lô hàng 52 MT, 55 CBM, dùng cont 40'DC (khai thác 26 MT / 60 CBM). Cần tối thiểu bao nhiêu container?</div><ul class="options-list"><li><input type="radio" name="q19" value="A" id="q19a"><label for="q19a">A. 1 cont</label></li><li><input type="radio" name="q19" value="B" id="q19b"><label for="q19b">B. 3 cont</label></li><li><input type="radio" name="q19" value="C" id="q19c"><label for="q19c">C. 2 cont</label></li><li><input type="radio" name="q19" value="D" id="q19d"><label for="q19d">D. 4 cont</label></li></ul><div class="q-exp" id="qe19"></div></div>
-<div class="question-block" id="qb20"><div class="question-title">Câu 20: Lô hàng 30 MT, 140 CBM (hàng cồng kềnh), dùng 40'HC (khai thác 26 MT / 68 CBM). Cần tối thiểu bao nhiêu container?</div><ul class="options-list"><li><input type="radio" name="q20" value="A" id="q20a"><label for="q20a">A. 2 cont</label></li><li><input type="radio" name="q20" value="B" id="q20b"><label for="q20b">B. 4 cont</label></li><li><input type="radio" name="q20" value="C" id="q20c"><label for="q20c">C. 5 cont</label></li><li><input type="radio" name="q20" value="D" id="q20d"><label for="q20d">D. 3 cont</label></li></ul><div class="q-exp" id="qe20"></div></div>
-<div class="question-block" id="qb21"><div class="question-title">Câu 21: Hàng LCL 3 MT và 5 CBM, cước 60 USD/W-M. Tổng cước là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q21" value="A" id="q21a"><label for="q21a">A. 300.00</label></li><li><input type="radio" name="q21" value="B" id="q21b"><label for="q21b">B. 180.00</label></li><li><input type="radio" name="q21" value="C" id="q21c"><label for="q21c">C. 360.00</label></li><li><input type="radio" name="q21" value="D" id="q21d"><label for="q21d">D. 900.00</label></li></ul><div class="q-exp" id="qe21"></div></div>
-<div class="question-block" id="qb22"><div class="question-title">Câu 22: Hàng LCL 4 MT và 2,5 CBM, cước 55 USD/W-M. Tổng cước là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q22" value="A" id="q22a"><label for="q22a">A. 137.50</label></li><li><input type="radio" name="q22" value="B" id="q22b"><label for="q22b">B. 220.00</label></li><li><input type="radio" name="q22" value="C" id="q22c"><label for="q22c">C. 357.50</label></li><li><input type="radio" name="q22" value="D" id="q22d"><label for="q22d">D. 550.00</label></li></ul><div class="q-exp" id="qe22"></div></div>
-<div class="question-block" id="qb23"><div class="question-title">Câu 23: Hàng không: 200 kg thực tế, thể tích 1,5 CBM (1 CBM = 167 kg), cước 4 USD/kg. Tổng cước là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q23" value="A" id="q23a"><label for="q23a">A. 800.00</label></li><li><input type="radio" name="q23" value="B" id="q23b"><label for="q23b">B. 1,000.00</label></li><li><input type="radio" name="q23" value="C" id="q23c"><label for="q23c">C. 1,002.00</label></li><li><input type="radio" name="q23" value="D" id="q23d"><label for="q23d">D. 1,300.00</label></li></ul><div class="q-exp" id="qe23"></div></div>
-<div class="question-block" id="qb24"><div class="question-title">Câu 24: Xếp 18 MT hàng vào container 20'DC có tải khai thác 25 MT. Hiệu suất khai thác trọng tải là bao nhiêu?</div><ul class="options-list"><li><input type="radio" name="q24" value="A" id="q24a"><label for="q24a">A. 60%</label></li><li><input type="radio" name="q24" value="B" id="q24b"><label for="q24b">B. 85%</label></li><li><input type="radio" name="q24" value="C" id="q24c"><label for="q24c">C. 90%</label></li><li><input type="radio" name="q24" value="D" id="q24d"><label for="q24d">D. 72%</label></li></ul><div class="q-exp" id="qe24"></div></div>
-<div class="question-block" id="qb25"><div class="question-title">Câu 25: Cước trọn gói 1 cont 20'DC là 2.000 USD cho 18 MT hàng. Cước bình quân mỗi MT là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q25" value="A" id="q25a"><label for="q25a">A. 111.11</label></li><li><input type="radio" name="q25" value="B" id="q25b"><label for="q25b">B. 100.00</label></li><li><input type="radio" name="q25" value="C" id="q25c"><label for="q25c">C. 138.89</label></li><li><input type="radio" name="q25" value="D" id="q25d"><label for="q25d">D. 125.00</label></li></ul><div class="q-exp" id="qe25"></div></div>
-<div class="question-block" id="qb26"><div class="question-title">Câu 26: Thuê 2 cont 40'DC: cước cơ bản 3.200 USD/cont, BAF 300 USD/cont, LSS 150 USD/cont. Tổng cước là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q26" value="A" id="q26a"><label for="q26a">A. 6,400.00</label></li><li><input type="radio" name="q26" value="B" id="q26b"><label for="q26b">B. 7,300.00</label></li><li><input type="radio" name="q26" value="C" id="q26c"><label for="q26c">C. 6,700.00</label></li><li><input type="radio" name="q26" value="D" id="q26d"><label for="q26d">D. 3,650.00</label></li></ul><div class="q-exp" id="qe26"></div></div>
-<div class="question-block" id="qb27"><div class="question-title">Câu 27: Cont được miễn phí 7 ngày, giữ cont 12 ngày, phí lưu cont 40 USD/ngày. Phí phải trả là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q27" value="A" id="q27a"><label for="q27a">A. 480.00</label></li><li><input type="radio" name="q27" value="B" id="q27b"><label for="q27b">B. 280.00</label></li><li><input type="radio" name="q27" value="C" id="q27c"><label for="q27c">C. 200.00</label></li><li><input type="radio" name="q27" value="D" id="q27d"><label for="q27d">D. 120.00</label></li></ul><div class="q-exp" id="qe27"></div></div>
-<div class="question-block" id="qb28"><div class="question-title">Câu 28: Free time 7 ngày; giữ cont 11 ngày. Phí lưu cont lũy tiến: 3 ngày đầu sau free time 30 USD/ngày, các ngày sau đó 50 USD/ngày. Tổng phí là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q28" value="A" id="q28a"><label for="q28a">A. 120.00</label></li><li><input type="radio" name="q28" value="B" id="q28b"><label for="q28b">B. 200.00</label></li><li><input type="radio" name="q28" value="C" id="q28c"><label for="q28c">C. 330.00</label></li><li><input type="radio" name="q28" value="D" id="q28d"><label for="q28d">D. 140.00</label></li></ul><div class="q-exp" id="qe28"></div></div>
-<div class="form-section-title" style="margin:18px 0 10px;">D. Phương án kinh doanh XNK (câu 29-38)</div>
-<div class="question-block" id="qb29"><div class="question-title">Câu 29: Doanh thu 120.000 USD, tổng chi phí 108.000 USD. Tỷ suất lợi nhuận trên doanh thu là bao nhiêu?</div><ul class="options-list"><li><input type="radio" name="q29" value="A" id="q29a"><label for="q29a">A. 10%</label></li><li><input type="radio" name="q29" value="B" id="q29b"><label for="q29b">B. 11.11%</label></li><li><input type="radio" name="q29" value="C" id="q29c"><label for="q29c">C. 90%</label></li><li><input type="radio" name="q29" value="D" id="q29d"><label for="q29d">D. 12%</label></li></ul><div class="q-exp" id="qe29"></div></div>
-<div class="question-block" id="qb30"><div class="question-title">Câu 30: Định phí 8.000 USD; giá bán 1.500 USD/MT; biến phí 1.100 USD/MT. Sản lượng hòa vốn là bao nhiêu MT?</div><ul class="options-list"><li><input type="radio" name="q30" value="A" id="q30a"><label for="q30a">A. 5.33 MT</label></li><li><input type="radio" name="q30" value="B" id="q30b"><label for="q30b">B. 20.00 MT</label></li><li><input type="radio" name="q30" value="C" id="q30c"><label for="q30c">C. 7.27 MT</label></li><li><input type="radio" name="q30" value="D" id="q30d"><label for="q30d">D. 80.00 MT</label></li></ul><div class="q-exp" id="qe30"></div></div>
-<div class="question-block" id="qb31"><div class="question-title">Câu 31: Vay 100.000 USD vốn lưu động, lãi 9%/năm, quay vốn 90 ngày (1 năm = 365 ngày). Lãi vay là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q31" value="A" id="q31a"><label for="q31a">A. 2,250.00</label></li><li><input type="radio" name="q31" value="B" id="q31b"><label for="q31b">B. 9,000.00</label></li><li><input type="radio" name="q31" value="C" id="q31c"><label for="q31c">C. 2,219.18</label></li><li><input type="radio" name="q31" value="D" id="q31d"><label for="q31d">D. 739.73</label></li></ul><div class="q-exp" id="qe31"></div></div>
-<div class="question-block" id="qb32"><div class="question-title">Câu 32: Lợi nhuận gộp 12.000 USD, tỷ giá 25.400 VND/USD. Lợi nhuận quy đổi là bao nhiêu VND?</div><ul class="options-list"><li><input type="radio" name="q32" value="A" id="q32a"><label for="q32a">A. 30,480,000 VND</label></li><li><input type="radio" name="q32" value="B" id="q32b"><label for="q32b">B. 12,000,000 VND</label></li><li><input type="radio" name="q32" value="C" id="q32c"><label for="q32c">C. 3,048,000,000 VND</label></li><li><input type="radio" name="q32" value="D" id="q32d"><label for="q32d">D. 304,800,000 VND</label></li></ul><div class="q-exp" id="qe32"></div></div>
-<div class="question-block" id="qb33"><div class="question-title">Câu 33: Lợi nhuận gộp lô hàng 21.000 USD, xuất bằng 6 container. Lợi nhuận bình quân mỗi cont là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q33" value="A" id="q33a"><label for="q33a">A. 3,500.00</label></li><li><input type="radio" name="q33" value="B" id="q33b"><label for="q33b">B. 21,000.00</label></li><li><input type="radio" name="q33" value="C" id="q33c"><label for="q33c">C. 126,000.00</label></li><li><input type="radio" name="q33" value="D" id="q33d"><label for="q33d">D. 4,200.00</label></li></ul><div class="q-exp" id="qe33"></div></div>
-<div class="question-block" id="qb34"><div class="question-title">Câu 34: Tổng chi phí 230.000 USD cho 100 MT, muốn lợi nhuận 8% trên doanh thu. Giá bán tối thiểu mỗi MT là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q34" value="A" id="q34a"><label for="q34a">A. 2,484.00</label></li><li><input type="radio" name="q34" value="B" id="q34b"><label for="q34b">B. 2,500.00</label></li><li><input type="radio" name="q34" value="C" id="q34c"><label for="q34c">C. 2,300.00</label></li><li><input type="radio" name="q34" value="D" id="q34d"><label for="q34d">D. 2,550.00</label></li></ul><div class="q-exp" id="qe34"></div></div>
-<div class="question-block" id="qb35"><div class="question-title">Câu 35: Doanh thu 150.000 USD, thuế xuất khẩu 2%. Thuế xuất khẩu phải nộp là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q35" value="A" id="q35a"><label for="q35a">A. 300.00</label></li><li><input type="radio" name="q35" value="B" id="q35b"><label for="q35b">B. 2,940.00</label></li><li><input type="radio" name="q35" value="C" id="q35c"><label for="q35c">C. 3,000.00</label></li><li><input type="radio" name="q35" value="D" id="q35d"><label for="q35d">D. 30,000.00</label></li></ul><div class="q-exp" id="qe35"></div></div>
-<div class="question-block" id="qb36"><div class="question-title">Câu 36: Phí ngân hàng & L/C là 0,3% giá trị lô hàng 200.000 USD. Phí là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q36" value="A" id="q36a"><label for="q36a">A. 60.00</label></li><li><input type="radio" name="q36" value="B" id="q36b"><label for="q36b">B. 6,000.00</label></li><li><input type="radio" name="q36" value="C" id="q36c"><label for="q36c">C. 660.00</label></li><li><input type="radio" name="q36" value="D" id="q36d"><label for="q36d">D. 600.00</label></li></ul><div class="q-exp" id="qe36"></div></div>
-<div class="question-block" id="qb37"><div class="question-title">Câu 37: Lợi nhuận dự kiến 15.000 USD, cước biển 10.000 USD. Nếu cước tăng 20% thì lợi nhuận còn bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q37" value="A" id="q37a"><label for="q37a">A. 13,000.00</label></li><li><input type="radio" name="q37" value="B" id="q37b"><label for="q37b">B. 12,000.00</label></li><li><input type="radio" name="q37" value="C" id="q37c"><label for="q37c">C. 14,000.00</label></li><li><input type="radio" name="q37" value="D" id="q37d"><label for="q37d">D. 17,000.00</label></li></ul><div class="q-exp" id="qe37"></div></div>
-<div class="question-block" id="qb38"><div class="question-title">Câu 38: Bán 50.000 USD, tỷ giá khi ký hợp đồng 25.300, khi nhận tiền 25.500 VND/USD. Chênh lệch tỷ giá có lợi là bao nhiêu VND?</div><ul class="options-list"><li><input type="radio" name="q38" value="A" id="q38a"><label for="q38a">A. 1,000,000 VND</label></li><li><input type="radio" name="q38" value="B" id="q38b"><label for="q38b">B. 10,000,000 VND</label></li><li><input type="radio" name="q38" value="C" id="q38c"><label for="q38c">C. 20,000,000 VND</label></li><li><input type="radio" name="q38" value="D" id="q38d"><label for="q38d">D. 5,000,000 VND</label></li></ul><div class="q-exp" id="qe38"></div></div>
-<div class="form-section-title" style="margin:18px 0 10px;">E. Đàm phán & hoa hồng (câu 39-40)</div>
-<div class="question-block" id="qb39"><div class="question-title">Câu 39: Người bán chào 6.800 USD/MT, người mua hoàn giá 6.550 USD/MT. Người mua đề nghị giảm bao nhiêu % so với giá chào?</div><ul class="options-list"><li><input type="radio" name="q39" value="A" id="q39a"><label for="q39a">A. 3.82%</label></li><li><input type="radio" name="q39" value="B" id="q39b"><label for="q39b">B. 2.50%</label></li><li><input type="radio" name="q39" value="C" id="q39c"><label for="q39c">C. 3.68%</label></li><li><input type="radio" name="q39" value="D" id="q39d"><label for="q39d">D. 4.00%</label></li></ul><div class="q-exp" id="qe39"></div></div>
-<div class="question-block" id="qb40"><div class="question-title">Câu 40: Bán 40 MT, 5.000 USD/MT, hoa hồng đại lý 2% giá trị hợp đồng. Hoa hồng là bao nhiêu (USD)?</div><ul class="options-list"><li><input type="radio" name="q40" value="A" id="q40a"><label for="q40a">A. 400.00</label></li><li><input type="radio" name="q40" value="B" id="q40b"><label for="q40b">B. 40,000.00</label></li><li><input type="radio" name="q40" value="C" id="q40c"><label for="q40c">C. 8,000.00</label></li><li><input type="radio" name="q40" value="D" id="q40d"><label for="q40d">D. 4,000.00</label></li></ul><div class="q-exp" id="qe40"></div></div>
-<button type="button" class="btn" onclick="submitExam()">Nộp Bài Kiểm Tra</button> <button type="button" class="btn" style="background:#757575" onclick="resetExam()">Làm Lại</button></form>
-<div id="resultBox" class="result-box"></div>
+<div class="card-info"><h2>BÀI KIỂM TRA CHƯƠNG 3 – TÍNH TOÁN, ĐIỀN Ô TRỐNG, GIẢI THÍCH</h2><p>Thời gian gợi ý: 90 phút. Được dùng máy tính. Gồm <b>5 bài tổng hợp</b>, mỗi bài 20 điểm (tổng 100 điểm). Chọn từng bài ở các tab <b>BÀI 1 – BÀI 5</b> bên dưới; sinh viên làm từng bài rồi in PDF A4 để nộp; việc nộp/chấm điểm do giảng viên thực hiện (đạt khi từ 14/20 điểm). Điền kết quả vào ô <b>[n]</b>; cột “Cách tính” ghi công thức/phép tính (nếu có cột này mà bỏ trống, ô đó chỉ được tối đa 50% điểm). Làm tròn 2 chữ số thập phân, đơn vị USD nếu không ghi khác; có thể nhập 48,811.08 hoặc 48.811,08. Quy ước: bảo hiểm mua 110% giá CIF/CIP; CIF = CFR / [1 − 1,1 × r]; 1 năm = 365 ngày; phần tuần lẻ tính tròn 1 tuần. Phần giải thích được hệ thống chấm sơ bộ theo từ khóa – giảng viên có thể điều chỉnh.</p></div><div class="sub-nav-tabs" id="examNav" style="margin-top:15px"><button type="button" class="sub-tab-btn active" id="exnav-1" onclick="showExamBai(1)">BÀI 1</button><button type="button" class="sub-tab-btn" id="exnav-2" onclick="showExamBai(2)">BÀI 2</button><button type="button" class="sub-tab-btn" id="exnav-3" onclick="showExamBai(3)">BÀI 3</button><button type="button" class="sub-tab-btn" id="exnav-4" onclick="showExamBai(4)">BÀI 4</button><button type="button" class="sub-tab-btn" id="exnav-5" onclick="showExamBai(5)">BÀI 5</button></div><form id="examForm" onsubmit="return false;">
+<div class="exam-bai" id="exbai-1" style="display:block"><div class="card-info"><h2>BÀI 1 (20 điểm): Ma trận giá Incoterms® 2020 và chọn điều kiện chào giá <small>(mục 3.2)</small></h2><p><b>Dữ liệu:</b> Công ty Mekong Coffee xuất 20 MT cà phê Robusta, đóng 1 × 20'DC, từ Cát Lái đi Hamburg. COGS 40.000; đóng gói 1.000; lợi nhuận 10% trên (COGS + đóng gói). Trucking 500; thông quan XK 300; C/O + kiểm dịch 200; THC/B/L đầu xuất 250. Cước biển 2.000 + phụ phí 300. Bảo hiểm: ICC (C) r = 0,3% (CIF); ICC (A) r = 0,5% (CIP). Đầu nhập (THC, D/O, trucking đến kho) 600 + 400. Thuế NK 8% tính trên giá CIF.</p></div><div class="form-section-title" style="margin:16px 0 8px;">a) Điền bảng (12 điểm)</div><div style="overflow-x:auto"><table class="ex-table"><tr><th>Điều kiện</th><th>Cách tính</th><th>Kết quả (USD)</th></tr><tr><td>EXW</td><td>(COGS + đóng gói) × (1 + lợi nhuận)</td><td><input type="text" id="f_B1_1" class="exin" placeholder="[1]" autocomplete="off"> <div class="q-exp" id="fb_B1_1"></div></td></tr><tr><td>FCA</td><td>EXW + trucking + thông quan + C/O</td><td><input type="text" id="f_B1_2" class="exin" placeholder="[2]" autocomplete="off"> <div class="q-exp" id="fb_B1_2"></div></td></tr><tr><td>FOB</td><td>FCA + THC/B/L</td><td><input type="text" id="f_B1_3" class="exin" placeholder="[3]" autocomplete="off"> <div class="q-exp" id="fb_B1_3"></div></td></tr><tr><td>CFR</td><td>FOB + cước + phụ phí</td><td><input type="text" id="f_B1_4" class="exin" placeholder="[4]" autocomplete="off"> <div class="q-exp" id="fb_B1_4"></div></td></tr><tr><td>CIF</td><td>CFR / [1 − 1,1 × r]</td><td><input type="text" id="f_B1_5" class="exin" placeholder="[5]" autocomplete="off"> <div class="q-exp" id="fb_B1_5"></div></td></tr><tr><td>Phí bảo hiểm trong CIF</td><td>CIF − CFR</td><td><input type="text" id="f_B1_6" class="exin" placeholder="[6]" autocomplete="off"> <div class="q-exp" id="fb_B1_6"></div></td></tr><tr><td>CIP</td><td>CFR / [1 − 1,1 × r(A)]</td><td><input type="text" id="f_B1_7" class="exin" placeholder="[7]" autocomplete="off"> <div class="q-exp" id="fb_B1_7"></div></td></tr><tr><td>DAP</td><td>CFR + chi phí đầu nhập</td><td><input type="text" id="f_B1_8" class="exin" placeholder="[8]" autocomplete="off"> <div class="q-exp" id="fb_B1_8"></div></td></tr><tr><td>DDP</td><td>DAP + thuế NK (8% × CIF)</td><td><input type="text" id="f_B1_9" class="exin" placeholder="[9]" autocomplete="off"> <div class="q-exp" id="fb_B1_9"></div></td></tr><tr><td>Đơn giá CIF / MT</td><td>CIF / số lượng</td><td><input type="text" id="f_B1_10" class="exin" placeholder="[10]" autocomplete="off"> <div class="q-exp" id="fb_B1_10"></div></td></tr></table></div><div class="form-section-title" style="margin:16px 0 8px;">b) Giải thích (8 điểm)</div><div class="question-block"><div class="question-title">1. CIP cao hơn CIF bao nhiêu USD? Giải thích nguyên nhân (liên hệ ICC A và ICC C).</div><div style="max-width:260px;margin-bottom:8px"><input type="text" id="f_B1_11" class="exin" placeholder="[11]" autocomplete="off"> <div class="q-exp" id="fb_B1_11"></div></div><textarea id="f_B1_e1" rows="3" placeholder="Viết câu trả lời / giải thích…"></textarea><div class="q-exp" id="fb_B1_e1"></div></div><div class="question-block"><div class="question-title">2. Giá DDP cao hơn EXW bao nhiêu USD, tương đương bao nhiêu %? Vì sao người bán chào DDP phải cộng thêm chi phí dự phòng?</div><div style="display:flex;gap:10px;max-width:520px;margin-bottom:8px"><div style="flex:1"><input type="text" id="f_B1_12" class="exin" placeholder="[12]" autocomplete="off"> <div class="q-exp" id="fb_B1_12"></div></div><div style="flex:1"><input type="text" id="f_B1_13" class="exin" placeholder="[13]" autocomplete="off"> %<div class="q-exp" id="fb_B1_13"></div></div></div><textarea id="f_B1_e2" rows="3" placeholder="Viết câu trả lời / giải thích…"></textarea><div class="q-exp" id="fb_B1_e2"></div></div><div class="question-block"><div class="question-title">3. Hàng đóng container nên chào FCA/CPT/CIP thay cho FOB/CFR/CIF vì:</div><textarea id="f_B1_e3" rows="3" placeholder="Viết câu trả lời / giải thích…"></textarea><div class="q-exp" id="fb_B1_e3"></div></div><div style="margin:18px 0 6px"><button type="button" class="btn gv-only" onclick="gradeBai(1)">Nộp / Chấm Bài 1 (GV)</button> <button type="button" class="btn" style="background:#757575" onclick="resetBai(1)">Làm Lại Bài 1</button> <button type="button" class="btn" style="background:#2e7d32" onclick="printBai(1)">🖨️ In / Export PDF Bài 1 (A4)</button></div><div id="resultBox_1" class="result-box" style="text-align:left"></div></div>
+<div class="exam-bai" id="exbai-2" style="display:none"><div class="card-info"><h2>BÀI 2 (20 điểm): Rà soát hợp đồng ngoại thương và tính các điều khoản liên quan <small>(mục 3.4, 3.5)</small></h2><p><b>Dữ liệu:</b> Hợp đồng bán 40 MT hạt tiêu đen, 3.200 USD/MT, đóng 1 × 20'DC. Ghi nhận phạt giao chậm 0,5%/tuần, tối đa 5% giá trị hợp đồng.</p></div><div class="form-section-title" style="margin:16px 0 8px;">a) Rà soát điều khoản – nêu lỗi, rủi ro với người bán và cách sửa (8 điểm)</div><div style="overflow-x:auto"><table class="ex-table"><tr><th>Điều khoản</th><th>Lỗi / rủi ro / cách sửa</th></tr><tr><td style="width:32%">(1) “FOB Cat Lai Warehouse”</td><td><textarea id="f_B2_a1" rows="2" placeholder="Lỗi – rủi ro – cách sửa"></textarea><div class="q-exp" id="fb_B2_a1"></div></td></tr><tr><td style="width:32%">(2) “Quantity: 40 MT” (không có dung sai)</td><td><textarea id="f_B2_a2" rows="2" placeholder="Lỗi – rủi ro – cách sửa"></textarea><div class="q-exp" id="fb_B2_a2"></div></td></tr><tr><td style="width:32%">(3) “T/T 60 days after B/L date, original documents sent directly to Buyer”</td><td><textarea id="f_B2_a3" rows="2" placeholder="Lỗi – rủi ro – cách sửa"></textarea><div class="q-exp" id="fb_B2_a3"></div></td></tr><tr><td style="width:32%">(4) “Insurance: as usual”</td><td><textarea id="f_B2_a4" rows="2" placeholder="Lỗi – rủi ro – cách sửa"></textarea><div class="q-exp" id="fb_B2_a4"></div></td></tr><tr><td style="width:32%">(5) “Disputes settled by the Court of the Buyer’s country”</td><td><textarea id="f_B2_a5" rows="2" placeholder="Lỗi – rủi ro – cách sửa"></textarea><div class="q-exp" id="fb_B2_a5"></div></td></tr><tr><td style="width:32%">(6) Điều khoản Force Majeure để trống</td><td><textarea id="f_B2_a6" rows="2" placeholder="Lỗi – rủi ro – cách sửa"></textarea><div class="q-exp" id="fb_B2_a6"></div></td></tr></table></div><div class="form-section-title" style="margin:16px 0 8px;">b) Tính toán (8 điểm)</div><div style="overflow-x:auto"><table class="ex-table"><tr><th>Chỉ tiêu</th><th>Cách tính</th><th>Kết quả</th></tr><tr><td>Giá trị hợp đồng (USD)</td><td><input type="text" id="c_B2_13" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B2_13" class="exin" placeholder="[13]" autocomplete="off"> <div class="q-exp" id="fb_B2_13"></div></td></tr><tr><td>Giá trị tối đa khi giao +5% (USD)</td><td><input type="text" id="c_B2_14" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B2_14" class="exin" placeholder="[14]" autocomplete="off"> <div class="q-exp" id="fb_B2_14"></div></td></tr><tr><td>Giá trị tối thiểu khi giao −5% (USD)</td><td><input type="text" id="c_B2_15" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B2_15" class="exin" placeholder="[15]" autocomplete="off"> <div class="q-exp" id="fb_B2_15"></div></td></tr><tr><td>Phạt giao chậm 17 ngày (0,5%/tuần, tối đa 5%) (USD)</td><td><input type="text" id="c_B2_16" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B2_16" class="exin" placeholder="[16]" autocomplete="off"> <div class="q-exp" id="fb_B2_16"></div></td></tr><tr><td>Phạt nếu giao chậm 12 tuần (USD)</td><td><input type="text" id="c_B2_17" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B2_17" class="exin" placeholder="[17]" autocomplete="off"> <div class="q-exp" id="fb_B2_17"></div></td></tr><tr><td>Vận đơn ngày 10/12/2026, L/C cho xuất trình chứng từ trong 21 ngày sau ngày giao hàng: hạn chót</td><td><input type="text" id="c_B2_18" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B2_18" class="exin" placeholder="[18] dd/mm/yyyy" autocomplete="off"><div class="q-exp" id="fb_B2_18"></div></td></tr></table></div><div class="form-section-title" style="margin:16px 0 8px;">c) Giải thích (4 điểm)</div><div class="question-block"><div class="question-title">1. Vì sao phạt giao chậm 12 tuần không bằng 12 × 0,5% giá trị hợp đồng?</div><textarea id="f_B2_e1" rows="3" placeholder="Viết câu trả lời / giải thích…"></textarea><div class="q-exp" id="fb_B2_e1"></div></div><div class="question-block"><div class="question-title">2. Hợp đồng/báo giá: 40 MT × 3.200 USD, nhưng L/C mở với số tiền 136.000 USD (đơn giá 3.400). Chênh lệch bao nhiêu USD? Hậu quả khi đối chiếu 3 bên Hợp đồng – Báo giá – L/C?</div><div style="max-width:260px;margin-bottom:8px"><input type="text" id="f_B2_19" class="exin" placeholder="[19]" autocomplete="off"> <div class="q-exp" id="fb_B2_19"></div></div><textarea id="f_B2_e2" rows="3" placeholder="Viết câu trả lời / giải thích…"></textarea><div class="q-exp" id="fb_B2_e2"></div></div><div style="margin:18px 0 6px"><button type="button" class="btn gv-only" onclick="gradeBai(2)">Nộp / Chấm Bài 2 (GV)</button> <button type="button" class="btn" style="background:#757575" onclick="resetBai(2)">Làm Lại Bài 2</button> <button type="button" class="btn" style="background:#2e7d32" onclick="printBai(2)">🖨️ In / Export PDF Bài 2 (A4)</button></div><div id="resultBox_2" class="result-box" style="text-align:left"></div></div>
+<div class="exam-bai" id="exbai-3" style="display:none"><div class="card-info"><h2>BÀI 3 (20 điểm): Phương án kinh doanh xuất khẩu và phân tích độ nhạy <small>(mục 3.1)</small></h2><p><b>Dữ liệu:</b> Xuất 60 MT hạt tiêu, 3 container. Giá mua gom 2.800 USD/MT; đóng gói 60 USD/MT; local 1.800; cước biển 2.400/cont; định phí 6.000. Giá bán CIF 3.200 USD/MT. Phí NH & L/C 0,3% doanh thu; bảo hiểm 0,25% trên 110% doanh thu; lãi vay 9%/năm, quay vốn 50 ngày (tính trên COGS + đóng gói); thuế XK 0%; tỷ giá 25.400.</p></div><div class="form-section-title" style="margin:16px 0 8px;">a) Điền bảng (12 điểm)</div><div style="overflow-x:auto"><table class="ex-table"><tr><th>Hạng mục</th><th>Cách tính</th><th>Kết quả</th></tr><tr><td>Doanh thu</td><td><input type="text" id="c_B3_1" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B3_1" class="exin" placeholder="[1]" autocomplete="off"> <div class="q-exp" id="fb_B3_1"></div></td></tr><tr><td>COGS + đóng gói</td><td><input type="text" id="c_B3_2" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B3_2" class="exin" placeholder="[2]" autocomplete="off"> <div class="q-exp" id="fb_B3_2"></div></td></tr><tr><td>Local + cước biển</td><td><input type="text" id="c_B3_3" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B3_3" class="exin" placeholder="[3]" autocomplete="off"> <div class="q-exp" id="fb_B3_3"></div></td></tr><tr><td>Lãi vay vốn lưu động</td><td><input type="text" id="c_B3_4" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B3_4" class="exin" placeholder="[4]" autocomplete="off"> <div class="q-exp" id="fb_B3_4"></div></td></tr><tr><td>Phí ngân hàng & L/C</td><td><input type="text" id="c_B3_5" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B3_5" class="exin" placeholder="[5]" autocomplete="off"> <div class="q-exp" id="fb_B3_5"></div></td></tr><tr><td>Phí bảo hiểm</td><td><input type="text" id="c_B3_6" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B3_6" class="exin" placeholder="[6]" autocomplete="off"> <div class="q-exp" id="fb_B3_6"></div></td></tr><tr><td>Tổng chi phí (gồm định phí 6.000)</td><td><input type="text" id="c_B3_7" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B3_7" class="exin" placeholder="[7]" autocomplete="off"> <div class="q-exp" id="fb_B3_7"></div></td></tr><tr><td>Lợi nhuận gộp (USD)</td><td><input type="text" id="c_B3_8" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B3_8" class="exin" placeholder="[8]" autocomplete="off"> <div class="q-exp" id="fb_B3_8"></div></td></tr><tr><td>Margin (%)</td><td><input type="text" id="c_B3_9" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B3_9" class="exin" placeholder="[9]" autocomplete="off"> <div class="q-exp" id="fb_B3_9"></div></td></tr><tr><td>Lợi nhuận mỗi container (USD)</td><td><input type="text" id="c_B3_10" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B3_10" class="exin" placeholder="[10]" autocomplete="off"> <div class="q-exp" id="fb_B3_10"></div></td></tr><tr><td>Lợi nhuận quy đổi VND</td><td><input type="text" id="c_B3_11" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B3_11" class="exin" placeholder="[11]" autocomplete="off"> <div class="q-exp" id="fb_B3_11"></div></td></tr><tr><td>Sản lượng hòa vốn (MT) – biến phí/MT = COGS + đóng gói</td><td><input type="text" id="c_B3_12" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B3_12" class="exin" placeholder="[12]" autocomplete="off"> <div class="q-exp" id="fb_B3_12"></div></td></tr></table></div><div class="form-section-title" style="margin:16px 0 8px;">b) Phân tích độ nhạy – tính độc lập so với phương án gốc (5 điểm)</div><div style="overflow-x:auto"><table class="ex-table"><tr><th>Kịch bản</th><th>Lợi nhuận mới (USD)</th><th>Margin mới (%)</th></tr><tr><td>Cước biển tăng 20%</td><td><input type="text" id="f_B3_13" class="exin" placeholder="[13]" autocomplete="off"> <div class="q-exp" id="fb_B3_13"></div></td><td><input type="text" id="f_B3_14" class="exin" placeholder="[14]" autocomplete="off"> <div class="q-exp" id="fb_B3_14"></div></td></tr><tr><td>Giá bán giảm 2% (phí NH và bảo hiểm tính lại theo doanh thu mới)</td><td><input type="text" id="f_B3_15" class="exin" placeholder="[15]" autocomplete="off"> <div class="q-exp" id="fb_B3_15"></div></td><td><input type="text" id="f_B3_16" class="exin" placeholder="[16]" autocomplete="off"> <div class="q-exp" id="fb_B3_16"></div></td></tr></table></div><div class="form-section-title" style="margin:16px 0 8px;">c) Giải thích (3 điểm)</div><div class="question-block"><div class="question-title">1. Biến số nào nhạy hơn? Vì sao cước tăng 20% nhưng giá bán chỉ giảm 2% lại gây thiệt hại lớn hơn?</div><textarea id="f_B3_e1" rows="3" placeholder="Viết câu trả lời / giải thích…"></textarea><div class="q-exp" id="fb_B3_e1"></div></div><div class="question-block"><div class="question-title">2. Hòa vốn 17,65 MT so với quy mô 60 MT cho biết điều gì, và vì sao vẫn chưa nên kết luận phương án an toàn?</div><textarea id="f_B3_e2" rows="3" placeholder="Viết câu trả lời / giải thích…"></textarea><div class="q-exp" id="fb_B3_e2"></div></div><div class="question-block"><div class="question-title">3. Nêu 2 biện pháp quản trị rủi ro giá và tỷ giá:</div><textarea id="f_B3_e3" rows="3" placeholder="Viết câu trả lời / giải thích…"></textarea><div class="q-exp" id="fb_B3_e3"></div></div><div style="margin:18px 0 6px"><button type="button" class="btn gv-only" onclick="gradeBai(3)">Nộp / Chấm Bài 3 (GV)</button> <button type="button" class="btn" style="background:#757575" onclick="resetBai(3)">Làm Lại Bài 3</button> <button type="button" class="btn" style="background:#2e7d32" onclick="printBai(3)">🖨️ In / Export PDF Bài 3 (A4)</button></div><div id="resultBox_3" class="result-box" style="text-align:left"></div></div>
+<div class="exam-bai" id="exbai-4" style="display:none"><div class="card-info"><h2>BÀI 4 (20 điểm): Container, cước biển và phí lưu cont (D&D) <small>(mục 3.2)</small></h2><p><b>Dữ liệu:</b> Lô hàng mây tre 30 MT, 140 CBM. Container 40'HC (khai thác 26 MT / 68 CBM). Cước cơ bản 2.800 USD/cont, BAF 250, LSS 100 (tính theo cont). Phương án LCL: cước 85 + phụ phí 15 USD/W-M. Người mua giữ container 12 ngày; free time 7 ngày; phí lưu cont 30 USD/ngày cho 3 ngày đầu sau free time, 50 USD/ngày từ ngày thứ 4 trở đi.</p></div><div class="form-section-title" style="margin:16px 0 8px;">a) Điền bảng (13 điểm)</div><div style="overflow-x:auto"><table class="ex-table"><tr><th>Chỉ tiêu</th><th>Cách tính</th><th>Kết quả</th></tr><tr><td>Số cont theo trọng lượng</td><td><input type="text" id="c_B4_1" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B4_1" class="exin" placeholder="[1]" autocomplete="off"> <div class="q-exp" id="fb_B4_1"></div></td></tr><tr><td>Số cont theo thể tích</td><td><input type="text" id="c_B4_2" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B4_2" class="exin" placeholder="[2]" autocomplete="off"> <div class="q-exp" id="fb_B4_2"></div></td></tr><tr><td>Số cont cần dùng</td><td><input type="text" id="c_B4_3" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B4_3" class="exin" placeholder="[3]" autocomplete="off"> <div class="q-exp" id="fb_B4_3"></div></td></tr><tr><td>Hiệu suất khai thác trọng tải (%)</td><td><input type="text" id="c_B4_4" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B4_4" class="exin" placeholder="[4]" autocomplete="off"> <div class="q-exp" id="fb_B4_4"></div></td></tr><tr><td>Hiệu suất khai thác thể tích (%)</td><td><input type="text" id="c_B4_5" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B4_5" class="exin" placeholder="[5]" autocomplete="off"> <div class="q-exp" id="fb_B4_5"></div></td></tr><tr><td>Tổng cước FCL (USD)</td><td><input type="text" id="c_B4_6" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B4_6" class="exin" placeholder="[6]" autocomplete="off"> <div class="q-exp" id="fb_B4_6"></div></td></tr><tr><td>Cước bình quân / MT (FCL) (USD)</td><td><input type="text" id="c_B4_7" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B4_7" class="exin" placeholder="[7]" autocomplete="off"> <div class="q-exp" id="fb_B4_7"></div></td></tr><tr><td>W/M của lô LCL (1 MT = 1 CBM)</td><td><input type="text" id="c_B4_8" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B4_8" class="exin" placeholder="[8]" autocomplete="off"> <div class="q-exp" id="fb_B4_8"></div></td></tr><tr><td>Tổng cước LCL (USD)</td><td><input type="text" id="c_B4_9" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B4_9" class="exin" placeholder="[9]" autocomplete="off"> <div class="q-exp" id="fb_B4_9"></div></td></tr><tr><td>Chênh lệch LCL − FCL (USD)</td><td><input type="text" id="c_B4_10" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B4_10" class="exin" placeholder="[10]" autocomplete="off"> <div class="q-exp" id="fb_B4_10"></div></td></tr><tr><td>Phí lưu cont 1 container, giữ 12 ngày (USD)</td><td><input type="text" id="c_B4_11" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B4_11" class="exin" placeholder="[11]" autocomplete="off"> <div class="q-exp" id="fb_B4_11"></div></td></tr><tr><td>Phí lưu cho toàn bộ số cont (USD)</td><td><input type="text" id="c_B4_12" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B4_12" class="exin" placeholder="[12]" autocomplete="off"> <div class="q-exp" id="fb_B4_12"></div></td></tr></table></div><div class="form-section-title" style="margin:16px 0 8px;">b) Giải thích (7 điểm)</div><div class="question-block"><div class="question-title">1. Hàng bị giới hạn bởi trọng lượng hay thể tích? Vì sao hiệu suất trọng tải thấp mà vẫn phải dùng số cont ở ô [3]?</div><textarea id="f_B4_e1" rows="3" placeholder="Viết câu trả lời / giải thích…"></textarea><div class="q-exp" id="fb_B4_e1"></div></div><div class="question-block"><div class="question-title">2. Phương án nào rẻ hơn và vì sao LCL không còn lợi thế ở lô này?</div><textarea id="f_B4_e2" rows="3" placeholder="Viết câu trả lời / giải thích…"></textarea><div class="q-exp" id="fb_B4_e2"></div></div><div class="question-block"><div class="question-title">3. Điều kiện Incoterms® 2020 phù hợp; điểm chuyển rủi ro; nội dung D&D cần ghi rõ trong hợp đồng:</div><textarea id="f_B4_e3" rows="4" placeholder="Viết câu trả lời / giải thích…"></textarea><div class="q-exp" id="fb_B4_e3"></div></div><div style="margin:18px 0 6px"><button type="button" class="btn gv-only" onclick="gradeBai(4)">Nộp / Chấm Bài 4 (GV)</button> <button type="button" class="btn" style="background:#757575" onclick="resetBai(4)">Làm Lại Bài 4</button> <button type="button" class="btn" style="background:#2e7d32" onclick="printBai(4)">🖨️ In / Export PDF Bài 4 (A4)</button></div><div id="resultBox_4" class="result-box" style="text-align:left"></div></div>
+<div class="exam-bai" id="exbai-5" style="display:none"><div class="card-info"><h2>BÀI 5 (20 điểm): Đàm phán, chào hàng – hoàn giá và email thương mại <small>(mục 3.3)</small></h2><p><b>Dữ liệu:</b> Ngày 20/11/2026, công ty bán chào 18 MT hạt tiêu giá 6.800 USD/MT CIF Hamburg, chào hàng cố định hiệu lực 7 ngày. Giá vốn trọn gói (đã gồm cước, bảo hiểm) của người bán là 6.200 USD/MT. Ngày 24/11, người mua hoàn giá 6.550 USD/MT cho 18 MT. Người bán trả lời: giảm 3% so với giá chào gốc nếu người mua tăng đơn hàng lên 36 MT (2 container).</p></div><div class="form-section-title" style="margin:16px 0 8px;">a) Tính toán (8 điểm)</div><div style="overflow-x:auto"><table class="ex-table"><tr><th>Chỉ tiêu</th><th>Cách tính</th><th>Kết quả</th></tr><tr><td>Người mua đề nghị giảm bao nhiêu % so với giá chào?</td><td><input type="text" id="c_B5_1" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B5_1" class="exin" placeholder="[1]" autocomplete="off"> <div class="q-exp" id="fb_B5_1"></div></td></tr><tr><td>Giá mới người bán đề xuất (giảm 3%) (USD/MT)</td><td><input type="text" id="c_B5_2" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B5_2" class="exin" placeholder="[2]" autocomplete="off"> <div class="q-exp" id="fb_B5_2"></div></td></tr><tr><td>Tổng giá trị đơn 36 MT (USD)</td><td><input type="text" id="c_B5_3" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B5_3" class="exin" placeholder="[3]" autocomplete="off"> <div class="q-exp" id="fb_B5_3"></div></td></tr><tr><td>Lợi nhuận PA gốc (18 MT, giá 6.800) (USD)</td><td><input type="text" id="c_B5_4" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B5_4" class="exin" placeholder="[4]" autocomplete="off"> <div class="q-exp" id="fb_B5_4"></div></td></tr><tr><td>Lợi nhuận nếu chấp nhận giá hoàn của người mua (18 MT) (USD)</td><td><input type="text" id="c_B5_5" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B5_5" class="exin" placeholder="[5]" autocomplete="off"> <div class="q-exp" id="fb_B5_5"></div></td></tr><tr><td>Lợi nhuận PA đề xuất (36 MT, giá mới) (USD)</td><td><input type="text" id="c_B5_6" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B5_6" class="exin" placeholder="[6]" autocomplete="off"> <div class="q-exp" id="fb_B5_6"></div></td></tr><tr><td>Nếu đơn 36 MT qua đại lý, hoa hồng 2%: số tiền hoa hồng (USD)</td><td><input type="text" id="c_B5_7" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B5_7" class="exin" placeholder="[7]" autocomplete="off"> <div class="q-exp" id="fb_B5_7"></div></td></tr><tr><td>… lợi nhuận còn lại (USD)</td><td><input type="text" id="c_B5_8" class="exin" placeholder="Ghi phép tính…" autocomplete="off"></td><td><input type="text" id="f_B5_8" class="exin" placeholder="[8]" autocomplete="off"> <div class="q-exp" id="fb_B5_8"></div></td></tr></table></div><div class="form-section-title" style="margin:16px 0 8px;">b) Tình huống pháp lý (4 điểm)</div><div class="question-block"><div class="question-title">Chào hàng ngày 20/11/2026 có hiệu lực đến ngày <input type="text" id="f_B5_9" class="exin" placeholder="[9] dd/mm/yyyy" autocomplete="off"> . Khi người mua hoàn giá ngày 24/11, chào hàng gốc bị <select id="f_B5_10" class="exin"><option value="">-- chọn --</option><option value="0">bị hủy (chấm dứt hiệu lực)</option><option value="1">vẫn còn hiệu lực</option></select> và hoàn giá trở thành <select id="f_B5_11" class="exin"><option value="">-- chọn --</option><option value="0">một chào hàng mới (counter-offer)</option><option value="1">một chấp nhận chào hàng</option><option value="2">một xác nhận hợp đồng</option></select>. Nếu ngày 26/11 người mua nhắn “chúng tôi chấp nhận giá 6.800”, hợp đồng <select id="f_B5_12" class="exin"><option value="">-- chọn --</option><option value="0">đã hình thành</option><option value="1">chưa hình thành</option></select>, vì:</div><div style="display:grid;gap:6px;grid-template-columns:repeat(4,1fr);margin-bottom:8px"><div><div class="q-exp" id="fb_B5_9"></div></div><div><div class="q-exp" id="fb_B5_10"></div></div><div><div class="q-exp" id="fb_B5_11"></div></div><div><div class="q-exp" id="fb_B5_12"></div></div></div><textarea id="f_B5_e0" rows="3" placeholder="Viết câu trả lời / giải thích…"></textarea><div class="q-exp" id="fb_B5_e0"></div></div><div class="form-section-title" style="margin:16px 0 8px;">c) Đánh giá phương án (4 điểm)</div><div class="question-block"><div class="question-title">Người bán nên chọn phương án nào trong các ô [4], [5], [6]? Giải thích theo lợi nhuận và rủi ro (quy mô đơn, tăng giá nguyên liệu):</div><textarea id="f_B5_e1" rows="4" placeholder="Viết câu trả lời / giải thích…"></textarea><div class="q-exp" id="fb_B5_e1"></div></div><div class="form-section-title" style="margin:16px 0 8px;">d) Email và prompt AI (4 điểm)</div><div class="question-block"><div class="question-title">Email của người mua: <i>“Hi, your price too high. Reduce to 6550 or we go to other supplier. Reply ASAP.”</i></div></div><div class="question-block"><div class="question-title">Courteous – vi phạm ở đâu và cách sửa? (1 điểm)</div><textarea id="f_B5_e2" rows="2" placeholder="Viết câu trả lời / giải thích…"></textarea><div class="q-exp" id="fb_B5_e2"></div></div><div class="question-block"><div class="question-title">Complete / Concrete – vi phạm ở đâu và cách sửa? (1 điểm)</div><textarea id="f_B5_e3" rows="2" placeholder="Viết câu trả lời / giải thích…"></textarea><div class="q-exp" id="fb_B5_e3"></div></div><div class="question-block"><div class="question-title">Điền khuyết prompt cho AI soạn email Counter-Offer của người bán (2 điểm): <br><code style="font-size:12px">[Vai trò] You are … [Bối cảnh] We are a Vietnamese exporter offering … [Nhiệm vụ] Write a professional … [Yêu cầu] Refuse the 6,550 price politely, offer … if the buyer orders … MT, use 7Cs and Incoterms 2020.</code></div><textarea id="f_B5_e4" rows="3" placeholder="Điền các chỗ trống: vai trò / sản phẩm / loại email / mức giảm / số MT"></textarea><div class="q-exp" id="fb_B5_e4"></div></div><div style="margin:18px 0 6px"><button type="button" class="btn gv-only" onclick="gradeBai(5)">Nộp / Chấm Bài 5 (GV)</button> <button type="button" class="btn" style="background:#757575" onclick="resetBai(5)">Làm Lại Bài 5</button> <button type="button" class="btn" style="background:#2e7d32" onclick="printBai(5)">🖨️ In / Export PDF Bài 5 (A4)</button></div><div id="resultBox_5" class="result-box" style="text-align:left"></div></div>
+</form>
 </div>
 </div>
+<div id="examPrintArea" class="printable-area exam-print"></div>
 
 <script>
     // Xử lý Chuyển Tab Chính
@@ -2363,32 +1996,157 @@ Tel: +84 28 xxxx xxxx | Email: sales@mekongrice.example</pre></div>
         document.getElementById("resCIF").innerText = cif.toLocaleString('en-US', {minimumFractionDigits: 2});
     }
 
-    /* --- XỬ LÝ NỘP BÀI KIỂM TRA TRẮC NGHIỆM --- */
-    var examKey = ["A", "B", "C", "D", "A", "B", "C", "D", "A", "B", "C", "D", "A", "B", "C", "D", "A", "B", "C", "D", "A", "B", "C", "D", "A", "B", "C", "D", "A", "B", "C", "D", "A", "B", "C", "D", "A", "B", "C", "D"];
-    var examExp = ["FOB = EXW + chi phí nội địa & thông quan xuất = 50.000 + 1.200 = 51.200.", "CFR = FOB + cước = 51.200 + 3.500 = 54.700.", "CIF = CFR / [1 - (1,1 x r)] = 54.700 / 0,9967 ≈ 54.881,02.", "I = 54.881,02 - 54.700 = 181,02. Không tính I = CFR x r vì phí tính trên giá trị bảo hiểm 110% CIF.", "Phí = 60.000 x 110% x 0,25% = 165.", "CIF = 40.000/0,9967 ≈ 40.132,40; CIP = 40.000/0,99505 ≈ 40.199,00; chênh ≈ 66,60. CIP cần ICC (A) nên đắt hơn.", "CPT = FCA + THC đầu xuất + cước = 80.000 + 600 + 4.000 = 84.600.", "Thuế NK = 8% x 85.000 = 6.800 (tính trên CIF). DDP = 90.000 + 6.800 = 96.800.", "Thuế NK = 8.500; VAT = (85.000 + 8.500) x 10% = 9.350.", "CIF = 32.500 / (1 - 1,1 x 0,002) = 32.500 / 0,9978 ≈ 32.571,66.", "Đơn giá = 39.318,15 / 18 ≈ 2.184,34 USD/MT.", "CIF/MT = (2.400 + 130) / 0,9967 ≈ 2.538,38.", "Giá trị bảo hiểm = 66.000; bồi thường = 10% x 66.000 = 6.600.", "Số lượng tối đa = 20 x 1,05 = 21 MT; giá trị = 21 x 3.500 = 73.500.", "Phạt = 70.000 x 0,5% x 3 = 1.050 (chưa chạm trần 3.500).", "12 tuần x 0,5% = 6% vượt trần 5%, nên phạt = 5% x 70.000 = 3.500.", "17 ngày = 3 tuần (làm tròn lên); phạt = 80.000 x 0,5% x 3 = 1.200.", "28/11 + 21 ngày = 19/12/2026 (tháng 11 có 30 ngày: 2 ngày còn lại của tháng 11 + 19 ngày của tháng 12).", "Theo trọng lượng: 52/26 = 2; theo thể tích: 55/60 → 1. Lấy số lớn hơn = 2 cont.", "Trọng lượng: 30/26 → 2; thể tích: 140/68 ≈ 2,06 → 3. Lấy 3 cont (hàng bị giới hạn bởi thể tích).", "Tính theo W/M, lấy lớn hơn của 3 MT và 5 CBM = 5; cước = 5 x 60 = 300.", "W/M = max(4; 2,5) = 4; cước = 4 x 55 = 220.", "Trọng lượng quy đổi = 1,5 x 167 = 250,5 kg > 200 kg nên tính 250,5 kg; cước = 250,5 x 4 = 1.002.", "18/25 = 72%.", "2.000 / 18 ≈ 111,11 USD/MT.", "2 x (3.200 + 300 + 150) = 7.300.", "Số ngày quá hạn = 12 - 7 = 5; phí = 5 x 40 = 200.", "Quá hạn 4 ngày: 3 x 30 + 1 x 50 = 140.", "Lợi nhuận = 12.000; Margin = 12.000/120.000 = 10%.", "Hòa vốn = định phí / (giá - biến phí) = 8.000 / 400 = 20 MT.", "Lãi = 100.000 x 9% x 90/365 ≈ 2.219,18.", "12.000 x 25.400 = 304.800.000 VND.", "21.000 / 6 = 3.500.", "Doanh thu = 230.000 / (1 - 0,08) = 250.000; giá = 250.000/100 = 2.500.", "150.000 x 2% = 3.000.", "200.000 x 0,3% = 600.", "Cước tăng thêm 20% x 10.000 = 2.000; lợi nhuận = 15.000 - 2.000 = 13.000.", "50.000 x (25.500 - 25.300) = 10.000.000 VND.", "(6.800 - 6.550) / 6.800 = 3,68%.", "40 x 5.000 x 2% = 4.000."];
-    function submitExam() {
-        var score = 0, blank = 0, wrong = [];
-        for (var i = 1; i <= 40; i++) {
-            var sel = document.querySelector('input[name="q' + i + '"]:checked');
-            var box = document.getElementById("qe" + i);
-            if (!sel) { blank++; wrong.push(i); box.innerHTML = "Chưa trả lời. Đáp án đúng: <b>" + examKey[i-1] + "</b>. " + examExp[i-1]; box.className = "q-exp bad"; }
-            else if (sel.value === examKey[i-1]) { score++; box.innerHTML = "Đúng. " + examExp[i-1]; box.className = "q-exp good"; }
-            else { wrong.push(i); box.innerHTML = "Sai. Đáp án đúng: <b>" + examKey[i-1] + "</b>. " + examExp[i-1]; box.className = "q-exp bad"; }
-        }
-        var pt = (score / 40 * 10).toFixed(2), ok = score >= 28;
-        var name = document.getElementById("studentName") ? document.getElementById("studentName").value : "";
-        var resBox = document.getElementById("resultBox");
-        resBox.style.display = "block";
-        resBox.style.backgroundColor = ok ? "#e8f5e9" : "#ffebee";
-        resBox.style.color = ok ? "#2e7d32" : "#c62828";
-        resBox.innerHTML = (ok ? "🎉 ĐẠT YÊU CẦU. " : "⚠️ CHƯA ĐẠT. ") + (name ? name + ": " : "") + "đúng " + score + "/40 câu (" + pt + "/10 điểm)" + (blank ? ", bỏ trống " + blank + " câu" : "") + "." + (wrong.length ? "<br>Xem lại các câu: " + wrong.join(", ") + " (lời giải hiện dưới từng câu)." : "");
-        resBox.scrollIntoView({behavior: "smooth", block: "center"});
+    
+    /* --- XỬ LÝ NỘP BÀI KIỂM TRA (TÍNH TOÁN - ĐIỀN Ô TRỐNG - GIẢI THÍCH) --- */
+    var EXAM_F = [{"id": "B1_1", "t": "num", "ans": 45100, "pts": 1.2, "calc": false, "tol": 0.06, "rel": 0, "sol": "(40.000 + 1.000) × 1,10 = 45.100"}, {"id": "B1_2", "t": "num", "ans": 46100, "pts": 1.2, "calc": false, "tol": 0.06, "rel": 0, "sol": "45.100 + 500 + 300 + 200 = 46.100"}, {"id": "B1_3", "t": "num", "ans": 46350, "pts": 1.2, "calc": false, "tol": 0.06, "rel": 0, "sol": "46.100 + 250 = 46.350"}, {"id": "B1_4", "t": "num", "ans": 48650, "pts": 1.2, "calc": false, "tol": 0.06, "rel": 0, "sol": "46.350 + 2.000 + 300 = 48.650"}, {"id": "B1_5", "t": "num", "ans": 48811.08, "pts": 1.2, "calc": false, "tol": 0.06, "rel": 0, "sol": "48.650 / (1 − 1,1 × 0,003) = 48.650 / 0,9967 = 48.811,08"}, {"id": "B1_6", "t": "num", "ans": 161.08, "pts": 1.2, "calc": false, "tol": 0.06, "rel": 0, "sol": "48.811,08 − 48.650 = 161,08"}, {"id": "B1_7", "t": "num", "ans": 48919.05, "pts": 1.2, "calc": false, "tol": 0.06, "rel": 0, "sol": "48.650 / (1 − 1,1 × 0,005) = 48.650 / 0,9945 = 48.919,05"}, {"id": "B1_8", "t": "num", "ans": 49650, "pts": 1.2, "calc": false, "tol": 0.06, "rel": 0, "sol": "48.650 + 600 + 400 = 49.650"}, {"id": "B1_9", "t": "num", "ans": 53554.89, "pts": 1.2, "calc": false, "tol": 0.06, "rel": 0, "sol": "Thuế NK = 8% × 48.811,08 = 3.904,89; DDP = 49.650 + 3.904,89 = 53.554,89"}, {"id": "B1_10", "t": "num", "ans": 2440.55, "pts": 1.2, "calc": false, "tol": 0.06, "rel": 0, "sol": "48.811,08 / 20 = 2.440,55"}, {"id": "B1_11", "t": "num", "ans": 107.98, "pts": 1, "calc": false, "tol": 0.06, "rel": 0, "sol": "48.919,05 − 48.811,08 = 107,98"}, {"id": "B1_e1", "t": "txt", "kw": ["icc\\s*\\(?a|all risks?|moi rui ro|rong hon|toan bo rui ro", "icc\\s*\\(?c|0[.,]3|toi thieu|danh nghia|ty le|phi.*cao"], "pts": 2, "sol": "CIP mua ICC (A) – bảo hiểm mọi rủi ro, r = 0,5% – rộng hơn ICC (C) (r = 0,3%) nên phí cao hơn (269,05 so với 161,08)."}, {"id": "B1_12", "t": "num", "ans": 8454.89, "pts": 1, "calc": false, "tol": 0.06, "rel": 0, "sol": "53.554,89 − 45.100 = 8.454,89"}, {"id": "B1_13", "t": "num", "ans": 18.75, "pts": 1, "calc": false, "tol": 0.02, "rel": 0, "sol": "8.454,89 / 45.100 = 18,75%"}, {"id": "B1_e2", "t": "txt", "kw": ["thue|nhap khau|vat", "rui ro|bien dong|du phong|toan bo|moi chi phi|kho nguoi mua"], "pts": 1.5, "sol": "DDP: người bán chịu mọi chi phí và rủi ro đến kho người mua, kể cả thuế NK và biến động chi phí đầu nhập, nên phải cộng phí dự phòng."}, {"id": "B1_e3", "t": "txt", "kw": ["container|cy|bai|icd|giao cho (hang tau|nguoi van chuyen)", "lan can|rui ro|chuyen giao|hang roi|duong bien|khong phu hop"], "pts": 1.5, "sol": "Hàng container giao cho hãng tàu/người vận chuyển tại CY/ICD nên rủi ro chuyển ngay tại đó, không “qua lan can tàu”; FOB/CFR/CIF chỉ dùng cho hàng rời đường biển."}, {"id": "B2_a1", "t": "txt", "kw": ["fca|cpt|cip", "warehouse|kho|cang|cy|container|duong bien|rui ro"], "pts": 1.3333333333333333, "sol": "FOB chỉ dùng cho đường biển và địa điểm phải là cảng; hàng đóng container dùng FCA Cat Lai Port CY (hoặc CPT/CIP). Ghi “Warehouse” làm sai điểm chuyển rủi ro, tranh chấp khi hàng hỏng trên đường ra cảng."}, {"id": "B2_a2", "t": "txt", "kw": ["dung sai|tolerance|\\+/-|5%", "giao thieu|giao thua|vi pham|rui ro"], "pts": 1.3333333333333333, "sol": "Thiếu dung sai: giao thiếu/thừa dù rất nhỏ cũng bị coi là vi phạm. Sửa: “40 MT ±5% at Seller’s option”."}, {"id": "B2_a3", "t": "txt", "kw": ["l/c|tra truoc|d/p|ngan hang|chung tu", "cham tra|xu no|chay y|rui ro|lay hang"], "pts": 1.3333333333333333, "sol": "T/T trả sau + gửi chứng từ gốc trực tiếp: người mua lấy hàng rồi chây ì, xù nợ. Sửa: L/C trả ngay, hoặc T/T trả trước một phần, chứng từ gửi qua ngân hàng (D/P hoặc L/C)."}, {"id": "B2_a4", "t": "txt", "kw": ["icc|110%", "ai mua|dieu kien|gia tri|buyer|seller|ro rang"], "pts": 1.3333333333333333, "sol": "Không rõ ai mua, điều kiện, giá trị. Sửa: ghi rõ bên mua bảo hiểm, ICC (A), 110% giá hóa đơn."}, {"id": "B2_a5", "t": "txt", "kw": ["viac|siac|trong tai|trung lap|nuoc thu ba", "ton kem|bat loi|toa an"], "pts": 1.3333333333333333, "sol": "Tòa án nước người mua: tốn kém, bất lợi cho người bán. Sửa: VIAC/SIAC, luật CISG 1980."}, {"id": "B2_a6", "t": "txt", "kw": ["bat kha khang|force majeure|dinh nghia", "thong bao|vcci|7|14|mien tru|thien tai"], "pts": 1.3333333333333333, "sol": "Bỏ trống bất khả kháng: không có định nghĩa, nghĩa vụ thông báo và chứng nhận của VCCI trong 7–14 ngày → khó miễn trách. Sửa: bổ sung đầy đủ điều khoản."}, {"id": "B2_13", "t": "num", "ans": 128000, "pts": 1.3333333333333333, "calc": false, "tol": 0.06, "rel": 0, "sol": "40 × 3.200 = 128.000"}, {"id": "B2_14", "t": "num", "ans": 134400, "pts": 1.3333333333333333, "calc": false, "tol": 0.06, "rel": 0, "sol": "128.000 × 1,05 = 134.400 (42 MT)"}, {"id": "B2_15", "t": "num", "ans": 121600, "pts": 1.3333333333333333, "calc": false, "tol": 0.06, "rel": 0, "sol": "128.000 × 0,95 = 121.600 (38 MT)"}, {"id": "B2_16", "t": "num", "ans": 1920, "pts": 1.3333333333333333, "calc": false, "tol": 0.06, "rel": 0, "sol": "17 ngày = 3 tuần (làm tròn lên); 3 × 0,5% × 128.000 = 1.920"}, {"id": "B2_17", "t": "num", "ans": 6400, "pts": 1.3333333333333333, "calc": false, "tol": 0.06, "rel": 0, "sol": "12 × 0,5% = 6% vượt trần 5% → phạt 5% × 128.000 = 6.400"}, {"id": "B2_18", "t": "date", "ans": [31, 12], "pts": 1.3333333333333333, "sol": "10/12/2026 + 21 ngày = 31/12/2026", "calc": true}, {"id": "B2_e1", "t": "txt", "kw": ["tran|toi da|5%", "bao ve|nguoi ban|khong vuot|cap|gioi han"], "pts": 2, "sol": "Vì hợp đồng quy định mức trần 5% giá trị hợp đồng, nên tiền phạt không vượt 6.400; điều khoản này bảo vệ người bán."}, {"id": "B2_19", "t": "num", "ans": 8000, "pts": 1, "calc": false, "tol": 0.06, "rel": 0, "sol": "136.000 − 128.000 = 8.000"}, {"id": "B2_e2", "t": "txt", "kw": ["tu choi|ngan hang|bat hop le|discrepan|sai khac", "sua l/c|amendment|khop|dong nhat|100%|chinh sua"], "pts": 1, "sol": "Sai khác về đơn giá/số tiền là bất hợp lệ chứng từ, ngân hàng có thể từ chối thanh toán; người bán phải yêu cầu sửa L/C (amendment) trước khi giao hàng."}, {"id": "B3_1", "t": "num", "ans": 192000, "pts": 1, "calc": false, "tol": 0.06, "rel": 0, "sol": "60 × 3.200 = 192.000"}, {"id": "B3_2", "t": "num", "ans": 171600, "pts": 1, "calc": false, "tol": 0.06, "rel": 0, "sol": "60 × (2.800 + 60) = 171.600"}, {"id": "B3_3", "t": "num", "ans": 9000, "pts": 1, "calc": false, "tol": 0.06, "rel": 0, "sol": "1.800 + 3 × 2.400 = 9.000"}, {"id": "B3_4", "t": "num", "ans": 2115.62, "pts": 1, "calc": false, "tol": 0.06, "rel": 0, "sol": "171.600 × 9% × 50/365 = 2.115,62"}, {"id": "B3_5", "t": "num", "ans": 576, "pts": 1, "calc": false, "tol": 0.06, "rel": 0, "sol": "192.000 × 0,3% = 576"}, {"id": "B3_6", "t": "num", "ans": 528, "pts": 1, "calc": false, "tol": 0.06, "rel": 0, "sol": "192.000 × 1,1 × 0,25% = 528"}, {"id": "B3_7", "t": "num", "ans": 189819.62, "pts": 1, "calc": false, "tol": 0.06, "rel": 0, "sol": "171.600 + 9.000 + 6.000 + 2.115,62 + 576 + 528 = 189.819,62"}, {"id": "B3_8", "t": "num", "ans": 2180.38, "pts": 1, "calc": false, "tol": 0.06, "rel": 0, "sol": "192.000 − 189.819,62 = 2.180,38"}, {"id": "B3_9", "t": "num", "ans": 1.14, "pts": 1, "calc": false, "tol": 0.02, "rel": 0, "sol": "2.180,38 / 192.000 = 1,14%"}, {"id": "B3_10", "t": "num", "ans": 726.79, "pts": 1, "calc": false, "tol": 0.06, "rel": 0, "sol": "2.180,38 / 3 = 726,79"}, {"id": "B3_11", "t": "num", "ans": 55381742, "pts": 1, "calc": false, "tol": 0.06, "rel": 0.0005, "sol": "2.180,38 × 25.400 ≈ 55.381.742 VND"}, {"id": "B3_12", "t": "num", "ans": 17.65, "pts": 1, "calc": false, "tol": 0.02, "rel": 0, "sol": "6.000 / (3.200 − 2.860) = 17,65 MT"}, {"id": "B3_13", "t": "num", "ans": 740.38, "pts": 1.25, "calc": false, "tol": 0.06, "rel": 0, "sol": "2.180,38 − 20% × 7.200 (1.440) = 740,38"}, {"id": "B3_14", "t": "num", "ans": 0.39, "pts": 1.25, "calc": false, "tol": 0.02, "rel": 0, "sol": "740,38 / 192.000 = 0,39%"}, {"id": "B3_15", "t": "num", "ans": -1637.54, "pts": 1.25, "calc": false, "tol": 0.06, "rel": 0, "sol": "Doanh thu 188.160; phí NH 564,48; BH 517,44; tổng chi phí 189.797,54; LN = −1.637,54"}, {"id": "B3_16", "t": "num", "ans": -0.87, "pts": 1.25, "calc": false, "tol": 0.02, "rel": 0, "sol": "−1.637,54 / 188.160 = −0,87%"}, {"id": "B3_e1", "t": "txt", "kw": ["gia ban|doanh thu|nhay hon", "chi phi|khong doi|tru thang|loi nhuan|margin|mong|3[.,]?840|1[.,]?440"], "pts": 1, "sol": "Giá bán nhạy hơn: giảm 2% doanh thu mất 3.840 USD, lớn hơn mức tăng 1.440 USD của cước; chi phí gần như không đổi nên phần giảm đi thẳng vào lợi nhuận. Margin chỉ 1,14% nên rất mỏng."}, {"id": "B3_e2", "t": "txt", "kw": ["ty le|so voi|an toan|vung an toan|29%|nho|thap", "margin|mong|bien dong|gia|chi phi|ty gia"], "pts": 1, "sol": "Hòa vốn chỉ bằng khoảng 29% sản lượng nên có vùng an toàn về sản lượng, nhưng margin quá mỏng (1,14%) nên chỉ cần giá bán/giá mua/cước/tỷ giá biến động nhẹ là lỗ."}, {"id": "B3_e3", "t": "txt", "kw": ["futures|tuong lai|chot gia|hedge|hop dong", "forward|ky han|ty gia|hoi doai"], "pts": 1, "sol": "Giá: hợp đồng tương lai (Futures) hoặc chốt giá mua sớm; tỷ giá: giao dịch kỳ hạn (Forward); thanh toán rủi ro: L/C trả ngay."}, {"id": "B4_1", "t": "num", "ans": 2, "pts": 1.0833333333333333, "calc": false, "tol": 0.06, "rel": 0, "sol": "30 / 26 = 1,15 → làm tròn lên 2"}, {"id": "B4_2", "t": "num", "ans": 3, "pts": 1.0833333333333333, "calc": false, "tol": 0.06, "rel": 0, "sol": "140 / 68 = 2,06 → làm tròn lên 3"}, {"id": "B4_3", "t": "num", "ans": 3, "pts": 1.0833333333333333, "calc": false, "tol": 0.06, "rel": 0, "sol": "Lấy số lớn hơn (hàng cồng kềnh) = 3"}, {"id": "B4_4", "t": "num", "ans": 38.46, "pts": 1.0833333333333333, "calc": false, "tol": 0.02, "rel": 0, "sol": "30 / (3 × 26) = 38,46%"}, {"id": "B4_5", "t": "num", "ans": 68.63, "pts": 1.0833333333333333, "calc": false, "tol": 0.02, "rel": 0, "sol": "140 / (3 × 68) = 68,63%"}, {"id": "B4_6", "t": "num", "ans": 9450, "pts": 1.0833333333333333, "calc": false, "tol": 0.06, "rel": 0, "sol": "3 × (2.800 + 250 + 100) = 9.450"}, {"id": "B4_7", "t": "num", "ans": 315, "pts": 1.0833333333333333, "calc": false, "tol": 0.06, "rel": 0, "sol": "9.450 / 30 = 315"}, {"id": "B4_8", "t": "num", "ans": 140, "pts": 1.0833333333333333, "calc": false, "tol": 0.06, "rel": 0, "sol": "W/M = max(30 MT; 140 CBM) = 140"}, {"id": "B4_9", "t": "num", "ans": 14000, "pts": 1.0833333333333333, "calc": false, "tol": 0.06, "rel": 0, "sol": "140 × (85 + 15) = 14.000"}, {"id": "B4_10", "t": "num", "ans": 4550, "pts": 1.0833333333333333, "calc": false, "tol": 0.06, "rel": 0, "sol": "14.000 − 9.450 = 4.550"}, {"id": "B4_11", "t": "num", "ans": 190, "pts": 1.0833333333333333, "calc": false, "tol": 0.06, "rel": 0, "sol": "Quá hạn 12 − 7 = 5 ngày: 3 × 30 + 2 × 50 = 190"}, {"id": "B4_12", "t": "num", "ans": 570, "pts": 1.0833333333333333, "calc": false, "tol": 0.06, "rel": 0, "sol": "3 × 190 = 570"}, {"id": "B4_e1", "t": "txt", "kw": ["the tich|cbm", "cong kenh|chua day|trong tai|3 cont|lam tron|so lon"], "pts": 2, "sol": "Hàng bị giới hạn bởi thể tích: theo thể tích cần 3 cont, theo trọng lượng chỉ 2; phải xếp đủ thể tích nên cont chưa đầy tải (38,46%)."}, {"id": "B4_e2", "t": "txt", "kw": ["fcl|cont", "w/m|cbm|cuoc.*(cao|theo the tich)|14.?000|re hon|4.?550"], "pts": 2, "sol": "FCL rẻ hơn 4.550 USD: hàng nhẹ nhưng cồng kềnh nên LCL tính cước theo CBM, lượng hàng đã gần đủ 3 cont nên không còn lợi thế hàng lẻ."}, {"id": "B4_e3", "t": "txt", "kw": ["fca|cpt|cip", "cy|giao cho|nguoi van chuyen|hang tau", "free time|luu cont|d&d|demurrage|detention|ben chiu|thue tau"], "pts": 3, "sol": "Nên dùng FCA (Cát Lái CY), CPT hoặc CIP. Rủi ro chuyển khi giao hàng cho người chuyên chở tại CY. Cần ghi free time, mức phí lưu cont lũy tiến, bên chịu phần vượt free time và bên thuê tàu."}, {"id": "B5_1", "t": "num", "ans": 3.68, "pts": 1, "calc": false, "tol": 0.01, "rel": 0, "sol": "(6.800 − 6.550) / 6.800 = 3,68%"}, {"id": "B5_2", "t": "num", "ans": 6596, "pts": 1, "calc": false, "tol": 0.06, "rel": 0, "sol": "6.800 × 0,97 = 6.596"}, {"id": "B5_3", "t": "num", "ans": 237456, "pts": 1, "calc": false, "tol": 0.06, "rel": 0, "sol": "36 × 6.596 = 237.456"}, {"id": "B5_4", "t": "num", "ans": 10800, "pts": 1, "calc": false, "tol": 0.06, "rel": 0, "sol": "18 × (6.800 − 6.200) = 10.800"}, {"id": "B5_5", "t": "num", "ans": 6300, "pts": 1, "calc": false, "tol": 0.06, "rel": 0, "sol": "18 × (6.550 − 6.200) = 6.300"}, {"id": "B5_6", "t": "num", "ans": 14256, "pts": 1, "calc": false, "tol": 0.06, "rel": 0, "sol": "36 × (6.596 − 6.200) = 14.256"}, {"id": "B5_7", "t": "num", "ans": 4749.12, "pts": 1, "calc": false, "tol": 0.06, "rel": 0, "sol": "2% × 237.456 = 4.749,12"}, {"id": "B5_8", "t": "num", "ans": 9506.88, "pts": 1, "calc": false, "tol": 0.06, "rel": 0, "sol": "14.256 − 4.749,12 = 9.506,88"}, {"id": "B5_9", "t": "date", "ans": [27, 11], "pts": 0.75, "sol": "20/11 + 7 ngày = 27/11/2026"}, {"id": "B5_10", "t": "sel", "ans": 0, "pts": 0.75, "sol": "Hoàn giá hủy bỏ chào hàng ban đầu"}, {"id": "B5_11", "t": "sel", "ans": 0, "pts": 0.75, "sol": "Hoàn giá là chào hàng mới"}, {"id": "B5_12", "t": "sel", "ans": 1, "pts": 0.75, "sol": "Chào hàng gốc đã bị hủy khi hoàn giá"}, {"id": "B5_e0", "t": "txt", "kw": ["huy|cham dut|hoan gia|counter|de nghi moi|khong rang buoc|khong con hieu luc"], "pts": 1, "sol": "Vì chào hàng gốc đã bị hủy khi người mua hoàn giá; “chấp nhận” 6.800 chỉ là đề nghị mới của người mua, người bán không bị ràng buộc."}, {"id": "B5_e1", "t": "txt", "kw": ["36|pa 3|phuong an 3|de xuat|14.?256", "loi nhuan|tuyet doi|container|chi phi co dinh", "rui ro|gia nguyen lieu|bien|396|600|rang buoc"], "pts": 4, "sol": "Gợi ý: PA [6] có lợi nhuận tuyệt đối cao nhất (14.256, vẫn 9.506,88 sau hoa hồng, cao hơn [5]) và bán được 2 container; nhưng biên lợi nhuận/MT giảm (396 so với 600) và người bán bị ràng buộc khối lượng lớn nếu giá nguyên liệu tăng. PA [5] kém nhất (350/MT)."}, {"id": "B5_e2", "t": "txt", "kw": ["doa|asap|gay gat|thieu lich su|lich su|courteous|le phep|other supplier", "appreciate|would|please|kindly|reconsider|hop tac|lich su hon"], "pts": 1, "sol": "Vi phạm Courteous: giọng đe dọa “or we go to other supplier”, “ASAP”. Sửa: dùng lời lẽ hợp tác (“We would appreciate it if you could reconsider…”)."}, {"id": "B5_e3", "t": "txt", "kw": ["so luong|mat hang|incoterms|cif|18|thanh toan|han tra loi|chu ky|signature|thieu", "bo sung|them|neu ro|cu the|ngay"], "pts": 1, "sol": "Thiếu mặt hàng, số lượng (18 MT), Incoterms (CIF Hamburg), điều kiện thanh toán, hạn trả lời cụ thể, chữ ký → bổ sung đầy đủ."}, {"id": "B5_e4", "t": "txt", "kw": ["senior|trade manager|international", "black pepper|hat tieu|pepper", "counter.?offer", "3 ?%|3 percent", "36"], "pts": 2, "sol": "You are a Senior International Trade Manager; Black Pepper to an EU buyer (CIF Hamburg); Counter-Offer email; offer a 3% discount; if the buyer orders 36 MT (2 containers)."}];
+    function exNorm(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d"); }
+    function exParse(s){
+        s = (s||"").replace(/[\s%$]|usd|vnd|mt/gi,"").replace(/[−–]/g,"-");
+        if(!s || !/\d/.test(s)) return [];
+        var out = [], neg = s.charAt(0)==="-"; s = s.replace(/^-/,"");
+        var c = (s.match(/,/g)||[]).length, d = (s.match(/\./g)||[]).length, v;
+        if(c&&d){ var lc=s.lastIndexOf(","), ld=s.lastIndexOf(".");
+            v = lc>ld ? s.replace(/\./g,"").replace(",",".") : s.replace(/,/g,""); out.push(parseFloat(v)); }
+        else if(c||d){ var sep=c?",":".", n=c||d, re=new RegExp("\\"+sep,"g");
+            out.push(parseFloat(s.replace(re,"")));
+            if(n===1) out.push(parseFloat(s.replace(sep,".")));
+        } else out.push(parseFloat(s));
+        return out.filter(function(x){return !isNaN(x);}).map(function(x){return neg?-x:x;});
     }
-    function resetExam() {
-        document.getElementById("examForm").reset();
-        var e = document.getElementsByClassName("q-exp");
-        for (var i = 0; i < e.length; i++) { e[i].innerHTML = ""; e[i].className = "q-exp"; }
-        document.getElementById("resultBox").style.display = "none";
+    function exFmt(n){ return n.toLocaleString("en-US",{maximumFractionDigits:2}); }
+    function exEsc(x){ return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>"); }
+    /* --- CHẾ ĐỘ GIẢNG VIÊN --- */
+    /* Đổi mật khẩu: mở file bằng trình soạn thảo, chạy cyrb53("c3gv|" + MẬT_KHẨU) rồi thay số bên dưới. Mật khẩu mặc định: GiangVien@C3 */
+    var EX_GV_HASH = 7469343063780921, EX_TEACHER = false;
+    function cyrb53(str, seed) { seed = seed || 0; var h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+        for (var i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507); h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507); h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return 4294967296 * (2097151 & h2) + (h1 >>> 0); }
+    function toggleTeacher() {
+        if (EX_TEACHER) { EX_TEACHER = false; document.body.classList.remove("teacher-mode"); updateGvBar(); return; }
+        var pw = prompt("Nhập mật khẩu giảng viên để mở chức năng nộp/chấm bài:");
+        if (pw === null) return;
+        if (cyrb53("c3gv|" + pw) === EX_GV_HASH) { EX_TEACHER = true; document.body.classList.add("teacher-mode"); updateGvBar(); }
+        else alert("Mật khẩu không đúng. Chỉ giảng viên mới được mở chức năng nộp/chấm bài.");
+    }
+    function updateGvBar() {
+        document.getElementById("gvBtn").innerText = EX_TEACHER ? "🔓 Thoát chế độ giảng viên" : "🔒 Chế độ giảng viên (chấm bài)";
+        document.getElementById("gvStatus").innerText = EX_TEACHER ? "Đang ở chế độ giảng viên: nút Nộp/Chấm bài đã mở, bản in kèm đáp án và điểm." : "Sinh viên: làm bài, bấm In / Export PDF để nộp cho giảng viên chấm.";
+        if (!EX_TEACHER) { for (var i = 1; i <= 5; i++) { var rb = document.getElementById("resultBox_" + i); rb.style.display = "none"; } }
+    }
+    var EX_REC = {}, EX_SUM = {};
+    function showExamBai(n) {
+        for (var i = 1; i <= 5; i++) {
+            document.getElementById("exbai-" + i).style.display = (i === n) ? "block" : "none";
+            document.getElementById("exnav-" + i).classList.toggle("active", i === n);
+        }
+        window.scrollTo({top: document.getElementById("examNav").offsetTop - 10, behavior: "smooth"});
+    }
+    function gradeBai(n) {
+        if (!EX_TEACHER) { alert("Chức năng nộp/chấm bài chỉ dành cho giảng viên."); return; }
+        var pre = "B" + n + "_", tot = 0, auto = 0, kw = 0, max = 0, rec = [];
+        EXAM_F.filter(function(f){ return f.id.indexOf(pre) === 0; }).forEach(function(f){
+            var el = document.getElementById("f_" + f.id), box = document.getElementById("fb_" + f.id), got = 0, ok = false, msg = "", v = el.value.trim();
+            if (f.t === "num") {
+                var c = exParse(v), tol = f.rel ? Math.abs(f.ans) * f.rel : f.tol;
+                ok = c.some(function(x){ return Math.abs(x - f.ans) <= tol + 1e-9; });
+                if (ok) { got = f.pts; var ce = document.getElementById("c_" + f.id);
+                    if (f.calc && ce && ce.value.trim().length < 3) { got = f.pts / 2; msg = " (thiếu cách tính: tối đa 50% điểm)"; } }
+                msg = (ok ? "Đúng." : (v ? "Sai." : "Chưa điền.")) + msg + " Đáp án: <b>" + exFmt(f.ans) + "</b>. " + f.sol;
+                auto += got;
+            } else if (f.t === "date") {
+                var m = v.match(/(\d{1,2})\D+(\d{1,2})/); ok = !!m && +m[1] === f.ans[0] && +m[2] === f.ans[1];
+                got = ok ? f.pts : 0; msg = (ok ? "Đúng. " : (v ? "Sai. " : "Chưa điền. ")) + "Đáp án: <b>" + f.ans[0] + "/" + f.ans[1] + "</b>. " + f.sol; auto += got;
+            } else if (f.t === "sel") {
+                ok = v !== "" && +v === f.ans; got = ok ? f.pts : 0;
+                msg = (ok ? "Đúng. " : (v !== "" ? "Sai. " : "Chưa chọn. ")) + "Đáp án: <b>" + el.options[f.ans + 1].text + "</b>. " + f.sol; auto += got;
+            } else {
+                var nv = exNorm(v), hit = f.kw.filter(function(r){ return new RegExp(r).test(nv); }).length;
+                got = f.pts * hit / f.kw.length; ok = hit === f.kw.length; kw += got;
+                msg = (v ? "Gợi ý chấm theo từ khóa: " + hit + "/" + f.kw.length + " ý (" + got.toFixed(2) + "/" + f.pts.toFixed(2) + " điểm)." : "Chưa trả lời.") + " <b>Đáp án tham khảo:</b> " + f.sol;
+            }
+            box.innerHTML = msg; box.className = "q-exp " + (ok ? "good" : "bad");
+            var ce2 = document.getElementById("c_" + f.id), lab = "", tr = el.closest("tr"), qb = el.closest(".question-block");
+            if (tr && tr.cells.length) lab = tr.cells[0].innerText; else if (qb) lab = qb.querySelector(".question-title").innerText;
+            lab = lab.replace(/\s+/g, " ").trim(); if (lab.length > 110) lab = lab.slice(0, 107) + "…";
+            var stu = f.t === "sel" ? (el.selectedIndex > 0 ? el.options[el.selectedIndex].text : "") : v;
+            var key = f.t === "num" ? exFmt(f.ans) : f.t === "date" ? f.ans[0] + "/" + f.ans[1] + "/2026" : f.t === "sel" ? el.options[f.ans + 1].text : "";
+            rec.push({id: f.id, lab: lab, calc: ce2 ? ce2.value.trim() : "", stu: stu, key: key, sol: f.sol, t: f.t, ok: ok, got: got, pts: f.pts});
+            tot += got; max += f.pts;
+        });
+        EX_REC[n] = rec; EX_SUM[n] = {s: tot, m: max, auto: auto, kw: kw};
+        var pass = tot >= 0.7 * max, name = document.getElementById("studentName") ? document.getElementById("studentName").value : "";
+        var rb = document.getElementById("resultBox_" + n); rb.style.display = "block";
+        rb.style.backgroundColor = pass ? "#e8f5e9" : "#ffebee"; rb.style.color = pass ? "#2e7d32" : "#c62828";
+        rb.innerHTML = (pass ? "🎉 ĐẠT. " : "⚠️ CHƯA ĐẠT. ") + (name ? name + " – " : "") + "Bài " + n + ": " + tot.toFixed(2) + "/" + max.toFixed(0) + " điểm" +
+            '<div style="font-weight:normal;font-size:13px;margin-top:6px">Điền ô trống/tính toán: ' + auto.toFixed(2) + " điểm; giải thích (chấm sơ bộ theo từ khóa, giảng viên xác nhận): " + kw.toFixed(2) + " điểm. Xem lời giải dưới từng ô. Đạt khi từ " + (0.7 * max).toFixed(0) + "/" + max.toFixed(0) + " điểm.</div>";
+        rb.scrollIntoView({behavior: "smooth", block: "nearest"});
+        return EX_SUM[n];
+    }
+    function resetBai(n) {
+        var pre = "B" + n + "_";
+        EXAM_F.filter(function(f){ return f.id.indexOf(pre) === 0; }).forEach(function(f){
+            document.getElementById("f_" + f.id).value = "";
+            var c = document.getElementById("c_" + f.id); if (c) c.value = "";
+            var b = document.getElementById("fb_" + f.id); b.innerHTML = ""; b.className = "q-exp";
+        });
+        document.getElementById("resultBox_" + n).style.display = "none";
+    }
+    function printStudent(n, nm, id) {
+        var today = new Date().toLocaleDateString("vi-VN"), h = "";
+        var title = document.querySelector("#exbai-" + n + " .card-info h2").innerText.replace(/\s+/g, " ");
+        h += '<div class="ep-title">BÀI KIỂM TRA CHƯƠNG 3: ĐÀM PHÁN VÀ SOẠN THẢO HỢP ĐỒNG THƯƠNG MẠI QUỐC TẾ</div>';
+        h += '<div class="ep-sub">Dạng bài: Tính toán – Điền ô trống – Giải thích kết quả, cách tính &nbsp;|&nbsp; Ngày nộp: ' + today + '</div>';
+        h += '<table class="ep-t ep-info"><tr><td style="width:50%"><b>Họ và tên:</b> ' + exEsc(nm) + '</td><td><b>MSSV:</b> ' + exEsc(id) + '</td></tr></table>';
+        h += '<div class="ep-bai">' + exEsc(title) + '</div>';
+        h += '<div class="ep-data">' + exEsc(document.querySelector("#exbai-" + n + " .card-info p").innerText) + '</div>';
+        h += '<table class="ep-t ep-ans"><tr><th style="width:6%">Ô</th><th style="width:40%">Nội dung</th><th style="width:54%">Bài làm của sinh viên (kết quả, cách tính / giải thích)</th></tr>';
+        EXAM_F.filter(function(f){ return f.id.indexOf("B" + n + "_") === 0; }).forEach(function(f){
+            var el = document.getElementById("f_" + f.id), tr = el.closest("tr"), qb = el.closest(".question-block"), lab = "";
+            if (tr && tr.cells.length) lab = tr.cells[0].innerText; else if (qb) lab = qb.querySelector(".question-title").innerText;
+            lab = lab.replace(/\s+/g, " ").trim(); if (lab.length > 140) lab = lab.slice(0, 137) + "…";
+            var v = f.t === "sel" ? (el.selectedIndex > 0 ? el.options[el.selectedIndex].text : "") : el.value.trim();
+            var c = document.getElementById("c_" + f.id), out = v ? exEsc(v) : "<i>(bỏ trống)</i>";
+            if (c && c.value.trim()) out += "<br><i>Cách tính:</i> " + exEsc(c.value.trim());
+            h += '<tr><td>' + exEsc(f.id.split("_")[1].replace(/^e/, "G").replace(/^a/, "R")) + '</td><td>' + exEsc(lab) + '</td><td>' + out + '</td></tr>';
+        });
+        h += '</table><table class="ep-t ep-sign"><tr><td style="width:50%;text-align:center"><b>SINH VIÊN</b><br>(Ký và ghi rõ họ tên)<br><br><br><br>' + exEsc(nm) + '</td><td style="text-align:center"><b>GIẢNG VIÊN CHẤM BÀI</b><br>(Xác nhận, điểm số, nhận xét)<br><br><br><br>Điểm: ........../20</td></tr></table>';
+        document.getElementById("examPrintArea").innerHTML = h;
+        document.body.classList.add("printing-exam");
+        var done = function(){ document.body.classList.remove("printing-exam"); window.removeEventListener("afterprint", done); };
+        window.addEventListener("afterprint", done);
+        setTimeout(function(){ window.print(); }, 100);
+    }
+    function printBai(n) {
+        var nm = document.getElementById("studentName").value.trim(), id = document.getElementById("studentId").value.trim();
+        if (!nm || !id) { alert("Vui lòng nhập đầy đủ Họ tên và MSSV ở tab THÔNG TIN CHUNG trước khi in bài nộp!"); return; }
+        if (!EX_TEACHER) { printStudent(n, nm, id); return; }
+        var S = gradeBai(n), today = new Date().toLocaleDateString("vi-VN"), h = "";
+        var title = document.querySelector("#exbai-" + n + " .card-info h2").innerText.replace(/\s+/g, " ");
+        h += '<div class="ep-title">BÀI KIỂM TRA CHƯƠNG 3: ĐÀM PHÁN VÀ SOẠN THẢO HỢP ĐỒNG THƯƠNG MẠI QUỐC TẾ</div>';
+        h += '<div class="ep-sub">Dạng bài: Tính toán – Điền ô trống – Giải thích kết quả, cách tính &nbsp;|&nbsp; Ngày nộp: ' + today + '</div>';
+        h += '<table class="ep-t ep-info"><tr><td style="width:50%"><b>Họ và tên:</b> ' + exEsc(nm) + '</td><td><b>MSSV:</b> ' + exEsc(id) + '</td></tr></table>';
+        h += '<div class="ep-bai">' + exEsc(title) + '</div>';
+        var dataP = document.querySelector("#exbai-" + n + " .card-info p");
+        h += '<div class="ep-data">' + exEsc(dataP.innerText) + '</div>';
+        h += '<table class="ep-t ep-sum"><tr><th>Điểm điền ô trống / tính toán</th><th>Điểm giải thích (sơ bộ)</th><th>Tổng điểm bài</th><th>Kết luận</th></tr><tr><td>' + S.auto.toFixed(2) + '</td><td>' + S.kw.toFixed(2) + '</td><td><b>' + S.s.toFixed(2) + ' / ' + S.m.toFixed(0) + '</b></td><td>' + (S.s >= 0.7 * S.m ? "Đạt" : "Chưa đạt") + '</td></tr></table>';
+        h += '<div class="ep-note">Ghi chú: điểm ô số/ngày/lựa chọn do hệ thống chấm tự động; điểm phần giải thích chấm sơ bộ theo từ khóa, giảng viên xác nhận/điều chỉnh.</div>';
+        h += '<table class="ep-t ep-ans"><tr><th style="width:5%">Ô</th><th style="width:25%">Nội dung</th><th style="width:25%">Bài làm của sinh viên</th><th style="width:33%">Đáp án và cách tính</th><th style="width:12%">Kết quả / Điểm</th></tr>';
+        EX_REC[n].forEach(function(r){
+            var stu = r.stu ? exEsc(r.stu) : "<i>(bỏ trống)</i>";
+            if (r.calc) stu += "<br><i>Cách tính:</i> " + exEsc(r.calc);
+            var key = (r.key ? "<b>" + exEsc(r.key) + "</b>. " : "") + exEsc(r.sol);
+            var kq = r.t === "txt" ? "Sơ bộ" : (r.ok ? "Đúng" : "Sai");
+            h += '<tr><td>' + exEsc(r.id.split("_")[1].replace(/^e/, "G").replace(/^a/, "R")) + '</td><td>' + exEsc(r.lab) + '</td><td>' + stu + '</td><td>' + key + '</td><td>' + kq + '<br>' + r.got.toFixed(2) + '/' + r.pts.toFixed(2) + '</td></tr>';
+        });
+        h += '</table>';
+        h += '<table class="ep-t ep-sign"><tr><td style="width:50%;text-align:center"><b>SINH VIÊN</b><br>(Ký và ghi rõ họ tên)<br><br><br><br>' + exEsc(nm) + '</td><td style="text-align:center"><b>GIẢNG VIÊN CHẤM BÀI</b><br>(Xác nhận, điểm số, nhận xét)<br><br><br><br>Điểm: ........../' + S.m.toFixed(0) + '</td></tr></table>';
+        document.getElementById("examPrintArea").innerHTML = h;
+        document.body.classList.add("printing-exam");
+        var done = function(){ document.body.classList.remove("printing-exam"); window.removeEventListener("afterprint", done); };
+        window.addEventListener("afterprint", done);
+        setTimeout(function(){ window.print(); }, 100);
     }
 
     /* --- XỬ LÝ IN BÀI THỰC HÀNH TẠO FILE PDF --- */
@@ -2403,8 +2161,6 @@ Tel: +84 28 xxxx xxxx | Email: sales@mekongrice.example</pre></div>
     function goPractice(i) {
         document.querySelectorAll(".nav-tabs .tab-btn")[2].click();
         document.querySelectorAll("#tab-skills-practice .sub-tab-btn")[i].click();
-        var mains = document.querySelectorAll("#tab-skills-practice .pc-btn-main");
-        if (mains[i]) mains[i].click();
     }
 
     function printPracticeDoc(docId) {
@@ -2419,30 +2175,7 @@ Tel: +84 28 xxxx xxxx | Email: sales@mekongrice.example</pre></div>
         calculateIncotermsMatrix();
         runIncotermSim();
     };
-
-    /* --- Tự động giãn chiều cao ô nhập liệu --- */
-    function autoGrowAll(){
-        document.querySelectorAll('#tab-skills-practice textarea.autogrow').forEach(function(el){
-            el.style.height='auto'; if(el.scrollHeight>0) el.style.height=(el.scrollHeight+2)+'px';
-        });
-    }
-    document.addEventListener('input',function(e){ if(e.target.classList && e.target.classList.contains('autogrow')) autoGrowAll(); });
-    document.addEventListener('keydown',function(e){ if(e.key==='Enter' && e.target.classList && e.target.classList.contains('autogrow')) e.preventDefault(); });
-    document.addEventListener('click',function(){ setTimeout(autoGrowAll,50); });
-    document.addEventListener('change',function(){ setTimeout(autoGrowAll,50); });
-    window.addEventListener('load',function(){ setTimeout(autoGrowAll,100); });
-    window.addEventListener('resize',autoGrowAll);
-    
-    /* --- Nút con (trong từng mục thực hành) --- */
-    function openPracChild(evt, paneId) {
-        var sec = evt.currentTarget.closest(".sub-tab-content");
-        sec.querySelectorAll(".pc-pane").forEach(function(p){ p.classList.remove("active"); });
-        sec.querySelectorAll(".pc-btn").forEach(function(b){ b.classList.remove("active"); });
-        document.getElementById(paneId).classList.add("active");
-        evt.currentTarget.classList.add("active");
-        setTimeout(autoGrowAll, 30);
-    }
-    </script>
+</script>
 
 </body>
 </html>
